@@ -1,0 +1,129 @@
+# Pixelado Party
+
+<p align="center">
+  <img src="assets/brand/logo.png" width="160" height="144" alt="Pixelado Party logo: Tavo, Lumi, Kira and Nilo in a ring, each with their own gamepad, round a party star"><br>
+  <b>Play together on your handhelds: local wireless multiplayer, DS Download Play and your library, in one app.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/pixeladodev/pixelado-party/releases/latest/download/Install-Pixelado-Party.sh"><b>Download the installer</b></a> ·
+  <a href="https://github.com/pixeladodev/pixelado-party/releases/latest">Latest release</a> ·
+  <a href="https://ko-fi.com/pixeladodev">Support on Ko-fi</a>
+</p>
+
+Pixelado Party turns two to four handhelds on the same Wi-Fi into a party: one console hosts, the others join, and
+the games see each other as real consoles do. The library is the app's home: covers or a list, favorites, recents,
+play time and saves.
+
+It plays Nintendo DS and Game Boy Advance games on its own cores, made for multiplayer: the DS core on **BananaDS**
+and **melonDS**, the GBA core on **gpSP** (both GPLv3, separate programs that come in the package; their source is
+in [pixelado-cores](https://github.com/pixeladodev/pixelado-cores)). It runs on **BananaOS** (Anbernic **RG DS** and
+**RG DS Plus**).
+
+## Tour
+
+You open Pixelado Party and the first decision is the Party. This console can host one, or it can join a Party that is already on the same Wi-Fi.
+
+Hosting opens the Party: you are P1, and friends on the network see it. A guest looks, picks a Party and lands in the room, as P2 to P4, each with their own character and colour, and the ping to each player. The library is right there, one catalog per system (L2 and R2 switch between them): covers when you want the shelf, a list when you want the titles lined up, with the Party on the top screen while you choose what to play. Your nickname, colour and character are one screen away. English or Spanish.
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-choose-640x480.png" alt="Host or join the Party"><br>
+      <sub><b>Host or join</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-join-640x480.png" alt="Parties on your network"><br>
+      <sub><b>Find a Party</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-room-host-640x480.png" alt="Your Party, with P1 to P4 and their characters"><br>
+      <sub><b>Your Party</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-room-guest-640x480.png" alt="A guest in the Party"><br>
+      <sub><b>Joined</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-library-grid-640x480.png" alt="Library as covers, with the Party on top"><br>
+      <sub><b>The library</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-library-list-640x480.png" alt="Library as a list"><br>
+      <sub><b>As a list</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-keyboard-640x480.png" alt="Profile name with the on-screen keyboard"><br>
+      <sub><b>Your profile</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/images/pixelado-party-readme-settings-640x480.png" alt="Settings"><br>
+      <sub><b>Settings</b></sub>
+    </td>
+  </tr>
+</table>
+
+## At a glance
+
+- 🎉 **The Party** — host or join from the app; up to four consoles, each with its own character and the ping to
+  each player, in colour. The Party stays together from one game to the next.
+- 🎮 **Multi-card** — every console runs its own copy of the game, as on real DS consoles: the smoothest way to
+  play together.
+- 📡 **DS Download Play (Beta)** — single-card multiplayer: the others download the game from the host, with no
+  second copy. Several games only offer this mode. It needs your own DS BIOS and firmware (see Requirements).
+- 👾 **GBA** — Game Boy Advance games too, alone or in the Party, with link play for the games that support it:
+  Pokémon FireRed, LeafGreen and Emerald (Wireless Adapter: the Union Room), Ruby and Sapphire, and Advance Wars.
+  The generic link-cable multiplayer other games use (like Mario Kart: Super Circuit) isn't supported yet.
+- 📚 **Library** — one catalog per system, grid or list, favorites, recents, play time, saves, covers, and badges
+  for **Multi-card** and **DS Download Play** games.
+- 🔗 **[Direct Link](https://github.com/pixeladodev/direct-link)** — a direct link between the consoles with no
+  router: a better experience at home, and play away from home too.
+- 🔁 **It holds on** — a console that drops off the network finds its Party again.
+- 🔊 Menu sounds and touch-friendly rails, in **English** or **Spanish**. 🔄 Updates from inside the app.
+
+## Known issues
+
+- On very rare occasions a connection becomes very unstable, with pings of 200–400 ms. We are still working out
+  how to reproduce and fix it; restarting both consoles helps.
+
+## Requirements
+
+- A handheld running **BananaOS** (RG DS or RG DS Plus).
+- Your games in **roms/nds** (and **roms/gba**) on the card.
+- **Optional, for DS Download Play:** your own DS BIOS and firmware in the **bios** folder at the root of the
+  card: `bios7.bin` (16 KB), `bios9.bin` (4 KB), `firmware.bin` (256 KB). Pixelado Party doesn't include them.
+
+## Get it on your card
+
+**Option A — one installer file:** download
+**[Install-Pixelado-Party.sh](https://github.com/pixeladodev/pixelado-party/releases/latest/download/Install-Pixelado-Party.sh)**, copy it into **store/tiles** on the
+shared **banana** folder, reboot once, open **Apps** and run it.
+
+**Option B — the zip:** from the [latest release](https://github.com/pixeladodev/pixelado-party/releases/latest), unpack `pixelado-party-<version>.zip`, copy
+**pixelado-party** into **store/apps** and **Pixelado Party.sh** into **store/tiles**, then reboot once and open
+**Apps**. More steps in `INSTALL.txt`, inside the zip.
+
+Updates come from inside the app (Settings > Updates). To remove it: open the app, **START** (Settings), **Y**
+(Uninstall), **A**.
+
+## Feedback
+
+Found a bug or have an idea? Open an [issue](https://github.com/pixeladodev/pixelado-party/issues). This repository
+holds the releases and this page; the app's source code is not public.
+
+## Credits
+
+The DS core is based on **BananaDS** (SuperDrastic) and **melonDS**, and the GBA core on **gpSP**: both are GPLv3
+programs with their source in [pixelado-cores](https://github.com/pixeladodev/pixelado-cores). The look is
+Pixelado's design system, built on a renderer that follows **BananaOS**'s own (MIT). The multi-card list comes from
+[GameTDB](https://www.gametdb.com). Typeface: Pixelify Sans (OFL).
+
+**Pixelado Dev** — built with AI-assisted development and tested on real hardware. The app is free and closed
+source: it is licensed to you under the [EULA](EULA.md); [NOTICE](NOTICE) lists the credits, the trademarks and the
+permission to redistribute the unmodified official releases.
+
+## Support
+
+<a href="https://ko-fi.com/pixeladodev"><img src="docs/images/support-kofi.png" width="800" alt="Pixelado Dev: pixel-art apps that let handhelds play together. Support me on Ko-fi."></a>

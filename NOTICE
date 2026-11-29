@@ -1,0 +1,65 @@
+Pixelado Party
+Required Notice: Copyright (c) 2026 Pixelado Dev (https://github.com/pixeladodev)
+
+Pixelado Party is licensed under the PolyForm Strict License 1.0.0 (LICENSE), with the
+additional permission and the trademark terms below. It is not open source.
+
+The two are different things, for different objects:
+  - The source code of Pixelado Party is licensed under the PolyForm Strict License
+    1.0.0 (LICENSE). It is not published today.
+  - The app that users install is licensed to them under the End User Licence Agreement
+    in EULA.md, which ships with it.
+
+Additional permission: redistribution of official releases
+  In addition to the PolyForm Strict License, Pixelado Dev gives you permission to
+  redistribute the official release packages of Pixelado Party, as published by
+  Pixelado Dev on https://github.com/pixeladodev and on https://pixelado.dev,
+  unmodified and complete, including through app stores and download mirrors, free of
+  charge or as part of a free catalog, provided that this NOTICE, LICENSE and EULA.md
+  stay with them. This permission does not cover modified packages or packages built
+  from the source. Pixelado Dev may of course distribute and sell its own official
+  releases, free of charge or not, through any store or channel.
+
+Trademarks
+  "Pixelado", "Pixelado Party", the Pixelado logos and the characters (Nilo, Lumi,
+  Tavo, Kira, Rufo, Mina, Gala and Pixo) are Pixelado Dev's. Neither the license nor the permission
+  above grants any right to use them, except to name and show the unmodified official
+  releases you redistribute.
+
+Third-party parts, under their own licences
+  pixelado-ui's renderer follows the look of BananaOS's own menus and apps from
+  BananaLinux (MIT): the palette and accents of settings_pal.cpp, the row and key-hint
+  layout of RndsUI.cpp, and the box painter of the Activity app (store/apps/activity).
+  Copyright (c) 2026 JorreFog and the Banana contributors. MIT License:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in the
+    Software without restriction, including without limitation the rights to use,
+    copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+    Software, and to permit persons to whom the Software is furnished to do so,
+    subject to the following conditions: The above copyright notice and this
+    permission notice shall be included in all copies or substantial portions of the
+    Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+    WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+    CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+  stb_truetype.h and stb_image.h are public domain (Sean Barrett).
+  The typeface is Pixelify Sans (SIL Open Font License), already on the handheld at
+  /usr/share/banana/rnds/fonts. The multi-card list comes from GameTDB.
+
+The emulators
+  The emulators (the cores) are separate programs that come in Pixelado Party's
+  package and that it starts as their own processes; they are not part of Pixelado
+  Party, they share no code with it, and they keep their own licence. There are two
+  cores for the Nintendo DS and one for the Game Boy Advance, all GPLv3:
+
+  - pixelado-core-bananads, on BananaDS (from SuperDrastic) and melonDS: its LICENSE, NOTICE
+    and SOURCE are in cores/ds/, and its source at
+    https://github.com/pixeladodev/pixelado-cores. It is the one in the BananaOS and
+    the website builds.
+  - pixelado-core-melonds, on melonDS: the same licence, with its LICENSE, NOTICE and
+    SOURCE in cores/melonds/. It is the one in the Google Play build.
+  - pixelado-core-gpsp, on gpSP (which is GPL-2.0-or-later, combined here under the
+    GPL v3): its LICENSE, NOTICE and SOURCE are in cores/gba/.
