@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://party.pixelado.dev"><b>Website and guide</b></a> ·
   <a href="https://github.com/pixeladodev/pixelado-party/releases/latest/download/Install-Pixelado-Party.sh"><b>Download the installer</b></a> ·
   <a href="https://github.com/pixeladodev/pixelado-party/releases/latest">Latest release</a> ·
   <a href="https://ko-fi.com/pixeladodev">Support on Ko-fi</a>
@@ -14,6 +15,9 @@
 Pixelado Party turns two to four handhelds on the same Wi-Fi into a party: one console hosts, the others join, and
 the games see each other as real consoles do. The library is the app's home: covers or a list, favorites, recents,
 play time and saves.
+
+The website and the guide live at **[party.pixelado.dev](https://party.pixelado.dev)**: how to install it, how to
+play together and what each version brings.
 
 It plays Nintendo DS and Game Boy Advance games on its own cores, made for multiplayer: the DS core on **BananaDS**
 and **melonDS**, the GBA core on **gpSP** (both GPLv3, separate programs that come in the package; their source is
@@ -105,7 +109,7 @@ shared **banana** folder, reboot once, open **Apps** and run it.
 **pixelado-party** into **store/apps** and **Pixelado Party.sh** into **store/tiles**, then reboot once and open
 **Apps**. More steps in `INSTALL.txt`, inside the zip.
 
-Updates come from inside the app (Settings > Updates). To remove it: open the app, **START** (Settings), **Y**
+Updates come from inside the app (Settings > Updates). To remove it: open the app, **F** (Menu / Settings), **Y**
 (Uninstall), **A**.
 
 ## Feedback

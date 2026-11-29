@@ -1,0 +1,272 @@
+---
+import type { Lang } from '../data/home';
+import { home } from '../data/home';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang];
+const releasesUrl = 'https://github.com/pixeladodev/pixelado-party/releases/latest/';
+
+const guideInstall = lang === 'es' ? '/es/guide/install/' : '/guide/install/';
+const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
+---
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1>
+        {t.hero.titleStart}<em>{t.hero.titleAccent}</em>
+      </h1>
+      <p class="lede">{t.hero.lede}</p>
+
+      <div class="hero-actions" id="download">
+        <a class="btn" href={releasesUrl}>{t.hero.download}</a>
+        <a class="btn btn--ghost" href="#install">{t.hero.howto}</a>
+      </div>
+
+      <p class="hero-note">{t.hero.note}</p>
+    </div>
+
+    <div class="hero-stage">
+      <img
+        class="hero-logo"
+        src="/assets/brand/logo-4x.png"
+        width="320"
+        height="288"
+        alt={t.hero.logoAlt}
+        fetchpriority="high"
+      />
+      <div class="cast" role="group" aria-label={t.hero.castLabel}>
+        {
+          cast.map((name, i) => (
+            <span class="cast-member" style={`--i:${i}`}>
+              <span class="cast-bob">
+                <picture>
+                  <source media="(max-width: 560px)" srcset={`/assets/characters/${name}-3x.png`} />
+                  <img src={`/assets/characters/${name}-4x.png`} width="88" height="96" alt="" />
+                </picture>
+                <picture class="cast-blink">
+                  <source media="(max-width: 560px)" srcset={`/assets/characters/${name}-blink-3x.png`} />
+                  <img src={`/assets/characters/${name}-blink-4x.png`} width="88" height="96" alt="" />
+                </picture>
+              </span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">{t.steps.kicker}</span>
+      <h2>{t.steps.title}</h2>
+      <p>{t.steps.lede}</p>
+    </div>
+    <div class="steps">
+      {
+        t.steps.items.map((step) => (
+          <article class="plate step">
+            <img class="shot" src={step.image} width="640" height="980" alt={step.alt} loading="lazy" />
+            <div class="plate-body">
+              <span class="step-number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">{t.features.kicker}</span>
+      <h2>{t.features.title}</h2>
+      <p>{t.features.lede}</p>
+    </div>
+    <div class="cards">
+      {
+        t.features.items.map((feature) => (
+          <article class="plate card">
+            <img
+              src={`/assets/characters/${feature.icon}-4x.png`}
+              width="44"
+              height="48"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">{t.tour.kicker}</span>
+      <h2>{t.tour.title}</h2>
+      <p>{t.tour.lede}</p>
+    </div>
+    <p class="tour-hint">{t.tour.hint}</p>
+    <ul class="tour" tabindex="0" aria-label={t.tour.title}>
+      {
+        t.tour.shots.map((shot) => (
+          <li>
+            <figure>
+              <img src={shot.image} width="640" height="980" alt={shot.alt} loading="lazy" />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="systems">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">{t.systems.kicker}</span>
+      <h2>{t.systems.title}</h2>
+      <p>{t.systems.lede}</p>
+    </div>
+    <div class="systems">
+      {
+        t.systems.items.map((system) => (
+          <article class="plate system">
+            <div class="plate-body">
+              <span
+                class:list={[
+                  'tag',
+                  system.tag === 'soon' && 'tag--soon',
+                  system.tag === 'beta' && 'tag--beta',
+                ]}
+              >
+                {system.tag === 'soon'
+                  ? t.systems.soon
+                  : system.tag === 'beta'
+                    ? t.systems.beta
+                    : t.systems.available}
+              </span>
+              <h3>{system.title}</h3>
+              <p>{system.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="link-row">
+      {t.systems.cores}{' '}
+      <a href="https://github.com/pixeladodev/pixelado-cores">{t.systems.coresLink}</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="direct-link">
+  <div class="wrap">
+    <div class="plate">
+      <div class="plate-body direct-link-body">
+        <div>
+          <span class="kicker">{t.directLink.kicker}</span>
+          <h2>{t.directLink.title}</h2>
+          <p class="lede">{t.directLink.text}</p>
+          <a class="btn btn--ghost" href="https://github.com/pixeladodev/direct-link">{t.directLink.link}</a>
+        </div>
+        <img
+          class="direct-link-logo"
+          src="/assets/brand/direct-link-4x.png"
+          width="320"
+          height="288"
+          alt={t.directLink.logoAlt}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">{t.install.kicker}</span>
+      <h2>{t.install.title}</h2>
+    </div>
+    <div class="split">
+      <div class="plate">
+        <div class="plate-body">
+          <h3>{t.install.requirementsTitle}</h3>
+          <ul class="prose-list">
+            {t.install.requirements.map((item) => <li set:html={item} />)}
+          </ul>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="plate-body">
+          <h3>{t.install.stepsTitle}</h3>
+          <ol class="steps-list">
+            {t.install.steps.map((item) => <li set:html={item} />)}
+          </ol>
+          <p class="download-meta" set:html={t.install.zip} />
+          <p class="download-meta">
+            <a href={releasesUrl}>{t.install.zipLink}</a>
+            {' · '}
+            {t.install.android}
+          </p>
+          <p class="download-meta">
+            <a href={guideInstall}>{t.install.guideLink} ›</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="issues">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">{t.issues.kicker}</span>
+      <h2>{t.issues.title}</h2>
+    </div>
+    <div class="plate callout">
+      <div class="plate-body">
+        <ul class="prose-list">
+          {t.issues.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt support" id="support">
+  <div class="wrap">
+    <span class="kicker">{t.support.kicker}</span>
+    <h2>{t.support.title}</h2>
+    <p>{t.support.text}</p>
+    <a class="support-link" href="https://ko-fi.com/pixeladodev">
+      <img
+        class="support-banner"
+        src="/assets/images/support-kofi.png"
+        width="800"
+        height="200"
+        alt={t.support.alt}
+        loading="lazy"
+      />
+    </a>
+    <a class="btn btn--small support-mobile" href="https://ko-fi.com/pixeladodev">{t.support.button}</a>
+  </div>
+</section>

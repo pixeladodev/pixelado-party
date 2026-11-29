@@ -1,0 +1,129 @@
+---
+import downloadIcon from 'pixelarticons/svg/download.svg?raw';
+import bookIcon from 'pixelarticons/svg/book-open.svg?raw';
+import githubIcon from 'pixelarticons/svg/github.svg?raw';
+import menuIcon from 'pixelarticons/svg/menu.svg?raw';
+import closeIcon from 'pixelarticons/svg/close.svg?raw';
+import type { Lang } from '../data/home';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = (path: string) => (lang === 'es' ? `/es${path}` : path);
+
+const labels =
+  lang === 'es'
+    ? {
+        features: 'Funciones',
+        tour: 'Tour',
+        systems: 'Sistemas',
+        guide: 'Guía',
+        support: 'Apoyo',
+        download: 'Descargar',
+        language: 'Idioma',
+        main: 'Principal',
+        menu: 'Menú',
+        github: 'GitHub',
+      }
+    : {
+        features: 'Features',
+        tour: 'Tour',
+        systems: 'Systems',
+        guide: 'Guide',
+        support: 'Support',
+        download: 'Download',
+        language: 'Language',
+        main: 'Main',
+        menu: 'Menu',
+        github: 'GitHub',
+      };
+
+const guideHref = lang === 'es' ? '/es/guide/' : '/guide/';
+const repoHref = 'https://github.com/pixeladodev/pixelado-party';
+const releasesHref = `${repoHref}/releases/latest/`;
+const sections = [
+  { href: p('/#features'), label: labels.features },
+  { href: p('/#tour'), label: labels.tour },
+  { href: p('/#systems'), label: labels.systems },
+  { href: p('/#support'), label: labels.support },
+];
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={p('/')}>
+      <img src="/assets/brand/icon.png" width="36" height="36" alt="" />
+      <span>Pixelado Party</span>
+    </a>
+
+    <nav class="site-nav" aria-label={labels.main}>
+      {sections.map((item) => <a class="nav-section" href={item.href}>{item.label}</a>)}
+      <a class="nav-guide" href={guideHref}>
+        <span class="nav-icon" aria-hidden="true" set:html={bookIcon} />
+        {labels.guide}
+      </a>
+      <span class="lang-switch" role="group" aria-label={labels.language}>
+        <a href="/" aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
+        <a href="/es/" aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
+      </span>
+      <a class="nav-github" href={repoHref} aria-label={labels.github} title={labels.github}>
+        <span class="nav-icon" aria-hidden="true" set:html={githubIcon} />
+      </a>
+      <a class="btn btn--small" href={releasesHref}>
+        <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+        {labels.download}
+      </a>
+    </nav>
+
+    <div class="nav-mobile">
+      <a class="nav-github" href={repoHref} aria-label={labels.github} title={labels.github}>
+        <span class="nav-icon" aria-hidden="true" set:html={githubIcon} />
+      </a>
+      <details class="nav-drawer">
+        <summary aria-label={labels.menu} title={labels.menu}>
+          <span class="nav-icon drawer-menu" aria-hidden="true" set:html={menuIcon} />
+          <span class="nav-icon drawer-close" aria-hidden="true" set:html={closeIcon} />
+        </summary>
+        <div class="nav-drawer-panel">
+          {sections.map((item) => <a class="drawer-link" href={item.href}>{item.label}</a>)}
+          <a class="drawer-link" href={guideHref}>
+            <span class="nav-icon" aria-hidden="true" set:html={bookIcon} />
+            {labels.guide}
+          </a>
+          <span class="lang-switch" role="group" aria-label={labels.language}>
+            <a href="/" aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
+            <a href="/es/" aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
+          </span>
+          <a class="btn btn--small" href={releasesHref}>
+            <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+            {labels.download}
+          </a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const closeDrawer = (drawer: HTMLDetailsElement | null) => {
+    if (!drawer) return;
+    drawer.open = false;
+    drawer.querySelector('summary')?.focus();
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('.nav-drawer a').forEach((link) => {
+    link.addEventListener('click', () => closeDrawer(link.closest('details')));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    closeDrawer(document.querySelector<HTMLDetailsElement>('.nav-drawer[open]'));
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    const drawer = document.querySelector<HTMLDetailsElement>('.nav-drawer[open]');
+    if (drawer && !drawer.contains(event.target as Node)) closeDrawer(drawer);
+  });
+</script>

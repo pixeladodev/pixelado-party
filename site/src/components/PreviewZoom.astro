@@ -1,0 +1,16 @@
+---
+// Click any screenshot to enlarge it; nothing to render.
+---
+
+<script>
+  import mediumZoom from 'medium-zoom';
+
+  const open = () =>
+    mediumZoom('.sl-markdown-content img, .step .shot, .tour img', {
+      background: 'rgba(7, 11, 23, 0.94)',
+      margin: 24,
+    });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open);
+  else open();
+</script>

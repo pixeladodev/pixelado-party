@@ -1,0 +1,163 @@
+/* Starlight, dressed in Pixelado's night palette. */
+:root {
+  --sl-font: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+  --sl-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --sl-color-white: #eaf0ff;
+  --sl-color-black: #070b17;
+  --sl-color-bg: #0b1124;
+  --sl-color-bg-nav: #070b17;
+  --sl-color-bg-sidebar: #101833;
+  --sl-color-bg-inline-code: #101833;
+  --sl-color-bg-accent: #3d7dff;
+  --sl-color-text: #eaf0ff;
+  --sl-color-text-accent: #9cbeff;
+  --sl-color-text-invert: #070b17;
+
+  --sl-color-accent-low: #1a3c99;
+  --sl-color-accent: #3d7dff;
+  --sl-color-accent-high: #9cbeff;
+
+  --sl-color-gray-1: #eaf0ff;
+  --sl-color-gray-2: #c8d3f2;
+  --sl-color-gray-3: #9aa8d6;
+  --sl-color-gray-4: #5e73b8;
+  --sl-color-gray-5: #2b3c7a;
+  --sl-color-gray-6: #16214a;
+  --sl-color-gray-7: #101833;
+
+  --sl-color-hairline: #1f2d61;
+  --sl-color-hairline-light: #2b3c7a;
+  --sl-color-hairline-shade: #070b17;
+
+  --sl-color-blue-low: #101833;
+  --sl-color-blue: #3d7dff;
+  --sl-color-blue-high: #9cbeff;
+  --sl-color-green-low: #0f2a22;
+  --sl-color-green: #5edb8a;
+  --sl-color-green-high: #a9f0c4;
+  --sl-color-orange-low: #2a2210;
+  --sl-color-orange: #ffc24a;
+  --sl-color-orange-high: #ffe29a;
+  --sl-color-red-low: #2a1018;
+  --sl-color-red: #ff4f6e;
+  --sl-color-red-high: #ffa3b3;
+  --sl-color-purple-low: #1a1433;
+  --sl-color-purple: #7a5cff;
+  --sl-color-purple-high: #c2b2ff;
+
+  --sl-content-width: 48rem;
+}
+
+body {
+  font-size: 18px;
+  background-image:
+    radial-gradient(circle, #101833 1px, transparent 1.4px),
+    radial-gradient(circle, #101833 1px, transparent 1.4px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: auto;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.site-title {
+  font-weight: 500;
+}
+
+header.header {
+  border-bottom: 2px solid var(--sl-color-hairline-light);
+}
+
+.sidebar-pane {
+  border-inline-end: 2px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 600px;
+  height: auto;
+  margin-inline: auto;
+  image-rendering: auto;
+  border: 2px solid var(--sl-color-hairline-light);
+  background: var(--sl-color-black);
+}
+
+.sl-markdown-content strong {
+  font-weight: 600;
+}
+
+
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content a {
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content blockquote,
+.sl-markdown-content .starlight-aside {
+  border-radius: 0;
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px)
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 3px;
+}
+
+@media (min-resolution: 2dppx) {
+  body {
+    -webkit-font-smoothing: none;
+  }
+}
+
+/* The guide on a 1920-wide monitor: a wider measure and rem-based sizes a step up. */
+@media (min-width: 1600px) {
+  html {
+    font-size: 18px;
+  }
+
+  body {
+    font-size: 20px;
+  }
+
+  :root {
+    --sl-content-width: 50rem;
+  }
+}

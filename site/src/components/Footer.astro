@@ -1,0 +1,60 @@
+---
+import type { Lang } from '../data/home';
+import { home } from '../data/home';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang].footer;
+const p = (path: string) => (lang === 'es' ? `/es${path}` : path);
+const guideHref = lang === 'es' ? '/es/guide/' : '/guide/';
+const repo = 'https://github.com/pixeladodev/pixelado-party';
+const releaseUrl = `${repo}/releases/latest/`;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-heading">{t.brand}</p>
+        <p>{t.brandText}</p>
+      </div>
+      <nav aria-label={t.product}>
+        <p class="footer-heading">{t.product}</p>
+        <ul>
+          <li><a href={p('/')}>{t.download}</a></li>
+          <li><a href={p('/#install')}>{t.install}</a></li>
+          <li><a href={guideHref}>{t.guide}</a></li>
+          <li><a href={releaseUrl}>{t.release}</a></li>
+          <li><a href={repo + '/issues'}>{t.issues}</a></li>
+        </ul>
+      </nav>
+      <nav aria-label={t.project}>
+        <p class="footer-heading">{t.project}</p>
+        <ul>
+          <li><a href={repo}>{t.github}</a></li>
+          <li><a href="https://github.com/pixeladodev/direct-link">{t.directLink}</a></li>
+          <li><a href="https://ko-fi.com/pixeladodev">Ko-fi</a></li>
+        </ul>
+      </nav>
+      <nav aria-label={t.legal}>
+        <p class="footer-heading">{t.legal}</p>
+        <ul>
+          <li><a href={repo + '/blob/main/EULA.md'}>{t.eula}</a></li>
+          <li><a href={repo + '/blob/main/NOTICE'}>{t.notice}</a></li>
+          <li><a href="https://github.com/pixeladodev/pixelado-cores">{t.cores}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-legal">
+      {t.privacy} · <span class="nowrap">© 2026 Pixelado Dev</span>
+    </p>
+    <p class="footer-legal footer-credit">
+      Icons: <a href="https://github.com/halfmage/pixelarticons">Pixelarticons</a>
+      (<a href="/licenses/pixelarticons-MIT.txt">MIT</a>) · Type:
+      <a href="/licenses/pixelify-sans-OFL.txt">Pixelify Sans</a> (OFL)
+    </p>
+  </div>
+</footer>

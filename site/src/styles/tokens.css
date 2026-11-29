@@ -1,0 +1,99 @@
+/* Fonts come from Fontsource (src/styles/fonts.css). */
+/* Pixelado design tokens, copied by hand from pixelado-ui/tokens/tokens.json.
+   The palette, the pixel font and the stepped corners are the brand: never round a corner. */
+
+:root {
+  --night-950: #070b17;
+  --night-900: #0b1124;
+  --night-850: #101833;
+  --night-800: #16214a;
+  --night-700: #1f2d61;
+  --night-600: #2b3c7a;
+  --night-400: #5e73b8;
+  --ink: #eaf0ff;
+  --ink-muted: #9aa8d6;
+  --on-accent: #070b17;
+  --accent: #3d7dff;
+  --accent-light: #9cbeff;
+  --accent-dark: #1a3c99;
+  --glow: #45d4ff;
+  --good: #5edb8a;
+  --warn: #ffc24a;
+  --bad: #ff4f6e;
+
+  --font-pixel: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --edge: 2px;
+  --corner: 8px;
+  --shadow-hard: 3px 3px 0 var(--night-950);
+
+  /* a corner cut in pixel steps: 8px in three steps of 2–4px, never a curve */
+  --cut: polygon(
+    0 var(--corner),
+    2px var(--corner),
+    2px calc(var(--corner) - 2px),
+    4px calc(var(--corner) - 2px),
+    4px calc(var(--corner) - 4px),
+    calc(var(--corner) - 2px) calc(var(--corner) - 4px),
+    calc(var(--corner) - 2px) 2px,
+    var(--corner) 2px,
+    var(--corner) 0,
+    calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) 2px,
+    calc(100% - var(--corner) + 2px) 2px,
+    calc(100% - var(--corner) + 2px) calc(var(--corner) - 4px),
+    calc(100% - 4px) calc(var(--corner) - 4px),
+    calc(100% - 4px) calc(var(--corner) - 2px),
+    calc(100% - 2px) calc(var(--corner) - 2px),
+    calc(100% - 2px) var(--corner),
+    100% var(--corner),
+    100% calc(100% - var(--corner)),
+    calc(100% - 2px) calc(100% - var(--corner)),
+    calc(100% - 2px) calc(100% - var(--corner) + 2px),
+    calc(100% - 4px) calc(100% - var(--corner) + 2px),
+    calc(100% - 4px) calc(100% - var(--corner) + 4px),
+    calc(100% - var(--corner) + 2px) calc(100% - var(--corner) + 4px),
+    calc(100% - var(--corner) + 2px) calc(100% - 2px),
+    calc(100% - var(--corner)) calc(100% - 2px),
+    calc(100% - var(--corner)) 100%,
+    var(--corner) 100%,
+    var(--corner) calc(100% - 2px),
+    calc(var(--corner) - 2px) calc(100% - 2px),
+    calc(var(--corner) - 2px) calc(100% - var(--corner) + 4px),
+    4px calc(100% - var(--corner) + 4px),
+    4px calc(100% - var(--corner) + 2px),
+    2px calc(100% - var(--corner) + 2px),
+    2px calc(100% - var(--corner))
+  );
+}
+
+/* Cross-document fades where the browser supports them; nothing to load, nothing to run. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* medium-zoom leaves layering to the app: keep the enlarged screenshot above the header and sidebars. */
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 1000;
+}
