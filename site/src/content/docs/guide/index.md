@@ -4,7 +4,7 @@ description: Everything you need to install Pixelado Party, create a Party and p
 ---
 
 Pixelado Party turns two to four handhelds on the same Wi-Fi into one Party. This guide covers the whole app, from
-the first install to the in-game menu.
+the first install to the in-game menu. The guide is for the BananaOS app; an Android app is on the way.
 
 :::tip[New here?]
 Start with [Install and update](/guide/install/), then [Host or join a Party](/guide/party/).

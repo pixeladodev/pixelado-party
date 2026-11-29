@@ -4,7 +4,8 @@ description: Pon Pixelado Party en tu tarjeta, mantenlo al día y quítalo cuand
 ---
 
 Pixelado Party es un programa para **BananaOS**, en las Anbernic **RG DS** y **RG DS Plus**. Es una sola app: los
-cores del emulador vienen dentro, así que no hay nada más que instalar.
+cores del emulador vienen dentro, así que no hay nada más que instalar. Una app de Android está en camino: una
+app aparte, sin descarga todavía.
 
 ## Lo que necesitas
 

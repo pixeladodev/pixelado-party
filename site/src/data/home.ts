@@ -11,6 +11,8 @@ export interface Copy {
     download: string;
     howto: string;
     note: string;
+    androidLabel: string;
+    androidSoon: string;
     castLabel: string;
     logoAlt: string;
   };
@@ -122,6 +124,8 @@ export const home: Record<Lang, Copy> = {
       download: 'Download for BananaOS',
       howto: 'How to install',
       note: 'Free · No account · No cookies · Your games stay on your card',
+      androidLabel: 'Android app',
+      androidSoon: 'coming soon',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala and Pixo',
       logoAlt: 'Pixelado Party: four characters in a ring, each with a gamepad, around a party star',
     },
@@ -280,7 +284,7 @@ export const home: Record<Lang, Copy> = {
       zip: 'Prefer the zip? Unpack it, copy <code class="code-inline">pixelado-party</code> to <code class="code-inline">store/apps</code> and <code class="code-inline">Pixelado Party.sh</code> to <code class="code-inline">store/tiles</code>, then reboot.',
       guideLink: 'Open the full guide',
       zipLink: 'Installer and zip on GitHub',
-      android: 'Android: coming soon',
+      android: 'Android: coming soon. A separate app, no date yet.',
     },
     issues: {
       kicker: 'Known issues',
@@ -313,7 +317,7 @@ export const home: Record<Lang, Copy> = {
       notice: 'Credits and notices',
       cores: 'Core source (GPL-3)',
       brand: 'Pixelado Party',
-      brandText: 'Local wireless multiplayer, DS Download Play and your library, in one app for BananaOS.',
+      brandText: 'Local wireless multiplayer, DS Download Play and your library, in one app for BananaOS. An Android app is on the way.',
       privacy: 'This site uses no cookies and no trackers. The app works on your local network and needs no account.',
     },
   },
@@ -341,6 +345,8 @@ export const home: Record<Lang, Copy> = {
       download: 'Descargar para BananaOS',
       howto: 'Cómo instalar',
       note: 'Gratis · Sin cuenta · Sin cookies · Tus juegos se quedan en tu tarjeta',
+      androidLabel: 'App de Android',
+      androidSoon: 'próximamente',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala y Pixo',
       logoAlt: 'Pixelado Party: cuatro personajes en ronda, cada uno con su mando, alrededor de una estrella de fiesta',
     },
@@ -499,7 +505,7 @@ export const home: Record<Lang, Copy> = {
       zip: '¿Prefieres el zip? Descomprímelo, copia <code class="code-inline">pixelado-party</code> en <code class="code-inline">store/apps</code> y <code class="code-inline">Pixelado Party.sh</code> en <code class="code-inline">store/tiles</code>, y reinicia.',
       guideLink: 'Abrir la guía completa',
       zipLink: 'Instalador y zip en GitHub',
-      android: 'Android: próximamente',
+      android: 'Android: próximamente. Una app aparte, sin fecha todavía.',
     },
     issues: {
       kicker: 'Problemas conocidos',
@@ -532,7 +538,7 @@ export const home: Record<Lang, Copy> = {
       notice: 'Créditos y avisos',
       cores: 'Código de los cores (GPL-3)',
       brand: 'Pixelado Party',
-      brandText: 'Multijugador inalámbrico local, Descarga DS y tu biblioteca, en una app para BananaOS.',
+      brandText: 'Multijugador inalámbrico local, Descarga DS y tu biblioteca, en una app para BananaOS. Una app de Android está en camino.',
       privacy: 'Este sitio no usa cookies ni rastreadores. La app funciona en tu red local y no necesita cuenta.',
     },
   },

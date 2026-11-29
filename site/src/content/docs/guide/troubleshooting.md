@@ -47,6 +47,11 @@ Updates download from GitHub, so the console needs internet at that moment. If t
 consoles have no internet: disconnect first. If it still fails, download the installer again and run it; the
 update and the installer do the same thing.
 
+## Does it run on Android?
+
+Not yet. An Android app is on the way: a separate app for phones, with its own download when it is ready. Nothing
+to install today.
+
 ## Where to report
 
 Open an [issue](https://github.com/pixeladodev/pixelado-party/issues) with what you were doing, the consoles, and

@@ -47,6 +47,11 @@ Las actualizaciones se descargan de GitHub, así que la consola necesita interne
 activo (Direct Link), las consolas no tienen internet: desconecta primero. Si sigue fallando, descarga el instalador
 otra vez y ejecútalo; la actualización y el instalador hacen lo mismo.
 
+## ¿Se puede jugar en Android?
+
+Todavía no. Una app de Android está en camino: una app aparte para teléfonos, con su propia descarga cuando esté
+lista. Hoy no hay nada que instalar.
+
 ## Dónde reportar
 
 Abre un [issue](https://github.com/pixeladodev/pixelado-party/issues) con lo que estabas haciendo, las consolas y el

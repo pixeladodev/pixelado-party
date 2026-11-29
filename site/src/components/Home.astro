@@ -1,4 +1,5 @@
 ---
+import androidIcon from 'pixelarticons/svg/android.svg?raw';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
 
@@ -27,6 +28,11 @@ const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
         <a class="btn" href={releasesUrl}>{t.hero.download}</a>
         <a class="btn btn--ghost" href="#install">{t.hero.howto}</a>
       </div>
+
+      <p class="hero-coming">
+        <span class="hero-coming-icon" aria-hidden="true" set:html={androidIcon} />
+        <span><strong>{t.hero.androidLabel}</strong> · {t.hero.androidSoon}</span>
+      </p>
 
       <p class="hero-note">{t.hero.note}</p>
     </div>
@@ -224,9 +230,8 @@ const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
           <p class="download-meta" set:html={t.install.zip} />
           <p class="download-meta">
             <a href={releasesUrl}>{t.install.zipLink}</a>
-            {' · '}
-            {t.install.android}
           </p>
+          <p class="download-meta" id="android">{t.install.android}</p>
           <p class="download-meta">
             <a href={guideInstall}>{t.install.guideLink} ›</a>
           </p>

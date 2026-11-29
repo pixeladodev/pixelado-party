@@ -4,7 +4,8 @@ description: Put Pixelado Party on your card, keep it up to date and remove it w
 ---
 
 Pixelado Party is a program for **BananaOS**, on the Anbernic **RG DS** and **RG DS Plus**. It is one app: the
-emulator cores come inside it, so there is nothing else to install.
+emulator cores come inside it, so there is nothing else to install. An Android app is on the way: a separate app,
+with nothing to download yet.
 
 ## What you need
 
