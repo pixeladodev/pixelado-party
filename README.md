@@ -29,37 +29,37 @@ Hosting opens the Party: you are P1, and friends on the network see it. A guest 
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-choose-640x480.png" alt="Host or join the Party"><br>
+      <img src="assets/images/pixelado-party-readme-choose-640x480.png" alt="Host or join the Party"><br>
       <sub><b>Host or join</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-join-640x480.png" alt="Parties on your network"><br>
+      <img src="assets/images/pixelado-party-readme-join-640x480.png" alt="Parties on your network"><br>
       <sub><b>Find a Party</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-room-host-640x480.png" alt="Your Party, with P1 to P4 and their characters"><br>
+      <img src="assets/images/pixelado-party-readme-room-host-640x480.png" alt="Your Party, with P1 to P4 and their characters"><br>
       <sub><b>Your Party</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-room-guest-640x480.png" alt="A guest in the Party"><br>
+      <img src="assets/images/pixelado-party-readme-room-guest-640x480.png" alt="A guest in the Party"><br>
       <sub><b>Joined</b></sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-library-grid-640x480.png" alt="Library as covers, with the Party on top"><br>
+      <img src="assets/images/pixelado-party-readme-library-grid-640x480.png" alt="Library as covers, with the Party on top"><br>
       <sub><b>The library</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-library-list-640x480.png" alt="Library as a list"><br>
+      <img src="assets/images/pixelado-party-readme-library-list-640x480.png" alt="Library as a list"><br>
       <sub><b>As a list</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-keyboard-640x480.png" alt="Profile name with the on-screen keyboard"><br>
+      <img src="assets/images/pixelado-party-readme-keyboard-640x480.png" alt="Profile name with the on-screen keyboard"><br>
       <sub><b>Your profile</b></sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/images/pixelado-party-readme-settings-640x480.png" alt="Settings"><br>
+      <img src="assets/images/pixelado-party-readme-settings-640x480.png" alt="Settings"><br>
       <sub><b>Settings</b></sub>
     </td>
   </tr>
@@ -126,4 +126,4 @@ permission to redistribute the unmodified official releases.
 
 ## Support
 
-<a href="https://ko-fi.com/pixeladodev"><img src="docs/images/support-kofi.png" width="800" alt="Pixelado Dev: pixel-art apps that let handhelds play together. Support me on Ko-fi."></a>
+<a href="https://ko-fi.com/pixeladodev"><img src="assets/images/support-kofi.png" width="800" alt="Pixelado Dev: pixel-art apps that let handhelds play together. Support me on Ko-fi."></a>
