@@ -16,6 +16,19 @@ export interface Copy {
     castLabel: string;
     logoAlt: string;
   };
+  video: {
+    kicker: string;
+    title: string;
+    lede: string;
+    playLabel: string;
+    posterAlt: string;
+    duration: string;
+    caption: string;
+    youtubeLink: string;
+    watchUrl: string;
+    embedSrc: string;
+    iframeTitle: string;
+  };
   steps: {
     kicker: string;
     title: string;
@@ -128,6 +141,21 @@ export const home: Record<Lang, Copy> = {
       androidSoon: 'coming soon',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala and Pixo',
       logoAlt: 'Pixelado Party: four characters in a ring, each with a gamepad, around a party star',
+    },
+    video: {
+      kicker: 'Video',
+      title: 'A whole session in a taxi',
+      lede:
+        'An RG DS and an RG DS Plus, one taxi, no router: Direct Link joins the consoles, DS Download Play sends the game to the guest, and a full session of Mario Party DS, New Super Mario Bros. and Mario Kart DS follows.',
+      playLabel: 'Play the video: a whole session in a taxi, 3 minutes 41 seconds',
+      posterAlt:
+        'An RG DS and an RG DS Plus in a taxi: one says Mario lost, the other says Luigi won, in the same Mario Party DS minigame',
+      duration: '3:41',
+      caption: 'Spanish audio, with automatic English dubbing and captions.',
+      youtubeLink: 'Watch on YouTube',
+      watchUrl: 'https://youtu.be/lRpqvAPYYg4',
+      embedSrc: 'https://www.youtube-nocookie.com/embed/lRpqvAPYYg4?hl=en&cc_lang_pref=en&cc_load_policy=1',
+      iframeTitle: 'Local multiplayer on two RG DS outside home: in a taxi',
     },
     steps: {
       kicker: 'In three steps',
@@ -349,6 +377,21 @@ export const home: Record<Lang, Copy> = {
       androidSoon: 'próximamente',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala y Pixo',
       logoAlt: 'Pixelado Party: cuatro personajes en ronda, cada uno con su mando, alrededor de una estrella de fiesta',
+    },
+    video: {
+      kicker: 'Vídeo',
+      title: 'Una sesión entera en un taxi',
+      lede:
+        'Una RG DS y una RG DS Plus, un taxi y ningún router: Direct Link une las consolas, la Descarga DS le manda el juego al invitado y sigue una sesión completa de Mario Party DS, New Super Mario Bros. y Mario Kart DS.',
+      playLabel: 'Reproducir el vídeo: una sesión entera en un taxi, 3 minutos 41 segundos',
+      posterAlt:
+        'Una RG DS y una RG DS Plus en un taxi: una dice que Mario perdió y la otra que ganó Luigi, en el mismo minijuego de Mario Party DS',
+      duration: '3:41',
+      caption: 'Audio en español, con doblaje automático al inglés.',
+      youtubeLink: 'Ver en YouTube',
+      watchUrl: 'https://youtu.be/lRpqvAPYYg4',
+      embedSrc: 'https://www.youtube-nocookie.com/embed/lRpqvAPYYg4?hl=es&cc_lang_pref=es',
+      iframeTitle: 'Multijugador local en dos RG DS fuera de casa: en un taxi',
     },
     steps: {
       kicker: 'En tres pasos',

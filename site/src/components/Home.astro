@@ -68,6 +68,54 @@ const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
   </div>
 </section>
 
+<section class="section section--alt" id="video">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">{t.video.kicker}</span>
+      <h2>{t.video.title}</h2>
+      <p>{t.video.lede}</p>
+    </div>
+
+    <figure class="video">
+      <div
+        class="video-frame"
+        data-video
+        data-src={t.video.embedSrc}
+        data-title={t.video.iframeTitle}
+      >
+        <div class="video-stage">
+          <img
+            class="video-poster"
+            src="/assets/images/party-taxi-poster-1280x720.jpg"
+            srcset="/assets/images/party-taxi-poster-640x360.jpg 640w, /assets/images/party-taxi-poster-1280x720.jpg 1280w, /assets/images/party-taxi-poster-1920x1080.jpg 1920w"
+            sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 924px) calc(100vw - 44px), 876px"
+            width="1280"
+            height="720"
+            alt={t.video.posterAlt}
+            loading="lazy"
+            decoding="async"
+          />
+          <a
+            class="video-play"
+            href={t.video.watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-video-play
+            aria-label={t.video.playLabel}
+          >
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </a>
+          <span class="video-duration" aria-hidden="true">{t.video.duration}</span>
+        </div>
+      </div>
+      <figcaption class="video-caption">
+        <span>{t.video.caption}</span>
+        <a href={t.video.watchUrl} target="_blank" rel="noopener noreferrer">{t.video.youtubeLink}</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -275,3 +323,34 @@ const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
     <a class="btn btn--small support-mobile" href="https://ko-fi.com/pixeladodev">{t.support.button}</a>
   </div>
 </section>
+
+<script>
+  const frames = document.querySelectorAll<HTMLElement>('[data-video]');
+
+  frames.forEach((frame) => {
+    const play = frame.querySelector<HTMLAnchorElement>('[data-video-play]');
+    const src = frame.dataset.src;
+    const title = frame.dataset.title;
+    if (!play || !src || !title) return;
+
+    play.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const url = new URL(src);
+      url.searchParams.set('autoplay', '1');
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'video-iframe';
+      iframe.src = url.href;
+      iframe.title = title;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+
+      const stage = frame.querySelector<HTMLElement>('.video-stage') ?? frame;
+      stage.replaceChildren(iframe);
+      iframe.focus({ preventScroll: true });
+    });
+  });
+</script>
