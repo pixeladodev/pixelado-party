@@ -146,7 +146,7 @@ export const home: Record<Lang, Copy> = {
       kicker: 'Video',
       title: 'A whole session in a taxi',
       lede:
-        'An RG DS and an RG DS Plus, one taxi, no router: Direct Link joins the consoles, DS Download Play sends the game to the guest, and a full session of Mario Party DS, New Super Mario Bros. and Mario Kart DS follows.',
+        'An RG DS and an RG DS Plus, one taxi, no router: Direct Link joins the consoles, DS Download Play sends Mario Party DS to the guest, and New Super Mario Bros. and Mario Kart DS are then played Multi-card, with a copy on each console.',
       playLabel: 'Play the video: a whole session in a taxi, 3 minutes 41 seconds',
       posterAlt:
         'An RG DS and an RG DS Plus in a taxi: one says Mario lost, the other says Luigi won, in the same Mario Party DS minigame',
@@ -382,7 +382,7 @@ export const home: Record<Lang, Copy> = {
       kicker: 'Vídeo',
       title: 'Una sesión entera en un taxi',
       lede:
-        'Una RG DS y una RG DS Plus, un taxi y ningún router: Direct Link une las consolas, la Descarga DS le manda el juego al invitado y sigue una sesión completa de Mario Party DS, New Super Mario Bros. y Mario Kart DS.',
+        'Una RG DS y una RG DS Plus, un taxi y ningún router: Direct Link une las consolas, la Descarga DS le manda Mario Party DS al invitado; New Super Mario Bros. y Mario Kart DS se juegan en Multi-card, con una copia en cada consola.',
       playLabel: 'Reproducir el vídeo: una sesión entera en un taxi, 3 minutos 41 segundos',
       posterAlt:
         'Una RG DS y una RG DS Plus en un taxi: una dice que Mario perdió y la otra que ganó Luigi, en el mismo minijuego de Mario Party DS',
