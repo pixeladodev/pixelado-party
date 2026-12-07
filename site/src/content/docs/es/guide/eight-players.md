@@ -11,14 +11,9 @@ cambia es la sala: una **grilla de 2×4**, **n/8** en la cabecera y un tope real
 
 ## Actívalo en Ajustes
 
-En la consola que va a alojar, abre **Ajustes** (**F**):
+En la consola que va a alojar, abre **Ajustes** (**F**) y pon **Parties de hasta 8** en **Encendido**. Viene apagado y lleva la etiqueta Experimental.
 
-1. Pon **Tipo de Party** en **Nueva**. La Party clásica se queda en 2 a 4.
-2. Pon **Parties de hasta 8** en **Encendido**. Viene apagado y lleva la etiqueta Experimental.
-
-Si **Parties de hasta 8** aparece en gris, **Tipo de Party** es **Clásica**. Cambia a **Nueva** primero.
-
-<img src="/assets/images/es/guide/pixelado-party-experimental-settings-640x980.png" alt="Ajustes con Parties de hasta 8 encendido y Tipo de Party en Nueva" width="640" height="980" loading="lazy">
+<img src="/assets/images/es/guide/pixelado-party-experimental-settings-640x980.png" alt="Ajustes con Parties de hasta 8 encendido" width="640" height="980" loading="lazy">
 
 El ajuste solo sirve para alojar. Se aplica a la próxima Party que abras, no a una que ya esté abierta.
 
@@ -134,8 +129,3 @@ a 8, un juego de GBA muestra **MÁX 4**.
 
 Nada. Una Party de 2 a 4 sigue siendo lo normal, y el ajuste solo afecta a las Parties que abras con él encendido.
 Tus invitados no lo necesitan, y unirte a una Party de 5 a 8 no cambia tu ajuste.
-
-### ¿Por qué el ajuste está en gris?
-
-**Tipo de Party** es **Clásica**. Las Parties clásicas siguen siendo de 2 a 4; cambia **Tipo de Party** a
-**Nueva**.

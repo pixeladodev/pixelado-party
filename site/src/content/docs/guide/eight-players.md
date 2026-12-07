@@ -11,14 +11,9 @@ is the room: a **2×4 grid**, **n/8** in the header, and a real limit set by the
 
 ## Turn it on in Settings
 
-On the console that will host, open **Settings** (**F**):
+On the console that will host, open **Settings** (**F**) and set **Parties up to 8** to **On**. It is off by default and carries an Experimental label.
 
-1. Set **Party type** to **New**. The Classic Party stays at 2 to 4.
-2. Set **Parties up to 8** to **On**. It is off by default and carries an Experimental label.
-
-If **Parties up to 8** is greyed out, **Party type** is **Classic**. Switch it to **New** first.
-
-<img src="/assets/images/guide/pixelado-party-experimental-settings-640x980.png" alt="Settings with Parties up to 8 set to On and Party type set to New" width="640" height="980" loading="lazy">
+<img src="/assets/images/guide/pixelado-party-experimental-settings-640x980.png" alt="Settings with Parties up to 8 set to On" width="640" height="980" loading="lazy">
 
 The opt-in only affects hosting. It applies to the next Party you open, not to one that is already open.
 
@@ -130,7 +125,3 @@ shows **MAX 4**.
 
 Nothing. A Party of 2 to 4 is still the default, and the setting only affects Parties you host with it on. Your
 guests do not need it, and joining a Party of 5 to 8 does not change your setting.
-
-### Why is the setting greyed out?
-
-**Party type** is **Classic**. Classic Parties stay at 2 to 4; switch **Party type** to **New**.
