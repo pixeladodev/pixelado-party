@@ -18,7 +18,7 @@ body {
   line-height: 1.5;
   color: var(--ink);
   background: var(--night-900);
-  -webkit-font-smoothing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
@@ -1175,13 +1175,6 @@ section:target .section-head h2 {
   border-top: 0;
   padding-top: 0;
   font-size: 13px;
-}
-
-/* On a 1x monitor the pixel font needs the system's smoothing; on 2x it is crisp without it. */
-@media (min-resolution: 2dppx) {
-  body {
-    -webkit-font-smoothing: none;
-  }
 }
 
 /* ---------- responsive ---------- */

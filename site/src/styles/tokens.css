@@ -21,7 +21,7 @@
   --warn: #ffc24a;
   --bad: #ff4f6e;
 
-  --font-pixel: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+  --font-pixel: 'Geist Pixel', 'Trebuchet MS', sans-serif;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -96,4 +96,12 @@
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
   z-index: 1000;
+}
+
+/* Wide screens: tighten all text, headings and labels included. */
+@media (min-width: 1200px) {
+  body,
+  body * {
+    letter-spacing: -0.02em !important;
+  }
 }

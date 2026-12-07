@@ -1,6 +1,6 @@
 /* Starlight, dressed in Pixelado's night palette. */
 :root {
-  --sl-font: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+  --sl-font: 'Geist Pixel', 'Trebuchet MS', sans-serif;
   --sl-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --sl-color-white: #eaf0ff;
@@ -57,7 +57,7 @@ body {
   background-size: 8px 8px;
   background-position: 0 0, 4px 4px;
   background-attachment: fixed;
-  -webkit-font-smoothing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 img {
@@ -139,12 +139,6 @@ header.header {
 :focus-visible {
   outline: 2px solid var(--sl-color-accent-high);
   outline-offset: 3px;
-}
-
-@media (min-resolution: 2dppx) {
-  body {
-    -webkit-font-smoothing: none;
-  }
 }
 
 /* The guide on a 1920-wide monitor: a wider measure and rem-based sizes a step up. */
