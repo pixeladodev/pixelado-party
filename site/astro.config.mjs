@@ -48,6 +48,7 @@ export default defineConfig({
             { label: 'Nintendo DS', translations: { es: 'Nintendo DS' }, slug: 'guide/nds' },
             { label: 'Game Boy Advance', translations: { es: 'Game Boy Advance' }, slug: 'guide/gba' },
             { label: 'The in-game menu', translations: { es: 'El menú del juego' }, slug: 'guide/menu' },
+            { label: 'Parties of up to 8', translations: { es: 'Parties de hasta 8' }, slug: 'guide/eight-players' },
           ],
         },
         {

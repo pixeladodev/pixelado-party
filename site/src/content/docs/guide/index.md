@@ -21,6 +21,7 @@ Start with [Install and update](/guide/install/), then [Host or join a Party](/g
 - [Nintendo DS](/guide/nds/) — Multi-card, DS Download Play and the badges.
 - [Game Boy Advance](/guide/gba/) — link play over the local network.
 - [The in-game menu](/guide/menu/) — pause for everyone, volume, brightness, FPS and scale.
+- [Experimental: parties of up to 8](/guide/eight-players/)
 
 ## The app
 

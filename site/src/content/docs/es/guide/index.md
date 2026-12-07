@@ -23,6 +23,7 @@ Empieza por [Instalar y actualizar](/es/guide/install/) y sigue con
 - [Nintendo DS](/es/guide/nds/): Multi-card, Descarga DS y las insignias.
 - [Game Boy Advance](/es/guide/gba/): link por la red local.
 - [El menú del juego](/es/guide/menu/): pausa para todos, volumen, brillo, FPS y escala.
+- [Experimental: Parties de hasta 8](/es/guide/eight-players/)
 
 ## La app
 
