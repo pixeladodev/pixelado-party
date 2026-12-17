@@ -9,12 +9,13 @@ The app is distributed free of charge. It is **licensed, not sold**: you do not 
 
 ## 1. Licence grant
 
-Pixelado Dev grants you a personal, non-exclusive, non-transferable, revocable and
+Pixelado Dev grants you a personal, non-exclusive, non-transferable, irrevocable and
 royalty-free licence to install and use the app, free of charge, on the devices you own
 or control, and to make the personal backup copies that the law allows.
 
-You may stop using the app at any time and delete it from your devices. The grant ends
-automatically if you breach these terms.
+You may stop using the app at any time and delete it from your devices. The only
+exception to "irrevocable" is section 11: the grant ends automatically if you breach
+these terms.
 
 Nothing in these terms takes away rights that the law of your country does not allow to
 be taken away, including your right to interoperate with the app, or to modify it for
@@ -25,7 +26,7 @@ that purpose, where the law does not allow the exclusion.
 - Redistribute, resell, sublicense, rent or make the app available to others, except as
   the `NOTICE` shipped with the app allows for the official unmodified releases.
 - Publish or distribute modified versions of the app or of its source code under any
-  terms, except where the source code's own licence (section 5) allows it.
+  terms, except where a licence published with the source code (section 5) allows it.
 - Remove, cover or alter the copyright, licence or trademark notices in the app, in its
   packages, or in the emulator cores it ships.
 - Use the app in a way that breaks the law, or that interferes with other people's use of
@@ -52,7 +53,8 @@ inspect, modify and redistribute it under the GPL-3.0, provided you keep its lic
 notices and offer its corresponding source.
 
 The other third-party parts of the app keep their own licences too (the UI renderer that
-follows BananaOS, MIT; stb, public domain; the Pixelify Sans typeface, SIL OFL; the
+follows BananaOS, MIT; stb, public domain; the pixelarticons icons, MIT; the Geist Pixel
+and Pixelify Sans typefaces, SIL OFL; the
 multi-card list, GameTDB). They are listed in the `NOTICE`.
 
 ## 4. Trademarks
@@ -63,12 +65,11 @@ use them, except to name and show the unmodified official releases you redistrib
 
 ## 5. The source code
 
-The source code of the app is **not published** today. It is kept by Pixelado Dev under
-the PolyForm Strict License 1.0.0 (in `LICENSE`), a source-available, non-commercial
-licence.
+The source code of the app is **not published** today. All rights to it are
+reserved (`LICENSE`), and these terms give you no right over it.
 
-If the source code is published later, that is the licence it comes under, and the
-licence grant you already received for the copy of the app you hold stays with you: a
+If the source code is published later, it will come with its own licence. The licence
+grant you already received for the copy of the app you hold stays with you: a
 later version of these terms does not take it back.
 
 ## 6. Your content
@@ -114,7 +115,7 @@ copies.
 
 Pixelado Dev may update these terms for future versions of the app. The terms that
 apply to a version are the ones shipped with it. The licence grant of section 1 already
-given to you for the copy you hold is irrevocable.
+given to you for the copy you hold is irrevocable, except as section 11 says.
 
 ## 13. Law
 

@@ -1,17 +1,17 @@
 Pixelado Party
 Required Notice: Copyright (c) 2026 Pixelado Dev (https://github.com/pixeladodev)
 
-Pixelado Party is licensed under the PolyForm Strict License 1.0.0 (LICENSE), with the
-additional permission and the trademark terms below. It is not open source.
+Pixelado Party is free to use and closed source. All rights reserved, except for what
+EULA.md and the permission below allow.
 
 The two are different things, for different objects:
-  - The source code of Pixelado Party is licensed under the PolyForm Strict License
-    1.0.0 (LICENSE). It is not published today.
+  - The source code of Pixelado Party is private, and no licence is granted over it
+    (LICENSE).
   - The app that users install is licensed to them under the End User Licence Agreement
     in EULA.md, which ships with it.
 
-Additional permission: redistribution of official releases
-  In addition to the PolyForm Strict License, Pixelado Dev gives you permission to
+Permission: redistribution of official releases
+  In addition to EULA.md, Pixelado Dev gives you permission to
   redistribute the official release packages of Pixelado Party, as published by
   Pixelado Dev on https://github.com/pixeladodev and on https://pixelado.dev,
   unmodified and complete, including through app stores and download mirrors, free of
@@ -22,7 +22,7 @@ Additional permission: redistribution of official releases
 
 Trademarks
   "Pixelado", "Pixelado Party", the Pixelado logos and the characters (Nilo, Lumi,
-  Tavo, Kira, Rufo, Mina, Gala and Pixo) are Pixelado Dev's. Neither the license nor the permission
+  Tavo, Kira, Rufo, Mina, Gala and Pixo) are Pixelado Dev's. Neither EULA.md nor the permission
   above grants any right to use them, except to name and show the unmodified official
   releases you redistribute.
 
@@ -45,8 +45,12 @@ Third-party parts, under their own licences
     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
     CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+  The icons are pixelarticons, Copyright (c) 2019 Gerrit Halfmann, under the same MIT
+  License text as above.
+
   stb_truetype.h and stb_image.h are public domain (Sean Barrett).
-  The typeface is Pixelify Sans (SIL Open Font License), already on the handheld at
+  The typeface is Geist Pixel (SIL Open Font License, in assets/fonts/OFL.txt). Some
+  screens use Pixelify Sans (same licence), already on the handheld at
   /usr/share/banana/rnds/fonts. The multi-card list comes from GameTDB.
 
 The emulators
