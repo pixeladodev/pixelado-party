@@ -1,11 +1,14 @@
 ---
+// The root shows the default version's landing page; /0.1.2/ and /0.2.0/ are the same pages, by version.
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
+import BetaHome from '../components/BetaHome.astro';
 import { home } from '../data/home';
+import { defaultVersion } from '../versions.mjs';
 
 const t = home.en;
 ---
 
-<Base lang="en" title={t.meta.title} description={t.meta.description} path="/">
-  <Home lang="en" />
+<Base lang="en" version={defaultVersion} title={t.meta.title} description={t.meta.description} path="/">
+  {defaultVersion === '0.1.2' ? <Home lang="en" version={defaultVersion} /> : <BetaHome lang="en" version={defaultVersion} />}
 </Base>

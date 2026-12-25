@@ -1,0 +1,72 @@
+---
+title: Problemas y preguntas
+description: "Ping alto, consolas que se suspenden, juegos que no aparecen, Parties que no salen y la actualización."
+---
+
+## El ping es alto o el juego va a tirones
+
+El ping se mide entre consolas, así que incluye tu Wi-Fi. Estas cosas ayudan, por este orden:
+
+1. Acerca las consolas al router, y aléjalas de microondas, televisores y metal.
+2. Usa la banda de 5 GHz si tu router la tiene. En una red de 2,4 GHz saturada, todo sufre.
+3. Prueba [Direct Link](/es/0.2.0/guide/direct-link/): saca el router de la ecuación.
+4. Reinicia las dos consolas.
+
+## La consola se suspende en mitad de un juego
+
+Una consola portátil puede suspenderse tras un rato sin actividad local. Si dejas una consola en la mesa mientras los
+demás juegan, toca un botón de vez en cuando, o déjala conectada y despierta.
+
+## Un juego no aparece en la biblioteca
+
+- Comprueba la carpeta: `roms/nds` o `roms/gba` en BananaOS, `ROMS/NDS` o `ROMS/GBA` en muOS.
+- Comprueba la extensión: `.nds` y `.gba`.
+- Comprueba que su sistema está encendido en **Ajustes > Emulación**.
+
+## DS Download Play no arranca
+
+- Necesita tus `bios7.bin`, `bios9.bin` y `firmware.bin` en la carpeta `bios`, en la raíz de la tarjeta.
+- Está en beta: no todos los juegos que ofrecen Download Play funcionan todavía.
+- Algunos juegos muestran la opción solo después de pasar la pantalla de título o cargar una partida.
+
+## El Autodescubrimiento DS no encuentra las otras consolas
+
+El primer jugador debe abrir el juego 10 segundos antes que los demás, para que haya un solo anfitrión. Cierren el juego en
+todas las consolas y repitan en ese orden. Ver [Autodescubrimiento DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds).
+
+## La Party no aparece en la otra consola
+
+<figure class="shot-pair">
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/join-own-off-es.png" alt="Unirse: las salas de la Wi-Fi y el chip Redes propias en No" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/join-own-off-es-dual.png" alt="Unirse en dos pantallas, con el chip Redes propias en No" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+</figure>
+
+- Las dos consolas deben estar en la misma Wi-Fi para encontrarse. Una red de invitados
+  que aísla a los clientes no funciona.
+- Si la sala está en su **red propia**, activa **Redes propias** en Unirse, o pide al anfitrión que vuelva a Wi-Fi.
+- Apaga cualquier VPN del router.
+- Si la Party está cerrada a nuevos jugadores, pide al anfitrión que la abra de nuevo.
+- Revisa la versión: una Party de otra versión no conecta. Actualiza las dos consolas.
+
+## Actualizaciones dice «No disponible»
+
+En esta beta la app todavía no se actualiza sola. Instala el paquete nuevo encima del que tienes: tu perfil, tus ajustes, las
+carátulas y las partidas se quedan.
+
+## Mi amigo no aparece por internet
+
+- Comprueba que las dos consolas tienen Wi-Fi con internet. La red propia de la sala no tiene internet.
+- Compara el código de amigo de 12 cifras de cada consola, cifra a cifra. Un solo número distinto y nunca se van a
+  encontrar. Regístralo otra vez si cambió.
+- Los dos jugadores deben conectarse para que el amigo quede confirmado.
+- Agréguense como amigos: es la forma que hemos probado. Regional y Mundial, en Mario Kart DS, están sin comprobar. Ver [Jugar por internet](/es/0.2.0/guide/online/).
+
+## Me desconecta a los 30 segundos
+
+Es una regla del juego: una consola que pasa 30 segundos sin tocarse se desconecta. Ver
+[Jugar por internet](/es/0.2.0/guide/online/).
+
+## Dónde informar
+
+Abre una [incidencia](https://github.com/pixeladodev/pixelado-party/issues) con lo que estabas haciendo, las consolas y el
+mensaje exacto si lo hay. Las capturas ayudan.

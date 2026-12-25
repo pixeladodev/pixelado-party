@@ -6,15 +6,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PreviewZoom from '../components/PreviewZoom.astro';
 import type { Lang } from '../data/home';
+import { defaultVersion } from '../versions.mjs';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
   path: string;
+  /** The guide version this landing belongs to; the default version when omitted. */
+  version?: string;
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, version = defaultVersion } = Astro.props;
 const site = 'https://party.pixelado.dev';
 const canonical = new URL(path, site).href;
 const ogImage = `${site}/assets/brand/og.png`;
@@ -55,11 +58,11 @@ const ogAlt =
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
-    <Header lang={lang} />
+    <Header lang={lang} version={version} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} version={version} />
     <PreviewZoom />
   </body>
 </html>

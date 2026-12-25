@@ -1,6 +1,6 @@
 /* Starlight, dressed in Pixelado's night palette. */
 :root {
-  --sl-font: 'Geist Pixel', 'Trebuchet MS', sans-serif;
+  --sl-font: 'Pixelify Sans', 'Geist Pixel', sans-serif;
   --sl-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --sl-color-white: #eaf0ff;
@@ -153,5 +153,54 @@ header.header {
 
   :root {
     --sl-content-width: 50rem;
+  }
+}
+
+/* Running text in the landing page's grey-blue; titles, bold and links stand out from it. */
+.sl-markdown-content :is(p, li, td, dd):not(.starlight-aside *) {
+  color: #9aa8d6;
+}
+.sl-markdown-content :is(strong, th, dt):not(.starlight-aside *) {
+  color: var(--sl-color-white);
+}
+
+/* A guide capture comes as a pair: the single screen and the dual screen (RG DS) of the same function. Side by side on
+   desktop, top-aligned (the single one wider, the dual one taller); one below the other on a phone. The captions use the
+   guide's body grey. */
+.shot-pair {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.shot-pair > .shot {
+  margin: 0;
+  min-width: 0;
+}
+.shot-pair > .shot--single {
+  flex: 3 1 0;
+}
+.shot-pair > .shot--dual {
+  flex: 2 1 0;
+}
+.shot-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.shot-pair figcaption {
+  margin-top: 0.4rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #9aa8d6;
+}
+@media (max-width: 719px) {
+  .shot-pair {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .shot-pair > .shot--dual img {
+    max-width: 320px;
   }
 }

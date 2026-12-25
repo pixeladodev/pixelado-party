@@ -1,0 +1,345 @@
+---
+// The landing of the beta guide version: the same visual system as Home, told from what is new.
+// Strings are in data/beta-home.ts; installer URLs are in versions.mjs.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import '../styles/beta.css';
+import downloadIcon from 'pixelarticons/svg/download.svg?raw';
+import { downloads } from '../versions.mjs';
+import type { Lang } from '../data/home';
+import { home } from '../data/home';
+import { betaHome, type Shot } from '../data/beta-home';
+
+interface Props {
+  lang: Lang;
+  version: string;
+}
+
+const { lang, version } = Astro.props;
+const t = betaHome[lang];
+const support = home[lang].support;
+
+const base = lang === 'es' ? `/es/${version}` : `/${version}`;
+const guide = `${base}/guide/`;
+const stable = lang === 'es' ? '/es/0.1.2/' : '/0.1.2/';
+const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
+
+const installers = {
+  bananaos: { label: t.hero.installBananaos, url: downloads.bananaos },
+  muos: { label: t.hero.installMuos, url: downloads.muos },
+};
+
+// A capture that is not in the repository yet shows its fallback; the build picks it up once it exists.
+// A dual-screen capture (RG DS) is portrait (640x960); a single-screen one is 720x480.
+const picture = (shot: Shot) => {
+  const suffix = shot.dual ? '-dual' : '';
+  const src = (name: string) => `/assets/images/guide/${version}/${name}-${lang}${suffix}.png`;
+  const exists = (name: string) => existsSync(join(process.cwd(), 'public', src(name)));
+  const chosen = !shot.fallback || exists(shot.name)
+    ? { src: src(shot.name), alt: shot.alt }
+    : { src: src(shot.fallback), alt: shot.fallbackAlt ?? shot.alt };
+  return {
+    ...chosen,
+    class: shot.dual ? 'beta-shot beta-shot--dual' : 'beta-shot',
+    width: shot.dual ? 640 : 720,
+    height: shot.dual ? 960 : 480,
+  };
+};
+---
+
+<div class="beta">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1>{t.hero.title} <em>{t.hero.accent}</em></h1>
+        <p class="lede">{t.hero.lede}</p>
+
+        <div class="beta-installers" id="download">
+          {
+            Object.values(installers).map(({ label, url }) =>
+              url ? (
+                <a class="btn beta-installer" href={url}>
+                  <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+                  {label}
+                </a>
+              ) : (
+                <span class="btn btn--off beta-installer" role="link" aria-disabled="true">
+                  <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+                  <span>
+                    {label}
+                    <small>{t.hero.soon}</small>
+                  </span>
+                </span>
+              ),
+            )
+          }
+        </div>
+        <div class="hero-actions beta-secondary">
+          <a class="btn btn--ghost" href={guide}>{t.hero.guide}</a>
+          <a class="btn btn--ghost" href="#whats-new">{t.hero.news}</a>
+        </div>
+
+        <p class="hero-note">{t.hero.note} <a href={stable}>{t.hero.stableLink}</a></p>
+      </div>
+
+      <div class="hero-stage">
+        <img
+          class="hero-logo"
+          src="/assets/brand/logo-4x.png"
+          width="320"
+          height="288"
+          alt={t.hero.logoAlt}
+          fetchpriority="high"
+        />
+        <div class="cast" role="group" aria-label={t.hero.castLabel}>
+          {
+            cast.map((name, i) => (
+              <span class="cast-member" style={`--i:${i}`}>
+                <span class="cast-bob">
+                  <picture>
+                    <source media="(max-width: 560px)" srcset={`/assets/characters/${name}-3x.png`} />
+                    <img src={`/assets/characters/${name}-4x.png`} width="88" height="96" alt="" />
+                  </picture>
+                  <picture class="cast-blink">
+                    <source media="(max-width: 560px)" srcset={`/assets/characters/${name}-blink-3x.png`} />
+                    <img src={`/assets/characters/${name}-blink-4x.png`} width="88" height="96" alt="" />
+                  </picture>
+                </span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.how.kicker}</span>
+        <h2>{t.how.title}</h2>
+        <p>{t.how.lede}</p>
+      </div>
+      <ol class="beta-grid beta-how">
+        {
+          t.how.steps.map((step) => (
+            <li class="plate">
+              <img {...picture(step.shot)} loading="lazy" />
+              <div class="plate-body">
+                <span class="kicker">{step.label}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="whats-new">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.news.kicker}</span>
+        <h2>{t.news.title}</h2>
+        <p>{t.news.lede}</p>
+      </div>
+      <div class="beta-rows">
+        {
+          t.news.items.map((item) => (
+            <article class="beta-row">
+              <img {...picture(item.shot)} loading="lazy" />
+              <div class="beta-row-text">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <ul class="prose-list">
+                  {item.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+                <a class="beta-more" href={guide + item.page}>
+                  {item.link} ›
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="modes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.modes.kicker}</span>
+        <h2>{t.modes.title}</h2>
+        <p>{t.modes.lede}</p>
+      </div>
+      <div class="beta-grid">
+        {
+          t.modes.items.map((mode) => (
+            <article class="plate beta-panel">
+              <div class="plate-body">
+                <h3>{mode.title}</h3>
+                <p>{mode.text}</p>
+                <h4>{t.modes.needs}</h4>
+                <ul class="prose-list">
+                  {mode.needs.map((need) => (
+                    <li>{need}</li>
+                  ))}
+                </ul>
+                <a class="beta-more" href={guide + mode.page}>
+                  {mode.link} ›
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="consoles">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.consoles.kicker}</span>
+        <h2>{t.consoles.title}</h2>
+        <p>{t.consoles.lede}</p>
+      </div>
+      <div class="beta-grid">
+        {
+          t.consoles.items.map((item) => (
+            <article class="plate beta-panel">
+              <div class="plate-body">
+                <h3>{item.title}</h3>
+                <p class="beta-names">{item.names}</p>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="beta-together">{t.consoles.together}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.install.kicker}</span>
+        <h2>{t.install.title}</h2>
+        <p>{t.install.lede}</p>
+      </div>
+      <div class="beta-grid beta-grid--two">
+        {
+          t.install.panels.map((panel) => {
+            const { label, url } = installers[panel.system];
+            return (
+              <article class="plate beta-panel">
+                <div class="plate-body">
+                  <h3>{panel.title}</h3>
+                  <h4>{t.install.requirements}</h4>
+                  <ul class="prose-list">
+                    {panel.requirements.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <h4>{t.install.steps}</h4>
+                  <ol class="steps-list">
+                    {panel.steps.map((step) => (
+                      <li>{step}</li>
+                    ))}
+                  </ol>
+                  {url ? (
+                    <a class="btn beta-installer" href={url}>
+                      <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+                      {label}
+                    </a>
+                  ) : (
+                    <span class="btn btn--off beta-installer" role="link" aria-disabled="true">
+                      <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+                      <span>
+                        {label}
+                        <small>{t.hero.soon}</small>
+                      </span>
+                    </span>
+                  )}
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+      <p class="link-row"><a class="beta-more" href={guide + 'install/'}>{t.install.guide} ›</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.more.kicker}</span>
+        <h2>{t.more.title}</h2>
+      </div>
+      <div class="beta-grid beta-grid--four">
+        {
+          t.more.items.map((item) => (
+            <article class="plate card">
+              <img src={`/assets/characters/${item.icon}-4x.png`} width="44" height="48" alt="" loading="lazy" />
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">{t.limits.kicker}</span>
+        <h2>{t.limits.title}</h2>
+      </div>
+      <div class="beta-grid beta-grid--two">
+        {
+          t.limits.items.map((item) => (
+            <article class="plate callout">
+              <div class="plate-body">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section support" id="support">
+    <div class="wrap">
+      <span class="kicker">{support.kicker}</span>
+      <h2>{support.title}</h2>
+      <p>{support.text}</p>
+      <a class="support-link" href="https://ko-fi.com/pixeladodev">
+        <img
+          class="support-banner"
+          src="/assets/images/support-kofi.png"
+          width="800"
+          height="200"
+          alt={support.alt}
+          loading="lazy"
+        />
+      </a>
+      <a class="btn btn--small support-mobile" href="https://ko-fi.com/pixeladodev">{support.button}</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import mediumZoom from 'medium-zoom';
+
+  mediumZoom('.beta-shot', { background: 'rgba(7, 11, 23, 0.94)', margin: 24 });
+</script>

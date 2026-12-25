@@ -376,7 +376,7 @@ export const home: Record<Lang, Copy> = {
       androidLabel: 'App de Android',
       androidSoon: 'próximamente',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala y Pixo',
-      logoAlt: 'Pixelado Party: cuatro personajes en ronda, cada uno con su mando, alrededor de una estrella de fiesta',
+      logoAlt: 'Pixelado Party: cuatro personajes en ronda, cada uno con su control, alrededor de una estrella de fiesta',
     },
     video: {
       kicker: 'Vídeo',
@@ -429,7 +429,7 @@ export const home: Record<Lang, Copy> = {
         {
           icon: 'tavo',
           title: 'De dos a cuatro jugadores',
-          text: 'Una consola crea la Party y hasta tres se unen, cada una con su personaje, su color y su mando.',
+          text: 'Una consola crea la Party y hasta tres se unen, cada una con su personaje, su color y su control.',
         },
         {
           icon: 'lumi',

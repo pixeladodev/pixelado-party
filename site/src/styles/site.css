@@ -174,6 +174,26 @@ a.btn--ghost:focus-visible {
   box-shadow: none;
 }
 
+/* A button that is not available yet: still reads as a button, flat and dashed, with AA text. */
+.btn--off,
+.btn--off:hover,
+.btn--off:active {
+  border: 2px dashed var(--night-400);
+  background: var(--night-800);
+  color: var(--ink);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* A narrow header has no room for a button that does nothing: the landing shows it right below. */
+@media (min-width: 701px) and (max-width: 899px) {
+  .site-nav .btn--off {
+    display: none;
+  }
+}
+
 /* ---------- header ---------- */
 
 .site-header {
@@ -390,7 +410,7 @@ a.btn--ghost:focus-visible {
   line-height: 1.2;
 }
 
-.lang-switch a[aria-current='true'] {
+.lang-switch a[aria-current] {
   background: var(--night-700);
   color: var(--ink);
   text-decoration: none;

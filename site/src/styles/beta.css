@@ -1,0 +1,290 @@
+/* The beta landing (BetaHome.astro). Everything is scoped to .beta so the stable landing never changes.
+   All blocks share the edges of .wrap; captures are 480px wide at most. */
+
+.beta h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 22px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.beta h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--glow);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* section heads sit on the page's axis */
+.beta .section-head {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.beta .section-head p {
+  text-wrap: balance;
+}
+
+/* ---------- hero ---------- */
+
+.beta .hero .lede {
+  max-width: 40ch;
+  margin-bottom: var(--space-6);
+}
+
+.beta-installers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.beta-installer {
+  justify-content: flex-start;
+  min-height: 64px;
+  font-size: 18px;
+  text-align: start;
+}
+
+.beta-installers > .beta-installer {
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+.beta-installer small {
+  display: block;
+  color: var(--warn);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---------- grids ---------- */
+
+.beta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.beta-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.beta-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.beta-how {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beta-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--night-600);
+  background: var(--night-950);
+}
+
+/* inset, so the card's stepped corners stay whole around the capture */
+.beta-how .beta-shot {
+  width: calc(100% - 2 * var(--space-3));
+  margin: var(--space-3) var(--space-3) 0;
+}
+
+/* The three steps sit in one row: every picture has the same height, the dual one letterboxed inside it. */
+.beta-how .beta-shot {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: contain;
+}
+
+/* A dual-screen capture in a novelty row: portrait, held to a height the row can carry. */
+.beta-shot--dual {
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
+}
+
+.beta p {
+  text-wrap: pretty;
+}
+
+.beta-how p,
+.beta-panel p,
+.beta .callout p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 17px;
+}
+
+/* panels of one row are as tall as the tallest, with their last link or button at the foot */
+.beta-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.beta-panel .plate-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.beta-panel .prose-list {
+  margin-bottom: var(--space-4);
+  font-size: 16px;
+}
+
+.beta-panel .steps-list {
+  margin-bottom: var(--space-4);
+  font-size: 16px;
+}
+
+.beta-panel .beta-more,
+.beta-panel .beta-installer {
+  margin-top: auto;
+}
+
+.beta-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.beta-panel p.beta-names {
+  margin-bottom: var(--space-3);
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.beta-together {
+  margin: var(--space-8) 0 0;
+  text-align: center;
+  font-size: 20px;
+  text-wrap: balance;
+}
+
+.beta .callout .plate-body {
+  border-left: 0;
+}
+
+/* ---------- what's new: a capture on one side, its text on the other ---------- */
+
+.beta-rows {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.beta-row {
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.beta-row:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) 480px;
+}
+
+.beta-row:nth-child(even) .beta-shot {
+  order: 2;
+}
+
+.beta-row-text p {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+}
+
+.beta-row-text .prose-list {
+  margin-bottom: var(--space-2);
+  font-size: 17px;
+}
+
+.beta-row-text .prose-list li {
+  margin-bottom: 4px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1099px) {
+  .beta-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beta-row,
+  .beta-row:nth-child(even) {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .beta-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  }
+}
+
+/* one column: the capture above its text, both on the same centred measure */
+@media (max-width: 899px) {
+  .beta-grid,
+  .beta-grid--two {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+  }
+
+  .beta-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beta-row,
+  .beta-row:nth-child(even) {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .beta-row:nth-child(even) .beta-shot {
+    order: 0;
+  }
+
+  .beta .hero .wrap {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .beta .hero .lede {
+    margin-inline: auto;
+  }
+
+  .beta-installers,
+  .beta .hero-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 599px) {
+  .beta-grid--four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beta-installers > .beta-installer {
+    flex-basis: 100%;
+  }
+
+  .beta-panel .beta-installer {
+    align-self: stretch;
+  }
+}
+
+/* the version stays in one piece in the title */
+.hero h1 em {
+  white-space: nowrap;
+}

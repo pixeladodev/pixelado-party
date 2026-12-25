@@ -1,0 +1,53 @@
+---
+// Starlight's page title, with a notice above it on the pages of a beta version.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { getCollection } from 'astro:content';
+import { defaultVersion } from '../versions.mjs';
+import { counterpartId, hrefOfId, isBeta, versionOfId } from '../lib/versions.mjs';
+
+const { entry } = Astro.locals.starlightRoute;
+const version = versionOfId(entry.id);
+const beta = isBeta(version);
+const isEs = entry.id.startsWith('es/');
+let href = '';
+if (beta) {
+  const ids = new Set((await getCollection('docs')).map((doc) => doc.id));
+  href = hrefOfId(counterpartId(entry.id, defaultVersion, ids));
+}
+const t = isEs
+  ? {
+      text: `Esta es una beta de la versión ${version}: el contenido puede cambiar. Mientras tanto, la guía estable es la de la`,
+      link: `versión ${defaultVersion}`,
+    }
+  : {
+      text: `This is a beta of version ${version}: the content can still change. Until it is released, the stable guide is`,
+      link: `version ${defaultVersion}`,
+    };
+---
+
+{beta && (
+  <aside class="beta-notice">
+    <p>{t.text} <a href={href}>{t.link}</a>.</p>
+  </aside>
+)}
+<Default />
+
+<style>
+  .beta-notice {
+    margin-top: 1rem;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--sl-color-orange);
+    background: var(--sl-color-orange-low);
+    color: var(--sl-color-white);
+    font-size: 0.95rem;
+  }
+
+  .beta-notice p {
+    margin: 0;
+  }
+
+  .beta-notice a {
+    color: var(--sl-color-orange-high);
+    font-weight: 600;
+  }
+</style>

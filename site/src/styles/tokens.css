@@ -21,7 +21,8 @@
   --warn: #ffc24a;
   --bad: #ff4f6e;
 
-  --font-pixel: 'Geist Pixel', 'Trebuchet MS', sans-serif;
+  --font-pixel: 'Pixelify Sans', 'Geist Pixel', sans-serif;
+  --font-name: 'Pixelify Sans', 'Geist Pixel', sans-serif; /* the name Pixelado Party */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -104,4 +105,17 @@
   body * {
     letter-spacing: -0.02em !important;
   }
+}
+
+/* The name «Pixelado Party», wherever it is the title: header, hero, footer and the guide's bar. */
+.brand,
+.beta .hero h1,
+.footer-brand .footer-heading,
+.site-title {
+  font-family: var(--font-name);
+}
+
+/* Pixelify Sans joins «fi» into a shape that reads as an A (Wiimmfi, perfil): letters stay apart. */
+html {
+  font-variant-ligatures: none;
 }

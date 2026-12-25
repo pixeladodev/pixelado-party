@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import BetaHome from '../../components/BetaHome.astro';
+import { betaHome } from '../../data/beta-home';
+
+const t = betaHome.en;
+---
+
+<Base lang="en" version="0.2.0" title={t.meta.title} description={t.meta.description} path="/0.2.0/">
+  <BetaHome lang="en" version="0.2.0" />
+</Base>

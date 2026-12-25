@@ -1,17 +1,22 @@
 ---
+import { defaultVersion, versions } from '../versions.mjs';
+import { betaHome } from '../data/beta-home';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
 
 interface Props {
   lang: Lang;
+  version?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, version = defaultVersion } = Astro.props;
 const t = home[lang].footer;
-const p = (path: string) => (lang === 'es' ? `/es${path}` : path);
-const guideHref = lang === 'es' ? '/es/guide/' : '/guide/';
+const p = (path: string) => (lang === 'es' ? `/es/${version}${path}` : `/${version}${path}`);
+const guideHref = lang === 'es' ? `/es/${version}/guide/` : `/${version}/guide/`;
 const repo = 'https://github.com/pixeladodev/pixelado-party';
 const releaseUrl = `${repo}/releases/latest/`;
+const isBeta = versions.find((v) => v.id === version)?.beta === true;
+const brandText = isBeta ? betaHome[lang].footerText : t.brandText;
 ---
 
 <footer class="site-footer">
@@ -19,7 +24,7 @@ const releaseUrl = `${repo}/releases/latest/`;
     <div class="footer-grid">
       <div class="footer-brand">
         <p class="footer-heading">{t.brand}</p>
-        <p>{t.brandText}</p>
+        <p>{brandText}</p>
       </div>
       <nav aria-label={t.product}>
         <p class="footer-heading">{t.product}</p>
@@ -54,7 +59,7 @@ const releaseUrl = `${repo}/releases/latest/`;
     <p class="footer-legal footer-credit">
       Icons: <a href="https://github.com/halfmage/pixelarticons">Pixelarticons</a>
       (<a href="/licenses/pixelarticons-MIT.txt">MIT</a>) · Type:
-      <a href="/licenses/geist-pixel-OFL.txt">Geist Pixel</a> (OFL)
+      <a href="/licenses/pixelify-sans-OFL.txt">Pixelify Sans</a> and <a href="/licenses/geist-pixel-OFL.txt">Geist Pixel</a> (OFL)
     </p>
   </div>
 </footer>

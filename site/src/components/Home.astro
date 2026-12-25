@@ -1,17 +1,19 @@
 ---
+import { defaultVersion } from '../versions.mjs';
 import androidIcon from 'pixelarticons/svg/android.svg?raw';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
 
 interface Props {
   lang: Lang;
+  version?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, version = defaultVersion } = Astro.props;
 const t = home[lang];
 const releasesUrl = 'https://github.com/pixeladodev/pixelado-party/releases/latest/';
 
-const guideInstall = lang === 'es' ? '/es/guide/install/' : '/guide/install/';
+const guideInstall = lang === 'es' ? `/es/${version}/guide/install/` : `/${version}/guide/install/`;
 const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
 ---
 
