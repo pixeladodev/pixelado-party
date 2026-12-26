@@ -276,7 +276,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
             'For DS Download Play only: your own DS BIOS and firmware in bios/.',
           ],
           steps: [
-            'Copy Install-Pixelado-Party-Beta.sh into store/tiles, in the shared banana folder.',
+            'Copy Install-Pixelado-Party-Beta-BananaOS.sh into store/tiles, in the shared banana folder.',
             'Reboot the console once.',
             'Open Apps and run the installer tile.',
           ],
@@ -290,7 +290,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
             'For DS Download Play only: your own DS BIOS and firmware in bios/.',
           ],
           steps: [
-            'Copy the .muxapp file into ARCHIVE on the SD card.',
+            'Copy the file ending in -muOS.muxapp into ARCHIVE on the SD card.',
             'Open Archive Manager and install it.',
             'Open the app from the Apps shelf.',
           ],
@@ -528,7 +528,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
             'Solo para DS Download Play: tu propia BIOS y firmware de DS en bios/.',
           ],
           steps: [
-            'Copia Install-Pixelado-Party-Beta.sh en store/tiles, en la carpeta compartida banana.',
+            'Copia Install-Pixelado-Party-Beta-BananaOS.sh en store/tiles, en la carpeta compartida banana.',
             'Reinicia la consola una vez.',
             'Abre Apps y ejecuta el icono del instalador.',
           ],
@@ -542,7 +542,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
             'Solo para DS Download Play: tu propia BIOS y firmware de DS en bios/.',
           ],
           steps: [
-            'Copia el archivo .muxapp en ARCHIVE, en la tarjeta SD.',
+            'Copia el archivo que termina en -muOS.muxapp en ARCHIVE, en la tarjeta SD.',
             'Abre Archive Manager e instálalo.',
             'Abre la app desde el estante de Apps.',
           ],

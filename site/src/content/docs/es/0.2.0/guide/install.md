@@ -17,14 +17,14 @@ propios ajustes, y la estable no se toca.
 
 ## BananaOS: instalar con el instalador
 
-1. Copia **Install-Pixelado-Party-Beta.sh** en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
+1. Copia **Install-Pixelado-Party-Beta-BananaOS.sh** en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
    en la misma red, esa es la carpeta que comparte BananaOS.
 2. Reinicia la consola una vez.
 3. Abre **Apps** y ejecuta el icono del instalador.
 
 ## muOS: instalar el .muxapp
 
-1. Copia el archivo **pixelado-party-beta-0.2.0-beta.3.muxapp** en **ARCHIVE**, en la tarjeta SD.
+1. Copia el archivo **pixelado-party-0.2.0-beta.3-muOS.muxapp** en **ARCHIVE**, en la tarjeta SD.
 2. Abre **Archive Manager** en la consola e instálalo.
 3. Abre la app desde el estante de Apps.
 

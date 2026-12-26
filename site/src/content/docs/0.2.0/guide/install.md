@@ -17,14 +17,14 @@ settings, and the stable app is not touched.
 
 ## BananaOS: install with the installer
 
-1. Copy **Install-Pixelado-Party-Beta.sh** into `store/tiles` on the shared **banana** folder. From a computer on the
+1. Copy **Install-Pixelado-Party-Beta-BananaOS.sh** into `store/tiles` on the shared **banana** folder. From a computer on the
    same network, that folder is the one BananaOS shares.
 2. Reboot the console once.
 3. Open **Apps** and run the installer tile.
 
 ## muOS: install the .muxapp
 
-1. Copy the **pixelado-party-beta-0.2.0-beta.3.muxapp** file into **ARCHIVE** on the SD card.
+1. Copy the **pixelado-party-0.2.0-beta.3-muOS.muxapp** file into **ARCHIVE** on the SD card.
 2. Open **Archive Manager** on the console and install it.
 3. Open the app from the Apps shelf.
 
