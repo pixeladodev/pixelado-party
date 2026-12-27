@@ -1,4 +1,5 @@
 ---
+import BrandName from './BrandName.astro';
 import { defaultVersion, versions } from '../versions.mjs';
 import { betaHome } from '../data/beta-home';
 import type { Lang } from '../data/home';
@@ -23,7 +24,7 @@ const brandText = isBeta ? betaHome[lang].footerText : t.brandText;
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <p class="footer-heading">{t.brand}</p>
+        <p class="footer-heading"><BrandName /></p>
         <p>{brandText}</p>
       </div>
       <nav aria-label={t.product}>

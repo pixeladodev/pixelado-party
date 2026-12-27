@@ -1,0 +1,17 @@
+---
+// One console as SVG (lib/pixels.ts). With `labels` its buttons say their name, as the controls need.
+import type { Handheld } from '../../lib/pixels';
+interface Props { device: Handheld; labels?: boolean }
+const { device, labels = false } = Astro.props;
+// Behind the console: only the controls need to show them.
+const onBack = ['l', 'l2', 'r', 'r2'];
+---
+{device.shapes.filter((s) => labels || !onBack.includes(s.part ?? '')).map((s) => (
+  <g data-part={labels && s.part ? s.part : undefined} class={s.cls}>
+    {s.face && <path class="face" d={s.face} />}
+    <path class="edge" d={s.edge} />
+    {labels && s.label && !s.small && <text x={s.x} y={s.y}>{s.label}</text>}
+    {labels && s.label && s.below && <text class="small mid" x={s.x} y={(s.y ?? 0) + 24}>{s.label}</text>}
+    {labels && s.label && s.small && !s.below && <text class="small" x={(s.x ?? 0) + 14} y={(s.y ?? 0) + 4}>{s.label}</text>}
+  </g>
+))}

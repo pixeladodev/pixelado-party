@@ -1,14 +1,34 @@
 ---
-// The landing of the beta guide version: the same visual system as Home, told from what is new.
-// Strings are in data/beta-home.ts; installer URLs are in versions.mjs.
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+// The landing of the 0.2.0 version, in seven parts: what it is (with the app on a console), how a room comes together,
+// the three ways to play, the features, the buttons, how to install and the support. The visitor chooses one or two
+// screens once (<html data-screens>), and nothing changes height with that choice.
+// Strings: data/beta-home.ts and data/beta-v2.ts; installer URLs: versions.mjs.
+import BrandName from './BrandName.astro';
 import '../styles/beta.css';
+import '../styles/controls.css';
+import '../styles/beta-v2.css';
+import arrowLeft from 'pixelarticons/svg/arrow-left.svg?raw';
+import arrowRight from 'pixelarticons/svg/arrow-right.svg?raw';
+import bookIcon from 'pixelarticons/svg/book-open.svg?raw';
 import downloadIcon from 'pixelarticons/svg/download.svg?raw';
+import gridIcon from 'pixelarticons/svg/grid-3x2.svg?raw';
+import layoutIcon from 'pixelarticons/svg/layout.svg?raw';
+import menuIcon from 'pixelarticons/svg/menu-square.svg?raw';
+import pauseIcon from 'pixelarticons/svg/pause.svg?raw';
+import playIcon from 'pixelarticons/svg/play.svg?raw';
+import slidersIcon from 'pixelarticons/svg/sliders.svg?raw';
+import usersIcon from 'pixelarticons/svg/users.svg?raw';
 import { downloads } from '../versions.mjs';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
-import { betaHome, type Shot } from '../data/beta-home';
+import { betaHome, type Feature, type Shot } from '../data/beta-home';
+import { betaV2 } from '../data/beta-v2';
+import { controls } from '../data/controls';
+import { shotForms } from '../lib/shots';
+import Console from './v2/Console.astro';
+import PartyScene from './v2/PartyScene.astro';
+import ScreensSwitch from './ScreensSwitch.astro';
+import ControlsExplorer from './ControlsExplorer.astro';
 
 interface Props {
   lang: Lang;
@@ -17,99 +37,85 @@ interface Props {
 
 const { lang, version } = Astro.props;
 const t = betaHome[lang];
+const v = betaV2[lang];
 const support = home[lang].support;
-
 const base = lang === 'es' ? `/es/${version}` : `/${version}`;
 const guide = `${base}/guide/`;
 const stable = lang === 'es' ? '/es/0.1.2/' : '/0.1.2/';
-const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];
 
 const installers = {
-  bananaos: { label: t.hero.installBananaos, url: downloads.bananaos },
   muos: { label: t.hero.installMuos, url: downloads.muos },
+  bananaos: { label: t.hero.installBananaos, url: downloads.bananaos },
 };
+// The downloads open when the release is out (versions.mjs); until then the page says so.
+const closed = !downloads.muos && !downloads.bananaos;
+const slide = (single: Shot, dual: Shot = single) => ({
+  single: shotForms(single, lang, version, true).find((form) => form.kind === 'single'),
+  dual: shotForms(dual, lang, version, true).find((form) => form.kind === 'dual'),
+});
 
-// A capture that is not in the repository yet shows its fallback; the build picks it up once it exists.
-// A dual-screen capture (RG DS) is portrait (640x960); a single-screen one is 720x480.
-const picture = (shot: Shot) => {
-  const suffix = shot.dual ? '-dual' : '';
-  const src = (name: string) => `/assets/images/guide/${version}/${name}-${lang}${suffix}.png`;
-  const exists = (name: string) => existsSync(join(process.cwd(), 'public', src(name)));
-  const chosen = !shot.fallback || exists(shot.name)
-    ? { src: src(shot.name), alt: shot.alt }
-    : { src: src(shot.fallback), alt: shot.fallbackAlt ?? shot.alt };
-  return {
-    ...chosen,
-    class: shot.dual ? 'beta-shot beta-shot--dual' : 'beta-shot',
-    width: shot.dual ? 640 : 720,
-    height: shot.dual ? 960 : 480,
-  };
-};
+// The hero shows the app itself: the room, the library, a room ready to start and the menu in a game.
+const shotOf = (name: string) =>
+  [...t.features.items.map((item) => item.shot), ...t.how.steps.map((step) => step.shot)].find((shot) => shot.name === name)!;
+const heroSlides = ['home', 'library-party', 'room-ready', 'game-menu-party'].map((name) => slide(shotOf(name)));
+
+// Five tabs. A feature made for one kind of screens shares its tab with the one made for the other kind.
+const [room, library, oneScreen, twoScreens, emulation, menu] = t.features.items;
+const features: Array<{ id: keyof typeof v.tabs; icon: string; single: Feature; dual: Feature }> = [
+  { id: 'room', icon: usersIcon, single: room, dual: room },
+  { id: 'library', icon: gridIcon, single: library, dual: library },
+  { id: 'screens', icon: layoutIcon, single: oneScreen, dual: twoScreens },
+  { id: 'emulation', icon: slidersIcon, single: emulation, dual: emulation },
+  { id: 'menu', icon: menuIcon, single: menu, dual: menu },
+];
+const versionsOf = (f: (typeof features)[number]) =>
+  f.single === f.dual ? [{ feature: f.single, kind: undefined }] : [{ feature: f.single, kind: 'single' }, { feature: f.dual, kind: 'dual' }];
 ---
 
-<div class="beta">
-  <section class="hero">
+<div class="beta v2">
+  <section class="hero" id="download">
     <div class="wrap">
       <div>
         <p class="eyebrow">{t.hero.eyebrow}</p>
-        <h1>{t.hero.title} <em>{t.hero.accent}</em></h1>
+        <h1><BrandName /> <em>{t.hero.accent}</em></h1>
         <p class="lede">{t.hero.lede}</p>
-
-        <div class="beta-installers" id="download">
-          {
-            Object.values(installers).map(({ label, url }) =>
-              url ? (
-                <a class="btn beta-installer" href={url}>
-                  <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
-                  {label}
-                </a>
-              ) : (
-                <span class="btn btn--off beta-installer" role="link" aria-disabled="true">
-                  <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
-                  <span>
-                    {label}
-                    <small>{t.hero.soon}</small>
-                  </span>
-                </span>
-              ),
-            )
-          }
+        <div class="beta-installers">
+          {Object.values(installers).map(({ label, url }) =>
+            url ? (
+              <a class="btn beta-installer" href={url}><span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />{label}</a>
+            ) : (
+              <span class="btn btn--off beta-installer" role="link" aria-disabled="true">
+                <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
+                <span>{label}<small>{t.hero.soon}</small></span>
+              </span>
+            ),
+          )}
         </div>
         <div class="hero-actions beta-secondary">
-          <a class="btn btn--ghost" href={guide}>{t.hero.guide}</a>
-          <a class="btn btn--ghost" href="#whats-new">{t.hero.news}</a>
+          <a class="btn btn--ghost" href={guide}><span class="nav-icon" aria-hidden="true" set:html={bookIcon} />{t.hero.guide}</a>
         </div>
-
-        <p class="hero-note">{t.hero.note} <a href={stable}>{t.hero.stableLink}</a></p>
+        {closed && <p class="hero-note">{t.hero.note} <a href={stable}>{t.hero.stableLink}</a>.</p>}
       </div>
 
-      <div class="hero-stage">
-        <img
-          class="hero-logo"
-          src="/assets/brand/logo-4x.png"
-          width="320"
-          height="288"
-          alt={t.hero.logoAlt}
-          fetchpriority="high"
-        />
-        <div class="cast" role="group" aria-label={t.hero.castLabel}>
-          {
-            cast.map((name, i) => (
-              <span class="cast-member" style={`--i:${i}`}>
-                <span class="cast-bob">
-                  <picture>
-                    <source media="(max-width: 560px)" srcset={`/assets/characters/${name}-3x.png`} />
-                    <img src={`/assets/characters/${name}-4x.png`} width="88" height="96" alt="" />
-                  </picture>
-                  <picture class="cast-blink">
-                    <source media="(max-width: 560px)" srcset={`/assets/characters/${name}-blink-3x.png`} />
-                    <img src={`/assets/characters/${name}-blink-4x.png`} width="88" height="96" alt="" />
-                  </picture>
-                </span>
-              </span>
-            ))
-          }
+      <div class="v2-hero-stage" data-rotator data-count={heroSlides.length} data-every="4200">
+        <div class="v2-hero-console">
+          <Console slides={heroSlides} eager />
+          {['nilo', 'lumi', 'tavo', 'kira'].map((name, i) => (
+            <span class={`v2-buddy v2-buddy--${i}`} aria-hidden="true">
+              <img src={`/assets/characters/${name}-4x.png`} width="88" height="96" alt="" />
+            </span>
+          ))}
         </div>
+        <div class="v2-hero-pick">
+          <ScreensSwitch name="screens-hero" label={v.hero.choose} single={t.screens.single} dual={t.screens.dual} />
+          <button class="v2-icon" type="button" data-toggle data-pause={v.rotator.pause} data-play={v.rotator.play} aria-label={v.rotator.pause}>
+            <span class="when-running" set:html={pauseIcon} /><span class="when-paused" set:html={playIcon} />
+          </button>
+        </div>
+        <p class="v2-hero-consoles">
+          <span data-kind="single">{v.hero.consoles.single}</span>
+          <span data-kind="dual">{v.hero.consoles.dual}</span>
+        </p>
       </div>
     </div>
   </section>
@@ -117,204 +123,152 @@ const picture = (shot: Shot) => {
   <section class="section section--alt" id="how">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">{t.how.kicker}</span>
         <h2>{t.how.title}</h2>
         <p>{t.how.lede}</p>
       </div>
-      <ol class="beta-grid beta-how">
-        {
-          t.how.steps.map((step) => (
-            <li class="plate">
-              <img {...picture(step.shot)} loading="lazy" />
-              <div class="plate-body">
-                <span class="kicker">{step.label}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
+      <div class="v2-how" data-rotator data-count="3" data-every="4500">
+        <PartyScene lang={lang} />
+        <ol class="v2-steps">
+          {t.how.steps.map((step, i) => (
+            <li>
+              <button type="button" data-go={i}>
+                <span class="v2-step-n">{i + 1}</span>
+                <span class="v2-step-text"><strong>{step.title}</strong><span>{step.text}</span></span>
+                <span class="v2-step-bar"><i></i></span>
+              </button>
             </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="whats-new">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">{t.news.kicker}</span>
-        <h2>{t.news.title}</h2>
-        <p>{t.news.lede}</p>
-      </div>
-      <div class="beta-rows">
-        {
-          t.news.items.map((item) => (
-            <article class="beta-row">
-              <img {...picture(item.shot)} loading="lazy" />
-              <div class="beta-row-text">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <ul class="prose-list">
-                  {item.points.map((point) => (
-                    <li>{point}</li>
-                  ))}
-                </ul>
-                <a class="beta-more" href={guide + item.page}>
-                  {item.link} ›
-                </a>
-              </div>
-            </article>
-          ))
-        }
+          ))}
+        </ol>
+        <button class="v2-icon v2-how-toggle" type="button" data-toggle data-pause={v.rotator.pause} data-play={v.rotator.play} aria-label={v.rotator.pause}>
+          <span class="when-running" set:html={pauseIcon} /><span class="when-paused" set:html={playIcon} />
+        </button>
       </div>
     </div>
   </section>
 
-  <section class="section section--alt" id="modes">
+  <section class="section" id="modes">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">{t.modes.kicker}</span>
         <h2>{t.modes.title}</h2>
         <p>{t.modes.lede}</p>
       </div>
-      <div class="beta-grid">
-        {
-          t.modes.items.map((mode) => (
-            <article class="plate beta-panel">
-              <div class="plate-body">
-                <h3>{mode.title}</h3>
-                <p>{mode.text}</p>
-                <h4>{t.modes.needs}</h4>
-                <ul class="prose-list">
-                  {mode.needs.map((need) => (
-                    <li>{need}</li>
-                  ))}
-                </ul>
-                <a class="beta-more" href={guide + mode.page}>
-                  {mode.link} ›
-                </a>
-              </div>
-            </article>
-          ))
-        }
+      <div class="beta-grid v2-modes">
+        {t.modes.items.map((mode, i) => (
+          <article class="plate beta-panel">
+            <div class="plate-body">
+              <span class={`v2-mode-art v2-mode-art--${i}`} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <h3>{mode.title}</h3>
+              <p>{mode.text}</p>
+              <details>
+                <summary>{t.modes.needs}</summary>
+                <ul class="prose-list">{mode.needs.map((need) => <li>{need}</li>)}</ul>
+              </details>
+              <a class="beta-more" href={guide + mode.page}>{mode.link} ›</a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section" id="consoles">
+  <section class="section section--alt" id="features">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">{t.consoles.kicker}</span>
-        <h2>{t.consoles.title}</h2>
-        <p>{t.consoles.lede}</p>
+        <h2>{t.features.title}</h2>
       </div>
-      <div class="beta-grid">
-        {
-          t.consoles.items.map((item) => (
-            <article class="plate beta-panel">
-              <div class="plate-body">
-                <h3>{item.title}</h3>
-                <p class="beta-names">{item.names}</p>
-                <p>{item.text}</p>
+      <div class="v2-features" data-rotator data-count={features.length}>
+        <div class="v2-tabs" role="tablist" aria-label={v.rotator.pick}>
+          {features.map((f, i) => (
+            <button type="button" role="tab" id={`tab-${f.id}`} aria-controls={`panel-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-go={i}>
+              <span aria-hidden="true" set:html={f.icon} />{v.tabs[f.id]}
+            </button>
+          ))}
+        </div>
+        <div class="v2-features-stage" data-swipe>
+          <Console slides={features.map((f) => slide(f.single.shot, f.dual.shot))} />
+        </div>
+        <div class="v2-features-side">
+          <ScreensSwitch name="screens-features" label={t.screens.switchLabel} single={t.screens.single} dual={t.screens.dual} />
+          <div class="v2-panels">
+            {features.map((f, i) => (
+              <div class:list={['v2-panel', { 'is-on': i === 0 }]} role="tabpanel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} data-index={i}>
+                {versionsOf(f).map(({ feature, kind }) => (
+                  <div data-kind={kind}>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.text}</p>
+                    <ul class="v2-points">{feature.points.map((point) => <li>{point}</li>)}</ul>
+                    <a class="beta-more" href={guide + feature.page}>{feature.link} ›</a>
+                  </div>
+                ))}
               </div>
-            </article>
-          ))
-        }
+            ))}
+          </div>
+          <div class="v2-arrows">
+            <button class="v2-icon" type="button" data-step="-1" aria-label={v.rotator.previous} set:html={arrowLeft} />
+            <span class="v2-dots" aria-hidden="true">{features.map((_, i) => <i class:list={{ 'is-on': i === 0 }} data-index={i} />)}</span>
+            <button class="v2-icon" type="button" data-step="1" aria-label={v.rotator.next} set:html={arrowRight} />
+          </div>
+        </div>
       </div>
-      <p class="beta-together">{t.consoles.together}</p>
+      <ul class="v2-more" aria-label={t.more.title}>
+        {t.more.items.map((item) => (
+          <li>
+            <img src={`/assets/characters/${item.icon}-4x.png`} width="44" height="48" alt="" loading="lazy" />
+            <span><strong>{item.title}</strong><span>{item.text}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="controls">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{controls[lang].title}</h2>
+        <p>{controls[lang].line}</p>
+      </div>
+      <ControlsExplorer lang={lang} guide={guide} switchLabel={t.screens.switchLabel} single={t.screens.single} dual={t.screens.dual} />
     </div>
   </section>
 
   <section class="section section--alt" id="install">
     <div class="wrap">
       <div class="section-head">
-        <span class="kicker">{t.install.kicker}</span>
         <h2>{t.install.title}</h2>
-        <p>{t.install.lede}</p>
+        <p>{t.install.lede}{closed && ` ${v.install.closed}`}</p>
       </div>
-      <div class="beta-grid beta-grid--two">
-        {
-          t.install.panels.map((panel) => {
-            const { label, url } = installers[panel.system];
-            return (
-              <article class="plate beta-panel">
-                <div class="plate-body">
-                  <h3>{panel.title}</h3>
-                  <h4>{t.install.requirements}</h4>
-                  <ul class="prose-list">
-                    {panel.requirements.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                  <h4>{t.install.steps}</h4>
-                  <ol class="steps-list">
-                    {panel.steps.map((step) => (
-                      <li>{step}</li>
-                    ))}
-                  </ol>
-                  {url ? (
-                    <a class="btn beta-installer" href={url}>
-                      <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
-                      {label}
-                    </a>
-                  ) : (
-                    <span class="btn btn--off beta-installer" role="link" aria-disabled="true">
-                      <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
-                      <span>
-                        {label}
-                        <small>{t.hero.soon}</small>
-                      </span>
-                    </span>
-                  )}
-                </div>
-              </article>
-            );
-          })
-        }
+      <div class="v2-install" data-rotator data-count={t.install.panels.length}>
+        <div class="v2-tabs v2-tabs--two" role="tablist" aria-label={v.install.pick}>
+          {t.install.panels.map((panel, i) => (
+            <button type="button" role="tab" id={`tab-${panel.system}`} aria-controls={`panel-${panel.system}`} aria-selected={i === 0 ? 'true' : 'false'} data-go={i} data-installs={panel.system === 'muos' ? 'single' : 'dual'}>
+              {panel.title}
+            </button>
+          ))}
+        </div>
+        <div class="v2-panels">
+          {t.install.panels.map((panel, i) => (
+            <div class:list={['v2-panel', { 'is-on': i === 0 }]} role="tabpanel" id={`panel-${panel.system}`} aria-labelledby={`tab-${panel.system}`} data-index={i}>
+              <ol class="v2-install-steps">
+                {panel.steps.map((step, n) => <li><b>{n + 1}</b><span>{step}</span></li>)}
+              </ol>
+              {v.install.also[panel.system] && <p class="v2-install-also">{v.install.also[panel.system]}</p>}
+              <div class="v2-install-needs">
+                <strong>{v.install.file}</strong>
+                <ul class="v2-points">{panel.requirements.map((item) => <li>{item}</li>)}</ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="v2-good">
+        <h3>{v.good}</h3>
+        <div>
+          {t.limits.items.map((item) => (
+            <details><summary>{item.title}</summary><p>{item.text}</p></details>
+          ))}
+        </div>
       </div>
       <p class="link-row"><a class="beta-more" href={guide + 'install/'}>{t.install.guide} ›</a></p>
-    </div>
-  </section>
-
-  <section class="section" id="more">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">{t.more.kicker}</span>
-        <h2>{t.more.title}</h2>
-      </div>
-      <div class="beta-grid beta-grid--four">
-        {
-          t.more.items.map((item) => (
-            <article class="plate card">
-              <img src={`/assets/characters/${item.icon}-4x.png`} width="44" height="48" alt="" loading="lazy" />
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--alt" id="limits">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">{t.limits.kicker}</span>
-        <h2>{t.limits.title}</h2>
-      </div>
-      <div class="beta-grid beta-grid--two">
-        {
-          t.limits.items.map((item) => (
-            <article class="plate callout">
-              <div class="plate-body">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
     </div>
   </section>
 
@@ -340,6 +294,47 @@ const picture = (shot: Shot) => {
 
 <script>
   import mediumZoom from 'medium-zoom';
+  import './v2/rotator';
+  import { SCREENS_STORAGE_KEY } from '../lib/screens.mjs';
 
-  mediumZoom('.beta-shot', { background: 'rgba(7, 11, 23, 0.94)', margin: 24 });
+  // The captures are small on a console drawn to scale: a click opens them (the hidden ones have no pointer).
+  mediumZoom('.v2-features .dev-slide', { background: 'rgba(7, 11, 23, 0.94)', margin: 24 });
+
+  // One choice for the page: the compact switches in the section heads. The inline script
+  // in <head> (Base.astro) has already applied the stored choice to <html> before the first paint; here every
+  // radio group is synced to it, and a change in any group updates all of them, the attribute and localStorage.
+  type Screens = 'single' | 'dual';
+  const screensOf = (value: string | null | undefined): Screens => (value === 'dual' ? 'dual' : 'single');
+  const radios = () => document.querySelectorAll<HTMLInputElement>('input[type="radio"][name^="screens-"]');
+
+  const applyScreens = (value: Screens, save: boolean) => {
+    document.documentElement.dataset.screens = value;
+    radios().forEach((radio) => {
+      radio.checked = radio.value === value;
+    });
+    // The install tab follows the console: one screen is muOS, two are BananaOS.
+    document.querySelector<HTMLElement>(`[data-installs="${value}"]`)?.click();
+    if (save) {
+      try {
+        window.localStorage.setItem(SCREENS_STORAGE_KEY, value);
+      } catch {
+        // Storage can be unavailable (private mode): the choice still applies to this page.
+      }
+    }
+  };
+
+  applyScreens(screensOf(document.documentElement.dataset.screens), false);
+
+  document.addEventListener('change', (event) => {
+    const target = event.target as HTMLInputElement | null;
+    if (target?.matches('input[type="radio"][name^="screens-"]')) applyScreens(screensOf(target.value), true);
+  });
+
+  // Another tab changed the choice, or a view-transition swap brought new radio groups in.
+  window.addEventListener('storage', (event) => {
+    if (event.key === SCREENS_STORAGE_KEY) applyScreens(screensOf(event.newValue), false);
+  });
+  document.addEventListener('astro:after-swap', () => {
+    applyScreens(screensOf(document.documentElement.dataset.screens), false);
+  });
 </script>

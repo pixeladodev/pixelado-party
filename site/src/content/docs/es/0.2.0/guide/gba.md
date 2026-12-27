@@ -3,18 +3,16 @@ title: Game Boy Advance
 description: "Juegos de GBA con juego en enlace por la red local, avance rápido y qué juegos lo admiten."
 ---
 
-Pixelado Party ejecuta los juegos de Game Boy Advance con **gpSP**, dentro de la misma app y la misma Party.
+Pixelado Party ejecuta los juegos de Game Boy Advance con **gpSP**, dentro de la misma app y la misma sala.
 
 ## Juegos con juego en enlace
 
 Estos juegos se conectan por la Wi-Fi local:
 
-- **Pokémon FireRed** y **LeafGreen**: la Sala de Unión, con el Adaptador inalámbrico.
-- **Pokémon Esmeralda**: la Sala de Unión, con el Adaptador inalámbrico.
-- **Pokémon Rubí** y **Zafiro**: la Sala de Unión, con el Adaptador inalámbrico.
-- **Advance Wars**: batallas en enlace.
+- **Pokémon Rojo Fuego**, **Verde Hoja** y **Esmeralda**: la Sala de Unión, con el Adaptador inalámbrico.
+- **Los demás juegos con enlace**, como **Four Swords** o **Advance Wars**: como si las consolas estuvieran unidas por el cable.
 
-El multijugador genérico por cable que usan otros juegos, como **Mario Kart: Super Circuit**, todavía no está soportado.
+El cable es nuevo en esta versión. Algunos juegos pueden ir lentos o no enlazarse todavía.
 
 ## Cómo entrar en el menú de enlace
 
@@ -22,10 +20,22 @@ Cada juego lo esconde en un sitio distinto; los habituales son:
 
 1. Arranca el juego y carga tu partida.
 2. Ve al lugar del juego donde se hace el multijugador (la planta de arriba de un Centro Pokémon, por ejemplo).
-3. Elige la opción inalámbrica, no la de cable: busca **Club inalámbrico**, **Sala de Unión** o **Enlace**.
+3. Elige la opción de enlace o multijugador. En Pokémon Rojo Fuego, Verde Hoja y Esmeralda, la inalámbrica, no la de cable:
+   **Club inalámbrico** o **Sala de Unión**.
 4. Espera a que aparezcan los demás jugadores.
 
-Todas las consolas deben estar en el mismo punto del juego antes de empezar, con la Party ya en marcha.
+Todas las consolas deben estar en el mismo punto del juego antes de empezar, con la sala ya en marcha o con el
+**Autodescubrimiento GBA** activado.
+
+## Autodescubrimiento GBA
+
+Dos o más consolas en la misma Wi-Fi, con el mismo juego de GBA, se enlazan sin crear una sala. Actívalo en
+**Ajustes > Emulación > GBA**. Dentro de una sala no actúa.
+
+1. Cada consola abre el mismo juego, en el orden que quieras.
+2. Todos entran en el menú de enlace del juego.
+
+Abrir el menú en una consola no detiene a la otra.
 
 ## El HUD
 
@@ -54,9 +64,13 @@ valores se ven igual y la fila no sale.
 </figure>
 
 El **Avance rápido** acelera el juego. Se activa y se desactiva con el botón que elijas.
-Se configura en **Ajustes > Emulación**. No está disponible en una Party.
+Se configura en **Ajustes > Emulación**. No está disponible en una sala.
+
+## Turbo
+
+Mantén **X** para A en turbo, o **Y** para B en turbo: pulsan el botón sin parar.
 
 ## Jugar solo
 
-Un juego de GBA también funciona solo. No hace falta la Party: abre la biblioteca, elige el juego y juega. Las partidas
+Un juego de GBA también funciona solo. No hace falta la sala: abre la biblioteca, elige el juego y juega. Las partidas
 guardadas y el tiempo de juego se guardan por juego, igual que con los títulos de Nintendo DS.

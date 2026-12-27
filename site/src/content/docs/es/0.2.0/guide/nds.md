@@ -11,7 +11,7 @@ maneras de jugar juntos.
 Cada consola ejecuta su propia copia del juego, como con las DS reales. Es el modo por defecto y el más compatible:
 
 1. Cada jugador tiene el juego en su tarjeta.
-2. Desde la sala de la Party, o directamente desde la biblioteca, cada consola abre el mismo juego.
+2. Desde la sala, o directamente desde la biblioteca, cada consola abre el mismo juego.
 3. El menú multijugador del propio juego hace el resto.
 
 ## DS Download Play (Beta)
@@ -42,6 +42,8 @@ próxima vez que abras un juego de DS.
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/ds-language-es-dual.png" alt="La lista de idiomas de la DS en dos pantallas, con Igual que BananaOS elegido" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
+<div class="only-single">
+
 ## Pantallas
 
 <img src="/assets/images/guide/0.2.0/emulators-nds-pantallas-es.png" alt="La elección de Pantallas: una sola pantalla, apiladas, lado a lado y PiP, con lado a lado marcada" width="720" height="480" style="display:block;margin:1rem auto;max-width:100%;height:auto" loading="lazy">
@@ -55,7 +57,11 @@ En consolas de una pantalla, **Ajustes > Emulación > NDS > Pantallas** elige c�
 
 Mientras juegas, mantén el botón de **Intercambiar pantallas** y usa la cruceta para mover la pantalla pequeña o cambiar el reparto.
 
-**Resolución 3D** puede estar en 1x o 2x. El 2x se ve más nítido y exige más a la consola. En muOS viene en **Automático**: 2x
+</div>
+
+## Resolución 3D
+
+La **Resolución 3D** puede estar en 1x o 2x. El 2x se ve más nítido y exige más a la consola. En muOS viene en **Automático**: 2x
 a solas y 1x en sala.
 
 ## El HUD
@@ -87,7 +93,7 @@ Un juego puede tener las dos. Multicartucho sigue siendo lo más seguro para una
 
 ## Versiones distintas del mismo juego
 
-Una Party puede tener versiones distintas de la misma familia. La app toma la regla de una tabla de compatibilidad, y no todas las combinaciones están probadas en consola:
+Una sala puede tener versiones distintas de la misma familia. La app toma la regla de una tabla de compatibilidad, y no todas las combinaciones están probadas en consola:
 
 - Diamante, Perla y Platino comparten todo el multijugador, y HeartGold y SoulSilver también, así que cada familia se mezcla libremente dentro de sí misma.
 - Entre las dos familias, solo funcionan la Sala Unión y el Coliseo.
@@ -97,16 +103,16 @@ Una Party puede tener versiones distintas de la misma familia. La app toma la re
 Una copia que la tabla rechaza sí entra en la sala, pero no puede jugar a ese juego.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-compat-es.png" alt="La pantalla del anfitrión: Pokémon Platino elegido, con su carátula, y dos invitados listos, uno en Diamante y otro en SoulSilver" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-compat-es-dual.png" alt="La misma sala en dos pantallas, desde un invitado en SoulSilver: Pokémon Platino elegido, y su copia debajo, en Tu elección" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-compat-es.png" alt="La pantalla del anfitrión: Bomberman Land Touch! 2 elegido, con su carátula, y dos invitados listos, uno de ellos con Bomberman" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-compat-es-dual.png" alt="La misma sala en dos pantallas, desde un invitado con Bomberman: Bomberman Land Touch! 2 elegido, y su copia debajo, en Tu elección" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
-El anfitrión juega con Pokémon Platino y Tavo se une con Pokémon SoulSilver.
+No es solo Pokémon: aquí el anfitrión juega Bomberman Land Touch! 2 y un invitado se une con Bomberman.
 
 ## Si un juego no conecta
 
 - Asegúrate de que todas las consolas tienen el mismo juego o una versión compatible ([versiones distintas](/es/0.2.0/guide/nds/#versiones-distintas-del-mismo-juego)).
-- En el juego, abre su menú inalámbrico (normalmente **Multijugador**, **Inalámbrico** o **Download Play**) cuando la Party ya esté en marcha.
+- En el juego, abre su menú inalámbrico (normalmente **Multijugador**, **Inalámbrico** o **Download Play**) cuando la sala ya esté en marcha.
 - Dale unos segundos: los juegos de DS buscan un enlace un momento antes de rendirse.
 
 ## Autodescubrimiento DS
@@ -116,22 +122,16 @@ El anfitrión juega con Pokémon Platino y Tavo se une con Pokémon SoulSilver.
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/settings-emulation-es-dual.png" alt="Ajustes de emulación NDS con el Autodescubrimiento DS activado y la resolución 3D en 2x" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
-Un extra para partidas rápidas: hasta cuatro consolas en la misma Wi-Fi pueden jugar en Multi-card sin una Party. Con **Autodescubrimiento DS** activado,
+Un extra para partidas rápidas: hasta cuatro consolas en la misma Wi-Fi pueden jugar en Multi-card sin una sala. Con **Autodescubrimiento DS** activado,
 se encuentran en la red local. Cada consola necesita su propia copia del juego.
 
-:::caution[Un jugador arranca primero]
-El primer jugador abre el juego **10 segundos antes que los demás**. Así su consola queda como anfitriona y las demás se unen a ella.
-Si todos lo abren a la vez, varias consolas quedan como anfitrionas y no se encuentran.
-:::
+1. Cada consola abre el mismo juego, en el orden que quieras.
+2. Todos entran en el modo multijugador del juego.
+3. Las consolas se encuentran y acuerdan cuál es la anfitriona.
 
-1. El primer jugador abre el juego.
-2. Esperen 10 segundos.
-3. Los demás abren el mismo juego.
-4. Todos entran en el modo multijugador del juego.
-
-Si no se encuentran, cierren el juego en todas las consolas y repitan desde el paso 1.
+Si no se encuentran, cierra el juego en todas las consolas y prueba otra vez.
 
 Actívalo o desactívalo en **Ajustes > Emulación > NDS**. Es un enlace local entre consolas en tu propia red: no es juego en
-línea y no crea una Party.
+línea y no crea una sala.
 
-Para jugar por internet, sin Party, mira [Jugar por internet](/es/0.2.0/guide/online/).
+Para jugar por internet, sin sala, mira [Jugar por internet](/es/0.2.0/guide/online/).

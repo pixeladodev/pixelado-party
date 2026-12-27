@@ -1,0 +1,33 @@
+---
+// One landing capture in its resolved forms (see BetaHome). Both forms are rendered; the CSS shows the chosen
+// one (`data-screens` on <html>) and hides the other with display:none. A capture that exists in only one form
+// carries no form class, so it shows under either choice, and the note under it names its consoles.
+import type { ResolvedShot } from '../data/beta-home';
+
+interface Props {
+  forms: ResolvedShot[];
+  /** Shown under the capture when it exists in only one form. */
+  note?: string;
+}
+
+const { forms, note } = Astro.props;
+const only = forms.length === 1;
+---
+
+<span class="beta-shot-wrap">
+  <span class="beta-shot-slot">
+    {
+      forms.map((form) => (
+        <img
+          class={only ? 'beta-shot beta-shot-form--only' : `beta-shot beta-shot-form--${form.kind}`}
+          src={form.src}
+          alt={form.alt}
+          width={form.width}
+          height={form.height}
+          loading="lazy"
+        />
+      ))
+    }
+  </span>
+  {note && <span class="beta-shot-note">{note}</span>}
+</span>

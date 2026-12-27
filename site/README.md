@@ -27,6 +27,7 @@ npm run preview
 | `src/content/docs/es/guide/` | the guide, Spanish |
 | `src/styles/tokens.css` | the palette, copied from `pixelado-ui` |
 | `src/styles/fonts.css` | Pixelify Sans (OFL) through Fontsource, self-hosted at build time |
+| `src/components/BetaHome.astro`, `src/data/beta-home.ts` | the 0.2.0 beta landing; its captures resolve in single-screen and two-screen forms at build time, and the visitor's choice (`data-screens` on `<html>`, localStorage `pixelado-screens`, see `src/lib/screens.mjs`) is shared with the 0.2.0 guide |
 
 ## Deploy
 

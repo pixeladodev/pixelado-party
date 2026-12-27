@@ -1,67 +1,69 @@
 ---
 title: Novedades de la 0.2.0
-description: "Los cambios de Pixelado Party 0.2.0 beta, agrupados por lo que tocan: las Parties, la biblioteca, la emulación y la app."
+description: "Los cambios de Pixelado Party 0.2.0, agrupados por lo que tocan: las salas, la biblioteca, la emulación y la app."
 ---
 
-Pixelado Party 0.2.0 es una **beta**. Se instala junto a la app estable, como **Pixelado Party 0.2.0 Beta**, con sus
-propios ajustes. La app estable y sus actualizaciones no se tocan. Estos son los cambios principales respecto a la 0.1.2.
+Pixelado Party 0.2.0 reemplaza a la 0.1.2 y conserva tu perfil, tus ajustes, tus carátulas y tus partidas. Estos son los cambios principales respecto a la 0.1.2.
+Lo que la 0.1.2 ya hacía, como los favoritos, el orden o proponer un juego, sigue ahí y no aparece en la lista.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/home-es.png" alt="El Inicio nuevo: una sala de cuatro asientos abierta, con los jugadores en sus sitios y Chrono Trigger elegido" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/home-es-dual.png" alt="El Inicio nuevo: una sala de cuatro asientos abierta, con los jugadores en sus sitios y Chrono Trigger elegido" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/home-es.png" alt="El Inicio nuevo: una sala de cuatro asientos abierta, con cuatro jugadores y Bomberman Land Touch! 2 elegido" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/home-es-dual.png" alt="El Inicio nuevo: una sala de cuatro asientos abierta, con cuatro jugadores y Bomberman Land Touch! 2 elegido" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
 ## Inicio y menús
 
-- Un **Inicio** nuevo, con la Party arriba: la sala, los asientos y el juego que eligió cada jugador.
-- Lo que resaltas decide qué muestra la pantalla, y la barra de abajo siempre dice qué botones puedes pulsar.
-- Cada menú explica la fila resaltada.- **Iniciar y quitar**: **A** inicia el juego y **X** quita tu elección. A nunca la quita.
-- **Icono de Wi-Fi** junto a la batería: indica cuándo la consola no tiene Wi-Fi.
+- Un **Inicio** nuevo, con la sala arriba: la sala, los asientos y el juego que eligió cada jugador.
+- Lo que resaltas decide qué muestra la pantalla.
+- Cada menú explica la fila resaltada.
+- **Iniciar y quitar**: **A** inicia el juego y **X** quita tu elección. A nunca la quita.
+- **Icono de Wi-Fi** junto a la batería. Sin Wi-Fi, lo dice.
+- Las novedades de la sala también salen como avisos breves mientras juegas.
 
-- Avisos breves mientras juegas, como las novedades de la sala.
-
-## Parties
+## Salas
 
 - **Asientos**: agranda o reduce la sala sin cerrarla.
 - **Conexión**: pasa la sala de la Wi-Fi a su propia red, y de vuelta.
 - **Redes propias**: encuentra una sala que ya está en su propia red y únete, sin router.
-- **Código**: protege la sala con 4 dígitos al crearla.
-- **Sugerir a la sala**: propón un juego desde sus opciones y todos en la sala lo ven.
-- **La Party es opcional**: apágala en **Ajustes > Party** y sus secciones salen de las pantallas.
+- **Código**: eliges los 4 dígitos al crear la sala. Antes los inventaba la app.
+- **Las salas son opcionales**: apágalas en **Ajustes > Salas** y sus secciones salen de las pantallas. La app queda solo como tu biblioteca.
 
-Ver [Crear o unirse a una Party](/es/0.2.0/guide/party/).
+Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
 
-## Jugar sin una Party
+## Jugar sin una sala
 
-- **Jugar por internet**: juegos de DS con la Nintendo Wi-Fi Connection. Ver [Jugar por internet](/es/0.2.0/guide/online/).
-- **Autodescubrimiento DS**: los juegos de DS en la misma Wi-Fi se encuentran solos. Ver [Nintendo DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds).
+- **Jugar por internet**, en pruebas: algunos juegos de DS. Ver [Jugar por internet](/es/0.2.0/guide/online/).
 
 ## La biblioteca
 
 - **Buscar**, con teclado en pantalla y tus búsquedas recientes.
-- **Filtros** por lo que la Party puede jugar, por favoritos y por tipo de multijugador.
-- **Orden** por recientes, A-Z o favoritos, en cuadrícula o en lista.
-- **Etiquetas de colores**: verde para Multi-card, rosa para DS Download Play y azul celeste o naranja para Online.
+- **Filtros** por lo que la sala puede jugar, por favoritos y por tipo de multijugador.
+- **Etiquetas**: cada tipo de multijugador tiene su color, y hay una nueva para Online.
   Ver [Juegos](/es/0.2.0/guide/games/#etiquetas-de-online).
-- **Carátulas**: descárgalas y borra las que guardó Party. Ver [Carátulas](/es/0.2.0/guide/covers/).
+- **Carátulas**: descárgalas desde la app y borra las que guardó Party. Ver [Carátulas](/es/0.2.0/guide/covers/).
 
 ## Emulación
 
-- Cada sistema tiene sus ajustes y sus botones. Apaga uno y sale de Inicio y de la biblioteca.
-- **HUD**: los datos de rendimiento sobre el juego, en NDS y GBA.
+- Cada sistema tiene sus propios ajustes y botones.
+- **HUD**: reemplaza al contador de FPS, en NDS y GBA.
 - **Resolución 3D** a 1x o 2x en NDS. En muOS, **Automático** usa 2x a solas y 1x en sala.
-- **Avance rápido** en GBA, con el botón que elijas.- **Escala** en GBA, en **Ajustes > Emulación > GBA**: Ajustar, Entera o Estirar. Salió del menú del juego.
+- **Autodescubrimiento GBA**: dos consolas con el mismo juego de GBA se enlazan solas en la misma Wi-Fi, sin sala. El
+  **Autodescubrimiento DS** ya no pide que un jugador abra el juego antes. Ver [Game Boy Advance](/es/0.2.0/guide/gba/#autodescubrimiento-gba).
+- **Estados guardados** en NDS y GBA: **Cargar estado** y **Guardar estado** en el menú del juego, con 8 espacios y la imagen
+  de cada momento. No salen en una sala. Ver [El menú del juego](/es/0.2.0/guide/menu/).
+- **Avance rápido** en NDS y GBA, con el botón que elijas. En una sala no está disponible.
+- **Escala** en GBA tiene una opción nueva, **Estirar**, y ahora está en **Ajustes > Emulación > GBA**.
+- **Soplar micrófono**: ponlo en un botón, para los juegos de DS que lo piden.
 - **Touch** y **Stylus** en muOS. BananaOS tiene pantalla táctil y no los muestra.
-
 - **En consolas de una pantalla**, elige cómo caben las dos pantallas de la DS: una sola, apiladas, lado a lado o PiP.
   Mantén el botón de **Intercambiar pantallas** y usa la cruceta para mover la pantalla pequeña o cambiar el reparto. Tu disposición se recuerda.
 
 ## La app
 
 - **Idioma** y **Sonido** tienen su propio ajuste. El **Idioma del DS** sigue al de la app, al de la consola o al que elijas.
-- **Desinstalar** desde Ajustes. En muOS pregunta si quieres conservar tus datos; en BananaOS tus partidas guardadas se conservan siempre.
+- **Desinstalar** en muOS pregunta si quieres conservar tus datos. En BananaOS tus partidas guardadas se conservan siempre, como antes.
 
 ## muOS
 
-Pixelado Party funciona en la **RG34XXSP** y la **RG40XXH** con muOS, y pueden unirse a la misma Party que una RG DS.
+Pixelado Party funciona en la **RG34XXSP** y la **RG40XXH** con muOS, y pueden unirse a la misma sala que una RG DS.
 Ver [Instalar y actualizar](/es/0.2.0/guide/install/).

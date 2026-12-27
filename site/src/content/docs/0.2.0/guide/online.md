@@ -1,9 +1,9 @@
 ---
 title: Play online
-description: "Playing DS games over the internet with the Nintendo Wi-Fi Connection mode, with no Party."
+description: "Playing DS games over the internet with the Nintendo Wi-Fi Connection mode, with no room."
 ---
 
-Some DS games have a Wi-Fi mode that plays over the internet: the Nintendo Wi-Fi Connection. You do not need a Party for
+Some DS games have a Wi-Fi mode that plays over the internet: the Nintendo Wi-Fi Connection. You do not need a room for
 it. Open the game from the library and enter its Wi-Fi mode.
 
 <figure class="shot-pair">
@@ -57,7 +57,7 @@ with Mario Kart DS: a full race between an RG DS and an RG34XXSP, added as frien
 
 :::caution[In Mario Kart DS, 30 seconds without touching the console disconnect you]
 It is a rule of the game's online mode, not of Party, and it also counts with Party's menu open. It is the drawback compared
-with local multiplayer: in a [Party](/0.2.0/guide/party/) you can stop without the game dropping you.
+with local multiplayer: in a [room](/0.2.0/guide/party/) you can stop without the game dropping you.
 :::
 
 ## See also

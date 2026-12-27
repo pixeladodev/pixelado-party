@@ -1,5 +1,6 @@
 ---
 import '../styles/fonts.css';
+import '../styles/brand-name.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
@@ -7,6 +8,7 @@ import Footer from '../components/Footer.astro';
 import PreviewZoom from '../components/PreviewZoom.astro';
 import type { Lang } from '../data/home';
 import { defaultVersion } from '../versions.mjs';
+import { screensInitScript } from '../lib/screens.mjs';
 
 interface Props {
   lang: Lang;
@@ -15,9 +17,11 @@ interface Props {
   path: string;
   /** The guide version this landing belongs to; the default version when omitted. */
   version?: string;
+  /** The beta landing follows the visitor's one-screen / two-screen choice: sets `data-screens` before paint. */
+  screens?: boolean;
 }
 
-const { lang, title, description, path, version = defaultVersion } = Astro.props;
+const { lang, title, description, path, version = defaultVersion, screens = false } = Astro.props;
 const site = 'https://party.pixelado.dev';
 const canonical = new URL(path, site).href;
 const ogImage = `${site}/assets/brand/og.png`;
@@ -28,7 +32,7 @@ const ogAlt =
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-screens={screens ? 'single' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,6 +42,7 @@ const ogAlt =
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/brand/icon.png" type="image/png" sizes="32x32" />
     <meta name="theme-color" content="#0B1124" />
+    {screens && <script is:inline set:html={screensInitScript} />}
 
     <link rel="alternate" hreflang="en" href={`${site}/`} />
     <link rel="alternate" hreflang="es" href={`${site}/es/`} />

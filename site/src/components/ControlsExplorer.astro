@@ -1,0 +1,263 @@
+---
+// The default DS controls of each kind of console: pick the screens (the page's own switch) and the sticks, and the stylus mode,
+// and the drawing and the list follow. Every list is rendered here, one per setup, and CSS or the script shows the chosen
+// one, so without JavaScript the page still tells the controls of a one-screen console with two sticks.
+import type { Lang } from '../data/home';
+import { controls, controlsFor, hasStylus, sticksFor, type Part, type Screens, type Sticks, type System } from '../data/controls';
+import ScreensSwitch from './ScreensSwitch.astro';
+import Handheld from './v2/Handheld.astro';
+import { BOX, handhelds } from '../lib/pixels';
+
+interface Props {
+  lang: Lang;
+  guide: string;
+  switchLabel: string;
+  single: string;
+  dual: string;
+}
+const { lang, guide, switchLabel, single, dual } = Astro.props;
+const t = controls[lang];
+
+const systems: System[] = ['nds', 'gba'];
+const setups = systems.flatMap((system) =>
+  (['single', 'dual'] as Screens[]).flatMap((screens) =>
+    sticksFor[screens].flatMap((sticks: Sticks) =>
+      (hasStylus(system, screens) ? [false, true] : [false]).map((stylus) => ({
+        id: `${system}-${screens}-${sticks}-${stylus ? 'on' : 'off'}`,
+        rows: controlsFor({ system, screens, sticks, stylus }),
+        consoles: t.consoles[screens][sticks],
+      })),
+    ),
+  ),
+);
+const first = 'nds-single-2-off';
+// A real console for each kind (screens and sticks).
+const devices = [
+  { kind: 'single-0', device: handhelds.xx34 },
+  { kind: 'single-1', device: handhelds.v40 },
+  { kind: 'single-2', device: handhelds.h40 },
+  { kind: 'dual-1', device: handhelds.dsPlus },
+  { kind: 'dual-2', device: handhelds.ds },
+];
+const chord = (keys: Part[]) => keys.map((key) => t.parts[key]);
+---
+
+<div class="controls" data-controls data-setup={first}>
+  <div class="controls-form">
+    <fieldset>
+      <legend>{t.system}</legend>
+      <span class="beta-screens-switch" role="radiogroup" aria-label={t.system}>
+        {systems.map((system) => (
+          <label><input type="radio" name="controls-system" value={system} checked={system === 'nds'} /><span>{t.systems[system]}</span></label>
+        ))}
+      </span>
+    </fieldset>
+    <fieldset>
+      <legend>{t.screens}</legend>
+      <ScreensSwitch name="screens-controls" label={switchLabel} single={single} dual={dual} />
+    </fieldset>
+    <fieldset>
+      <legend>{t.sticks}</legend>
+      <span class="beta-screens-switch" role="radiogroup" aria-label={t.sticks}>
+        {[0, 1, 2].map((n) => (
+          <label><input type="radio" name="controls-sticks" value={n} checked={n === 2} /><span>{n}</span></label>
+        ))}
+      </span>
+    </fieldset>
+    <fieldset data-stylus-field>
+      <legend>{t.stylus}</legend>
+      <span class="beta-screens-switch" role="radiogroup" aria-label={t.stylus}>
+        <label><input type="radio" name="controls-stylus" value="off" checked /><span>{t.off}</span></label>
+        <label><input type="radio" name="controls-stylus" value="on" /><span>{t.on}</span></label>
+      </span>
+    </fieldset>
+  </div>
+
+  <div class="controls-stage">
+    <div class="controls-drawing">
+      {devices.map(({ kind, device }) => {
+        const [x, y, w, h] = device.screens[device.screens.length - 1];
+        return (
+          <svg class="handheld" viewBox={`0 0 ${BOX.width} ${BOX.height}`} data-device={kind} style={kind === 'single-2' ? undefined : 'display:none'} role="img" aria-label={t.drawing} shape-rendering="crispEdges">
+            <Handheld device={device} labels />
+            {device.screens.map(([sx, sy, sw, sh], i) => (
+              <g data-part={device.screens.length === 2 && i === 1 ? 'touch' : undefined}><rect class="screen" x={sx} y={sy} width={sw} height={sh} /></g>
+            ))}
+            {/* what the lit buttons do, on the console's own screen */}
+            <foreignObject class="controls-say-box" x={x} y={y} width={w} height={h}><p class="controls-say" data-say></p></foreignObject>
+            {/* the stylus's cursor, while it is on */}
+            <g class="cursor" data-only-stylus transform={`translate(${x + w * 0.62} ${y + h * 0.74})`}><path d="M-1.5-12h3v9h9v3h-9v9h-3v-9h-9v-3h9z" /></g>
+          </svg>
+        );
+      })}
+      <div class="controls-stack">
+        {setups.map((setup) => (
+        <p class="controls-consoles" data-for={setup.id} hidden={setup.id !== first}>{setup.consoles}</p>
+      ))}
+      </div>
+    </div>
+
+    <div class="controls-side">
+      <div class="controls-lists" aria-live="polite">
+        {setups.map((setup) => (
+          <ul class="controls-list" data-for={setup.id} hidden={setup.id !== first} aria-label={t.listLabel}>
+            {setup.rows.map((row) => (
+              <li>
+                <button type="button" class={`tone-${row.tone}`} data-keys={row.keys.flat().join(' ')} aria-pressed="false">
+                  <span class="controls-action">
+                    {t.actions[row.action]}
+                    {t.hints[row.action] && <small>{t.hints[row.action]}</small>}
+                  </span>
+                  <span class="controls-keys">
+                    {row.keys.map((keys, i) => (
+                      <>
+                        {i > 0 && row.action !== 'buttons' && row.action !== 'turbo' && <span class="controls-or">{t.or}</span>}
+                        <span class="controls-chord">
+                          {chord(keys).map((key, k) => (
+                            <>
+                              {k > 0 && <span class="controls-plus">+</span>}
+                              <kbd>{key}</kbd>
+                            </>
+                          ))}
+                        </span>
+                      </>
+                    ))}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="controls-stack">
+  {systems.map((system) => (
+    <p class="controls-note" data-system={system} hidden={system !== 'nds'}>
+      {t.note[system]} <a class="beta-more" href={`${guide}${system}/`}>{t.guide[system]} ›</a>
+    </p>
+  ))}
+  </div>
+</div>
+
+<script>
+  import { hasStylus, sticksFor, type Screens, type Sticks, type System } from '../data/controls';
+
+  const root = document.querySelector<HTMLElement>('[data-controls]');
+  if (root) {
+    const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
+    const sticksInputs = all<HTMLInputElement>('input[name="controls-sticks"]');
+    const systemInputs = all<HTMLInputElement>('input[name="controls-system"]');
+    const stylusInputs = all<HTMLInputElement>('input[name="controls-stylus"]');
+    const parts = all<SVGGElement>('[data-part]');
+    const valueOf = (inputs: HTMLInputElement[]) => inputs.find((input) => input.checked)?.value ?? '';
+    let pinned: HTMLButtonElement | null = null;
+
+    // Lights the parts a row uses, in the row's colour; nothing when no row is pointed at or pinned.
+    const light = (row: HTMLButtonElement | null) => {
+      const keys = new Set((row?.dataset.keys ?? '').split(' '));
+      const tone = [...(row?.classList ?? [])].find((name) => name.startsWith('tone-')) ?? '';
+      all<HTMLElement>('[data-say]').forEach((say) => {
+        say.className = `controls-say ${tone}`;
+        say.textContent = row?.querySelector('.controls-action')?.firstChild?.textContent?.trim() ?? '';
+      });
+      rows().forEach((button) => button.classList.toggle('is-shown', button === row));
+      parts.forEach((part) => {
+        part.classList.remove('is-lit', 'tone-game', 'tone-stylus', 'tone-screens', 'tone-extra');
+        if (row && (part.dataset.part ?? '').split(' ').some((name) => keys.has(name))) part.classList.add('is-lit', tone);
+      });
+    };
+    const rows = () => all<HTMLButtonElement>('.controls-list:not([hidden]) button');
+    const pin = (row: HTMLButtonElement | null) => {
+      pinned = row;
+      all<HTMLButtonElement>('.controls-list button').forEach((button) => button.setAttribute('aria-pressed', String(button === row)));
+      light(row);
+    };
+
+    const render = () => {
+      const screens: Screens = document.documentElement.dataset.screens === 'dual' ? 'dual' : 'single';
+      const system = valueOf(systemInputs) as System;
+      const allowed = sticksFor[screens];
+      sticksInputs.forEach((input) => {
+        input.disabled = !allowed.includes(Number(input.value) as Sticks);
+      });
+      if (!allowed.includes(Number(valueOf(sticksInputs)) as Sticks)) {
+        sticksInputs.forEach((input) => {
+          input.checked = Number(input.value) === allowed[allowed.length - 1];
+        });
+      }
+      const sticks = valueOf(sticksInputs);
+      const stylus = hasStylus(system, screens) && valueOf(stylusInputs) === 'on';
+      const setup = `${system}-${screens}-${sticks}-${stylus ? 'on' : 'off'}`;
+      root.dataset.setup = setup;
+      root.dataset.chosen = system;
+      all<SVGElement>('[data-device]').forEach((device) => {
+        device.style.display = device.dataset.device === `${screens}-${sticks}` ? '' : 'none';
+      });
+      root.dataset.sticks = sticks;
+      root.toggleAttribute('data-stylus', stylus);
+      all<HTMLElement>('[data-for]').forEach((element) => {
+        element.hidden = element.dataset.for !== setup;
+      });
+      all<HTMLElement>('[data-system]').forEach((element) => {
+        element.hidden = element.dataset.system !== system;
+      });
+      pin(null);
+      turn = 0;
+      tour();
+    };
+
+    // Until someone touches it, the console goes through its buttons by itself, one row after another.
+    let turn = 0;
+    let touring = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    let timer = 0;
+    const tour = () => {
+      window.clearTimeout(timer);
+      if (!touring || !seen) return;
+      const list = rows();
+      light(list[turn % list.length] ?? null);
+      turn += 1;
+      timer = window.setTimeout(tour, 1900);
+    };
+    const stopTour = () => {
+      touring = false;
+      window.clearTimeout(timer);
+    };
+    root.addEventListener('pointerdown', stopTour);
+    root.addEventListener('focusin', stopTour);
+    new IntersectionObserver(([entry]) => {
+      seen = entry.isIntersecting;
+      tour();
+    }, { threshold: 0.4 }).observe(root);
+
+    root.addEventListener('change', render);
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      const row = target.closest<HTMLButtonElement>('.controls-list button');
+      if (row) return pin(row === pinned ? null : row);
+      // A tap on the drawing goes through the rows that use that part, one after another.
+      // (A sits inside ABXY: every name of the parts under the finger counts.)
+      const names: string[] = [];
+      for (let part = target.closest('[data-part]'); part; part = part.parentElement?.closest('[data-part]') ?? null) {
+        names.push(...(part.getAttribute('data-part') ?? '').split(' '));
+      }
+      if (!names.length) return;
+      const using = rows().filter((button) => (button.dataset.keys ?? '').split(' ').some((key) => names.includes(key)));
+      if (using.length) pin(using[(pinned ? using.indexOf(pinned) + 1 : 0) % using.length]);
+    });
+    root.addEventListener('pointerover', (event) => {
+      const row = (event.target as Element).closest<HTMLButtonElement>('.controls-list button');
+      if (row) {
+        stopTour();
+        light(row);
+      }
+    });
+    root.addEventListener('pointerout', () => {
+      if (!touring) light(pinned);
+    });
+    // The page's switch, anywhere: the choice lives on <html>.
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-screens'] });
+    render();
+  }
+</script>

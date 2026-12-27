@@ -185,6 +185,7 @@ header.header {
 }
 .shot-pair img {
   display: block;
+  max-height: none; /* with a width of its own, a limit on the height would squash it */
   width: 100%;
   height: auto;
   margin: 0 auto;
@@ -195,6 +196,14 @@ header.header {
   font-size: 0.9rem;
   color: #9aa8d6;
 }
+/* A capture alone (its pair hidden by the choice of screens, or the only one there is) keeps its own size: it never grows
+   to the width of the text. */
+.shot-pair > .shot--dual img {
+  max-width: 400px;
+}
+.shot-pair > .shot--single img {
+  max-width: 720px;
+}
 @media (max-width: 719px) {
   .shot-pair {
     flex-direction: column;
@@ -203,4 +212,18 @@ header.header {
   .shot-pair > .shot--dual img {
     max-width: 320px;
   }
+}
+
+/* On the 0.2.0 guide a pair shows only the chosen form (`data-screens`, set before the first paint from the
+   stored choice). A lone form stays always: the :has() guard leaves a pair with a single member untouched.
+   Without JavaScript there is no attribute and both forms show, as before. */
+html[data-screens='dual'] .shot-pair:has(> .shot--single) > .shot--single,
+html[data-screens='single'] .shot-pair:has(> .shot--dual) > .shot--dual {
+  display: none;
+}
+
+/* A section for consoles with one screen (the way the two DS screens fit on it), and its line in the page's index. */
+html[data-screens='dual'] .only-single,
+html[data-screens='dual'] li:has(> a:is([href='#pantallas'], [href='#screens'])) {
+  display: none;
 }

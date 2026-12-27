@@ -2,7 +2,7 @@
 // Starlight's header, with the guide's version selector next to the site title (desktop and mobile).
 import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
 import Search from '@astrojs/starlight/components/Search.astro';
-import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import SiteTitle from './StarlightSiteTitle.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from './ThemeSelect.astro';
 import VersionSelect from './VersionSelect.astro';
@@ -64,7 +64,7 @@ const shouldRenderSearch = true;
 		}
 
 		/* Narrow screens: the logo and the version fit; the site name stays for screen readers only. */
-		@media (max-width: 49.99rem) {
+		@media (max-width: 59.99rem) {
 			.left-group :global(.site-title > span) {
 				position: absolute;
 				width: 1px;

@@ -116,10 +116,12 @@ export default defineConfig({
       ],
       customCss: [
         './src/styles/fonts.css',
+        './src/styles/brand-name.css',
         './src/styles/tokens.css',
         './src/styles/starlight.css',
       ],
       components: {
+        Head: './src/components/StarlightHead.astro',
         Header: './src/components/StarlightHeader.astro',
         PageTitle: './src/components/StarlightPageTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',

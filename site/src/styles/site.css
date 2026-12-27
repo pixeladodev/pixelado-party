@@ -188,7 +188,7 @@ a.btn--ghost:focus-visible {
 }
 
 /* A narrow header has no room for a button that does nothing: the landing shows it right below. */
-@media (min-width: 701px) and (max-width: 899px) {
+@media (min-width: 820px) and (max-width: 899px) {
   .site-nav .btn--off {
     display: none;
   }
@@ -1216,8 +1216,22 @@ section:target .section-head h2 {
 
 /* Between the phone and the full navbar, the section anchors step aside before they wrap:
    the header keeps one row with the brand, the guide, the language and Download. */
-@media (max-width: 1099px) {
+@media (max-width: 1239px) {
   .site-nav .nav-section {
+    display: none;
+  }
+}
+
+/* On a tablet the Download button needs the room of the GitHub mark, which the footer also has. */
+@media (min-width: 820px) and (max-width: 899px) {
+  .site-nav .nav-github {
+    display: none;
+  }
+}
+
+/* The narrowest phones: the brand and the menu, on one row. */
+@media (max-width: 349px) {
+  .nav-mobile > .nav-github {
     display: none;
   }
 }
@@ -1246,7 +1260,7 @@ section:target .section-head h2 {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 819px) {
   .site-nav {
     display: none;
   }

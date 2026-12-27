@@ -1,10 +1,10 @@
 ---
 title: Jugar por internet
-description: "Jugar a juegos de DS por internet con el modo Nintendo Wi-Fi Connection, sin Party."
+description: "Jugar a juegos de DS por internet con el modo Nintendo Wi-Fi Connection, sin sala."
 ---
 
 Algunos juegos de DS tienen un modo Wi-Fi que juega por internet: la Nintendo Wi-Fi Connection. Para eso no hace falta
-una Party. Abre el juego desde la biblioteca y entra en su modo Wi-Fi.
+una sala. Abre el juego desde la biblioteca y entra en su modo Wi-Fi.
 
 <figure class="shot-pair">
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-es.png" alt="La biblioteca como lista: abre el juego de DS y entra en su modo Wi-Fi" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
@@ -58,7 +58,7 @@ Mario Kart DS: una carrera completa entre una RG DS y una RG34XXSP, agregadas co
 
 :::caution[En Mario Kart DS, 30 segundos sin tocar la consola te desconectan]
 Es una regla del juego por internet, no de Party, y también cuenta con el menú de Party abierto. Es la desventaja frente al
-multijugador local: en una [Party](/es/0.2.0/guide/party/) puedes parar sin que el juego te eche.
+multijugador local: en una [sala](/es/0.2.0/guide/party/) puedes parar sin que el juego te eche.
 :::
 
 ## Ver también

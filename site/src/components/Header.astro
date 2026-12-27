@@ -1,4 +1,5 @@
 ---
+import BrandName from './BrandName.astro';
 import { defaultVersion, downloads, versions } from '../versions.mjs';
 import downloadIcon from 'pixelarticons/svg/download.svg?raw';
 import bookIcon from 'pixelarticons/svg/book-open.svg?raw';
@@ -24,7 +25,7 @@ const labels =
         tour: 'Tour',
         systems: 'Sistemas',
         how: 'Cómo funciona',
-        news: 'Novedades',
+        featuresNew: 'Características',
         install: 'Instalar',
         guide: 'Guía',
         support: 'Apoyo',
@@ -41,7 +42,7 @@ const labels =
         tour: 'Tour',
         systems: 'Systems',
         how: 'How it works',
-        news: "What's new",
+        featuresNew: 'Features',
         install: 'Install',
         guide: 'Guide',
         support: 'Support',
@@ -62,7 +63,7 @@ const betaDownload = Object.values(downloads).some(Boolean);
 const sections = isBeta
   ? [
       { href: p('/#how'), label: labels.how },
-      { href: p('/#whats-new'), label: labels.news },
+      { href: p('/#features'), label: labels.featuresNew },
       { href: p('/#install'), label: labels.install },
     ]
   : [
@@ -74,7 +75,7 @@ const sections = isBeta
 // The version switch goes to each version's own landing page.
 const versionLinks = versions.map((v) => ({
   id: v.id,
-  text: v.beta ? `${v.label} beta` : v.label,
+  text: v.label,
   href: landing(v.id),
   current: v.id === version,
 }));
@@ -84,7 +85,7 @@ const versionLinks = versions.map((v) => ({
   <div class="wrap">
     <a class="brand" href={landing(version)}>
       <img src="/assets/brand/icon.png" width="36" height="36" alt="" />
-      <span>Pixelado Party</span>
+      <BrandName />
     </a>
 
     <nav class="site-nav" aria-label={labels.main}>

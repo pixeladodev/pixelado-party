@@ -1,0 +1,7 @@
+---
+// The logo: PIXELADO in ink and each letter of PARTY in its own colour, on a hard pixel shadow (as in the app).
+// In running text the name is written «Pixelado Party». Styles: src/styles/brand-name.css.
+const letters = ['p', 'a', 'r', 't', 'y'];
+---
+
+<span class="brand-name" role="img" aria-label="Pixelado Party" translate="no"><span aria-hidden="true"><span class="bn-px">PIXELADO</span> <span class="bn-party">{letters.map((l) => <span class={`bn-${l}`}>{l.toUpperCase()}</span>)}</span></span></span>

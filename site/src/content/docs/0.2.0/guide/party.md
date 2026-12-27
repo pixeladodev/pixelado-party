@@ -1,34 +1,34 @@
 ---
-title: Host or join a Party
-description: "Create a Party on your console, invite up to three friends, and keep everyone together on the same Wi-Fi."
+title: Create or join a room
+description: "Create a room on your console, invite up to three friends, and keep everyone together on the same Wi-Fi."
 ---
 
-A **Party** is the room the consoles share. One console hosts it; the others join. Up to four consoles can be in one
-Party. The consoles find each other and join on the same Wi-Fi. The room can then move to its own network, as the section below explains.
+In a **room**, several consoles play together. One console hosts it; the others join. Up to four consoles can be in one
+room, or eight if you turn on **Rooms of up to 8**, which is experimental, in **Settings > Rooms**. The consoles find each other and join on the same Wi-Fi. The room can then move to its own network, as the section below explains.
 
 For play over the internet, with no room, see [Play online](/0.2.0/guide/online/).
 
-## Host a Party
+## Create a room
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-ready-en.png" alt="A four-seat room with Bomberman 2 chosen and every guest ready, with Start on" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-ready-en-dual.png" alt="A four-seat room with Bomberman 2 chosen and every guest ready, with Start on" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-ready-en.png" alt="A four-seat room with Advance Wars chosen and every guest ready, with Start on" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-ready-en-dual.png" alt="A four-seat room with Advance Wars chosen and every guest ready, with Start on" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-1. Open Pixelado Party and choose **Host a Party**.
-2. You are **P1**. The Party appears to every console on the same network, with your nickname and character.
+1. Open Pixelado Party and choose **Create room**.
+2. You are **P1**. The room appears to every console on the same network, with your nickname and character.
 3. If you like, [set a code](#set-a-code) before choosing how many consoles.
 
-## Join a Party
+## Join a room
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/parties-nearby-en.png" alt="Parties on your network: the rooms to join, with their seats and their code" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/parties-nearby-en-dual.png" alt="Parties on your network: the rooms to join, with their seats and their code" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/parties-nearby-en.png" alt="Rooms on your network: the rooms to join, with their seats and their code" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/parties-nearby-en-dual.png" alt="Rooms on your network: the rooms to join, with their seats and their code" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 1. Open Pixelado Party and choose **Join**.
-2. Pick the Party from **Parties on your network**. If it is not there, check that both consoles are on the same Wi-Fi.
-3. If the Party asks for a code, type the 4-digit one the host gave you.
+2. Pick the room from **Rooms on your network**. If it is not there, check that both consoles are on the same Wi-Fi.
+3. If the room asks for a code, type the 4-digit one the host gave you.
 
 You land in the room as **P2**, **P3** or **P4**, with your own character and colour.
 
@@ -48,11 +48,11 @@ their game with **A** and clear it with **X**.
 The **Code** chip, to the right of “How many consoles?”, protects the room.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-create-pin-en.png" alt="Host a Party: the number of consoles and, on the right, the chip Code: 1243" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-create-pin-en-dual.png" alt="Host a Party on the bottom screen, with the chip Code: 1243 on the right" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-create-pin-en.png" alt="Create room: the number of consoles and, on the right, the chip Code: 1243" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-create-pin-en-dual.png" alt="Create room on the bottom screen, with the chip Code: 1243 on the right" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-1. In **Host a Party**, move up to **Code: No** and press **A**.
+1. In **Create room**, move up to **Code: No** and press **A**.
 2. Type 4 digits and accept. The chip shows them.
 3. Choose how many consoles. Whoever joins has to type that code.
 
@@ -69,7 +69,7 @@ The counter in the header (**2/4**) makes the room bigger or smaller without clo
 
 - There is always at least one free seat: with 2 people, the minimum is 3.
 - If you make it smaller and someone is left out, they move to the lowest free seat. Nobody leaves the room.
-- It goes up to 4, or 8 if the host turns on **Party up to 8** in **Settings > Party**.
+- It goes up to 4, or 8 if the host turns on **Rooms of up to 8** in **Settings > Rooms**.
 - It also works while the others play.
 
 ## The room's own network
@@ -109,8 +109,8 @@ If the chip says **Direct Link**, it only informs: that link belongs to [another
 
 ## Without a router
 
-:::caution[New, and not tested on a console]
-This part is brand new and may fail. If it does, meet on the same Wi-Fi.
+:::note[New in 0.2.0]
+If it fails, meet on the same Wi-Fi.
 :::
 
 1. The host opens the room, even alone or with no Wi-Fi, and moves it to its **own network**.
@@ -132,22 +132,22 @@ warning colour.
 
 ## Suggest a game
 
-In a game's options, **Suggest to the Party** shows a notice to every player in the room, with who suggests it and the
+In a game's options, **Suggest to the room** shows a notice to every player in the room, with who suggests it and the
 game. It only tells them. It does not choose the game, change anyone's ready state or ask for an answer.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-suggest-toast-en.png" alt="The Home of a room with the notice: a suggestion of Mario Kart DS for the Party" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-suggest-toast-en.png" alt="The Home of a room with the notice: a suggestion of Jump Ultimate Stars for the room" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-suggest-toast-en-dual.png" alt="The Home of a room on two screens, with the suggestion notice on the bottom screen" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-## Turn Party off
+## Turn Rooms off
 
-If you play alone, turn off **Enabled** in **Settings > Party**. The Party leaves Home, the library and the in-game menu.
+If you play alone, turn off **Enabled** in **Settings > Rooms**. Everything about rooms leaves Home, the library and the in-game menu.
 DS Autodiscovery and playing online still work. Leave the room first.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/settings-party-en.png" alt="Settings > Party, with Enabled, Party up to 8 and Blocked players" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/settings-party-en-dual.png" alt="Settings > Party on two screens, with Enabled, Party up to 8 and Blocked players" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/settings-party-en.png" alt="Settings > Rooms, with Enabled, Rooms of up to 8 and Blocked players" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/settings-party-en-dual.png" alt="Settings > Rooms on two screens, with Enabled, Rooms of up to 8 and Blocked players" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 ## Who is who
@@ -162,12 +162,12 @@ The colours help you place the consoles. A red ping is usually a console too far
 
 ## Leaving and closing
 
-- **Leave the room** takes you out of the Party. The others keep playing.
-- **Close Party** ends the Party for everyone. Everyone goes back to the list of Parties.
-- The host can remove a player with **Kick**. That player cannot come back into this Party.
+- **Leave the room** takes you out of the room. The others keep playing.
+- **Close room** ends the room for everyone. Everyone goes back to the list of rooms.
+- The host can remove a player with **Kick**. That player cannot come back into this room.
 - **Close to new players** stops anyone else from joining with the code while a game is on. Those already in the room stay.
 
 ## It holds on
 
-If a console drops off the network, it keeps the Party's name and address. When the connection comes back, the app
-finds the Party again and returns to the room. You do not need to start over.
+If a console drops off the network, it keeps the room's name and address. When the connection comes back, the app
+finds the room again and returns to the room. You do not need to start over.

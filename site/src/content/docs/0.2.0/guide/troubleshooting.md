@@ -1,6 +1,6 @@
 ---
 title: Problems and FAQ
-description: "High ping, consoles that suspend, missing games, Parties that do not appear and the update."
+description: "High ping, consoles that suspend, missing games, rooms that do not appear and autodiscovery."
 ---
 
 ## The ping is high or the game stutters
@@ -29,12 +29,18 @@ touch a button now and then, or keep it plugged in and awake.
 - It is in beta: not every game that offers Download Play works yet.
 - Some games show the option only after you pass the title screen or load a save.
 
-## DS Autodiscovery does not find the other consoles
+## Autodiscovery does not find the other consoles
 
-The first player must open the game 10 seconds before everyone else, so there is only one host. Close the game on every
-console and try again in that order. See [DS Autodiscovery](/0.2.0/guide/nds/#ds-autodiscovery).
+- Every console has the setting on: **DS Autodiscovery** in **Settings > Emulation > NDS**, or **GBA Autodiscovery**
+  in **Settings > Emulation > GBA**.
+- All consoles are on the same Wi-Fi.
+- All have the same game and version.
+- None is in a room.
 
-## The Party does not appear on the other console
+Open the game and enter its multiplayer mode. See [DS Autodiscovery](/0.2.0/guide/nds/#ds-autodiscovery) and
+[GBA Autodiscovery](/0.2.0/guide/gba/#gba-autodiscovery).
+
+## The room does not appear on the other console
 
 <figure class="shot-pair">
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/join-own-off-en.png" alt="Join: the rooms on the Wi-Fi and the Own networks chip set to No" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
@@ -45,13 +51,8 @@ console and try again in that order. See [DS Autodiscovery](/0.2.0/guide/nds/#ds
   isolates clients will not work.
 - If the room is on its **own network**, turn on **Own networks** in Join, or ask the host to go back to Wi-Fi.
 - Turn off any VPN on the router.
-- If the Party is closed to new players, ask the host to open it again.
-- Check the app version: a Party from another version refuses to connect. Update both consoles.
-
-## Updates says it is not available
-
-In this beta the app does not update itself yet. Install the newer package over the one you have: your profile, settings,
-box art and saves stay.
+- If the room is closed to new players, ask the host to open it again.
+- Check the app version: a room from another version refuses to connect. Update both consoles.
 
 ## My friend does not appear over the internet
 

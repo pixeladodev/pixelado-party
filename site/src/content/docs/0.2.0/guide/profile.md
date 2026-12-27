@@ -3,7 +3,7 @@ title: Your profile
 description: "Nickname, colour and character: what the others see of you, and how your DS games see you too."
 ---
 
-Your profile is what the rest of the Party sees: a nickname, a colour and one of the eight characters. Your DS
+Your profile is what the rest of the room sees: a nickname, a colour and one of the eight characters. Your DS
 games see the same name and colour, as if you had set them on a real DS.
 
 ## Edit it
@@ -13,11 +13,11 @@ games see the same name and colour, as if you had set them on a real DS.
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/profile-en-dual.png" alt="The profile screen, with the nickname, the colour and the character Nilo" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-Open **Settings > Profile**, or the profile from the Party room:
+Open **Settings > Profile**, or the profile from the room:
 
-1. **Nickname**: up to 10 characters, typed with the on-screen keyboard. It is your name in the Party and in your
+1. **Nickname**: up to 10 characters, typed with the on-screen keyboard. It is your name in the room and in your
    DS games.
-2. **Colour**: the colour of your P badge in the Party, and of your DS in its games.
+2. **Colour**: the colour of your P badge in the room, and of your DS in its games.
 3. **Character**: pick one of the eight.
 
 Changes apply at once. Players already in the room see the new look.
@@ -39,8 +39,8 @@ Two players can pick the same character: the **P number** is what tells them apa
 
 ## Your number
 
-**P1 to P4** is your place in each Party. The host is P1; the first guest is P2, and so on. It changes from one
-Party to the next, and it is the same number the room shows next to your name.
+**P1 to P4** is your place in each room. The host is P1; the first guest is P2, and so on. It changes from one
+room to the next, and it is the same number the room shows next to your name.
 
 ## Language
 

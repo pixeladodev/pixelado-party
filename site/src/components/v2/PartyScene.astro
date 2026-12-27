@@ -1,0 +1,38 @@
+---
+// How a room comes together, as a small scene: data-slide (0, 1, 2) on the rotator decides what is shown.
+import type { Lang } from '../../data/home';
+import { betaV2 } from '../../data/beta-v2';
+interface Props { lang: Lang }
+const t = betaV2[Astro.props.lang].scene;
+const players = [
+  { name: 'nilo', label: 'Nilo', color: '#5b8cff' },
+  { name: 'lumi', label: 'Lumi', color: '#ff7fb6' },
+  { name: 'tavo', label: 'Tavo', color: '#ffc24a' },
+  { name: 'kira', label: 'Kira', color: '#5edb8a' },
+];
+---
+
+<div class="scene" role="img" aria-label={t.alt}>
+  <div class="scene-room">
+    <span class="scene-room-name">{t.room}</span>
+    <div class="scene-seats">
+      {players.map((p, i) => (
+        <span class="scene-seat" style={`--c:${p.color};--i:${i}`}>
+          <b>P{i + 1}</b>
+          <span class="scene-seat-free">{t.free}</span>
+          <span class="scene-seat-name">{p.label}</span>
+          <span class="scene-seat-ready">{t.ready}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+  <div class="scene-players">
+    {players.map((p, i) => (
+      <span class="scene-player" style={`--c:${p.color};--i:${i}`}>
+        <span class="scene-wire"></span>
+        <img src={`/assets/characters/${p.name}-4x.png`} width="88" height="96" alt="" loading="lazy" />
+        <span class="scene-handheld"><span class="scene-screen"><i></i><i></i><i></i></span></span>
+      </span>
+    ))}
+  </div>
+</div>

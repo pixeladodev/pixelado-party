@@ -1,20 +1,20 @@
 ---
 title: Choose a game
-description: "Everyone picks from the shared library. Search it, filter it, sort it and see which games a Party can play."
+description: "Everyone picks from the shared library. Search it, filter it, sort it and see which games a room can play."
 ---
 
 The library is the app's home. It has a tab per system: **All**, **NDS** and **GBA**. Each tab shows how many games it holds.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-en.png" alt="The NDS library as covers, with Chrono Trigger focused and its Multi-card line" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-en-dual.png" alt="The NDS library as covers, with Chrono Trigger focused and its Multi-card line" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-en.png" alt="The library as covers, DS and GBA together, with Golden Sun focused" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-en-dual.png" alt="The library as covers, DS and GBA together, with Golden Sun focused" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 ## Grid or list
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-en.png" alt="The library as a list, with Mario Kart DS focused" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-list-en-dual.png" alt="The library as a list, with Mario Kart DS focused" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-en.png" alt="The library as a list, with Golden Sun focused" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-list-en-dual.png" alt="The library as a list, with Golden Sun focused" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 Press the view button in the library to switch between:
@@ -35,19 +35,19 @@ that match. Recent searches stay in the list; **Clear history** removes them.
 ## Filters
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-side-filter-on-en.png" alt="The library with the Multi-cartridge filter on: five multi-card games, Mario Kart DS among them" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-side-filter-on-en-dual.png" alt="The library with the Multi-cartridge filter on: five multi-card games, Mario Kart DS among them" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-side-filter-on-en.png" alt="The library with the Multi-cartridge filter on" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-side-filter-on-en-dual.png" alt="The library with the Multi-cartridge filter on" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 Press **Filters** to narrow the list:
 
-- **Only available**: hides the games this Party cannot play.
+- **Only available**: hides the games this room cannot play.
 - **Favorites**: only the games marked with a heart.
 - **Multi-cartridge**: only the games that need a copy on each console.
 - **DS Download Play**: only the games that play from a single copy.
 - **Online**: only the DS games that Wiimmfi lists. See [Online labels](#online-labels).
 
-**Only available** works in a Party; the last three, with the NDS system chosen.
+**Only available** works in a room; the last three, with the NDS system chosen.
 
 **Clear filters** returns to the full list.
 
@@ -62,7 +62,7 @@ system on again to see them.
 
 ## Everyone picks their game
 
-In a Party, each console chooses its own game. The first pick sets the system for the whole Party:
+In a room, each console chooses its own game. The first pick sets the system for the whole room:
 
 1. Choose your game in the library. The room shows who is ready and who is still choosing.
 2. When everyone is ready, the host presses **Start**.
@@ -71,7 +71,7 @@ If somebody has not picked yet, the room tells you who the app is waiting for. N
 
 ## Suggest a game
 
-In a room, press **START** on a game and choose **Suggest to the Party**. Everyone sees a notice with your name and the
+In a room, press **START** on a game and choose **Suggest to the room**. Everyone sees a notice with your name and the
 game. It is only a suggestion: each console still picks its own.
 
 ## When the picks do not match

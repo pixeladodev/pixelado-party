@@ -1,6 +1,6 @@
 ---
 title: Problemas y preguntas
-description: "Ping alto, consolas que se suspenden, juegos que no aparecen, Parties que no salen y la actualización."
+description: "Ping alto, consolas que se suspenden, juegos que no aparecen, salas que no salen y el autodescubrimiento."
 ---
 
 ## El ping es alto o el juego va a tirones
@@ -29,12 +29,18 @@ demás juegan, toca un botón de vez en cuando, o déjala conectada y despierta.
 - Está en beta: no todos los juegos que ofrecen Download Play funcionan todavía.
 - Algunos juegos muestran la opción solo después de pasar la pantalla de título o cargar una partida.
 
-## El Autodescubrimiento DS no encuentra las otras consolas
+## El autodescubrimiento no encuentra las otras consolas
 
-El primer jugador debe abrir el juego 10 segundos antes que los demás, para que haya un solo anfitrión. Cierren el juego en
-todas las consolas y repitan en ese orden. Ver [Autodescubrimiento DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds).
+- El ajuste está activado en todas: **Autodescubrimiento DS** en **Ajustes > Emulación > NDS**, o **Autodescubrimiento
+  GBA** en **Ajustes > Emulación > GBA**.
+- Todas están en la misma Wi-Fi.
+- Todas tienen el mismo juego y la misma versión de Pixelado Party.
+- Ninguna está en una sala.
 
-## La Party no aparece en la otra consola
+Ver [Autodescubrimiento DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds) y
+[Autodescubrimiento GBA](/es/0.2.0/guide/gba/#autodescubrimiento-gba).
+
+## La sala no aparece en la otra consola
 
 <figure class="shot-pair">
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/join-own-off-es.png" alt="Unirse: las salas de la Wi-Fi y el chip Redes propias en No" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
@@ -45,13 +51,8 @@ todas las consolas y repitan en ese orden. Ver [Autodescubrimiento DS](/es/0.2.0
   que aísla a los clientes no funciona.
 - Si la sala está en su **red propia**, activa **Redes propias** en Unirse, o pide al anfitrión que vuelva a Wi-Fi.
 - Apaga cualquier VPN del router.
-- Si la Party está cerrada a nuevos jugadores, pide al anfitrión que la abra de nuevo.
-- Revisa la versión: una Party de otra versión no conecta. Actualiza las dos consolas.
-
-## Actualizaciones dice «No disponible»
-
-En esta beta la app todavía no se actualiza sola. Instala el paquete nuevo encima del que tienes: tu perfil, tus ajustes, las
-carátulas y las partidas se quedan.
+- Si la sala está cerrada a nuevos jugadores, pide al anfitrión que la abra de nuevo.
+- Revisa la versión: una sala de otra versión no conecta. Actualiza las dos consolas.
 
 ## Mi amigo no aparece por internet
 
@@ -59,7 +60,7 @@ carátulas y las partidas se quedan.
 - Compara el código de amigo de 12 cifras de cada consola, cifra a cifra. Un solo número distinto y nunca se van a
   encontrar. Regístralo otra vez si cambió.
 - Los dos jugadores deben conectarse para que el amigo quede confirmado.
-- Agréguense como amigos: es la forma que hemos probado. Regional y Mundial, en Mario Kart DS, están sin comprobar. Ver [Jugar por internet](/es/0.2.0/guide/online/).
+- Agrega a la otra persona como amiga: es la forma que hemos probado. Regional y Mundial, en Mario Kart DS, están sin comprobar. Ver [Jugar por internet](/es/0.2.0/guide/online/).
 
 ## Me desconecta a los 30 segundos
 

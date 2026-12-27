@@ -18,7 +18,7 @@ También es gratuita, y vive en su propio repositorio:
 - **Fuera de casa**, donde no hay Wi-Fi a la que unirse.
 - Cuando quieres las dos consolas lo más cerca posible, sin nada en medio.
 
-Direct Link y la propia Party de la app usan la red local; no necesitas las dos. Usa Direct Link cuando la red que
+Direct Link y la propia sala de la app usan la red local; no necesitas las dos. Usa Direct Link cuando la red que
 tienes no es suficiente.
 
 ## Cómo funciona
@@ -26,7 +26,7 @@ tienes no es suficiente.
 1. Instala Direct Link en las dos consolas, junto a Pixelado Party.
 2. Abre Direct Link en las dos.
 3. En una, elige **Anfitrión**; en la otra, **Unirse**. El invitado elige al anfitrión cuando aparece.
-4. Cuando el enlace esté activo, abre Pixelado Party como siempre y crea o únete a una Party. Las consolas se
+4. Cuando el enlace esté activo, abre Pixelado Party como siempre y crea o únete a una sala. Las consolas se
    encuentran por el enlace directo.
 
 El enlace se mantiene cuando sales de Direct Link para abrir el juego, y también cuando cambias de juego.

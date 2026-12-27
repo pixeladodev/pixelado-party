@@ -9,7 +9,7 @@ const { entry } = Astro.locals.starlightRoute;
 const isEs = entry.id.startsWith('es/');
 const current = versionOfId(entry.id);
 const ids = new Set((await getCollection('docs')).map((doc) => doc.id));
-const text = (v: { beta: boolean; label: string }) => (v.beta ? `${v.label} beta` : v.label);
+const text = (v: { beta: boolean; label: string }) => (v.beta ? `${v.label} · ${isEs ? 'muy pronto' : 'coming soon'}` : v.label);
 const options = versions.map((v) => ({
   id: v.id,
   text: text(v),

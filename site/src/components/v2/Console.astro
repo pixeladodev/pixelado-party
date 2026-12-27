@@ -1,0 +1,40 @@
+---
+// The app's real captures on the screens of a real console: an RG40XXH for one screen and an RG DS Plus for two, drawn
+// with their own proportions (lib/pixels.ts). Both take the same box, so changing between them never moves the page.
+import type { ResolvedShot } from '../../data/beta-home';
+import { BOX, handhelds } from '../../lib/pixels';
+import Handheld from './Handheld.astro';
+
+interface Slide { single?: ResolvedShot; dual?: ResolvedShot }
+interface Props { slides: Slide[]; eager?: boolean }
+const { slides, eager = false } = Astro.props;
+const loading = (i: number) => (eager && i === 0 ? 'eager' : 'lazy');
+const place = ([x, y, w, h]: [number, number, number, number]) =>
+  `left:${(x / BOX.width) * 100}%;top:${(y / BOX.height) * 100}%;width:${(w / BOX.width) * 100}%;height:${(h / BOX.height) * 100}%`;
+const { h40, dsPlus } = handhelds;
+// The RG40XXH is wide and low: only its own part of the box, larger.
+const wide = { x: 0, y: 120, width: 480, height: 288 };
+const placeWide = ([x, y, w, h]: [number, number, number, number]) =>
+  `left:${(x / wide.width) * 100}%;top:${((y - wide.y) / wide.height) * 100}%;width:${(w / wide.width) * 100}%;height:${(h / wide.height) * 100}%`;
+---
+
+<div class="dev-box">
+  <div class="dev dev--single">
+    <svg class="handheld" viewBox={`${wide.x} ${wide.y} ${wide.width} ${wide.height}`} shape-rendering="crispEdges" aria-hidden="true"><Handheld device={h40} /></svg>
+    <div class="dev-screen" style={placeWide(h40.screens[0])}>
+      {slides.map((s, i) => s.single && (
+        <img class:list={['dev-slide', { 'is-on': i === 0 }]} data-index={i} src={s.single.src} alt={s.single.alt} width="640" height="480" loading={loading(i)} />
+      ))}
+    </div>
+  </div>
+  <div class="dev dev--dual">
+    <svg class="handheld" viewBox={`0 0 ${BOX.width} ${BOX.height}`} shape-rendering="crispEdges" aria-hidden="true"><Handheld device={dsPlus} /></svg>
+    {['top', 'bottom'].map((half, n) => (
+      <div class={`dev-screen dev-screen--${half}`} style={place(dsPlus.screens[n])} aria-hidden={half === 'bottom' ? 'true' : undefined}>
+        {slides.map((s, i) => s.dual && (
+          <img class:list={['dev-slide', { 'is-on': i === 0 }]} data-index={i} src={s.dual.src} alt={half === 'top' ? s.dual.alt : ''} width="640" height="960" loading={loading(i)} />
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

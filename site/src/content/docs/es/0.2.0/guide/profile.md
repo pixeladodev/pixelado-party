@@ -3,7 +3,7 @@ title: Tu perfil
 description: "Apodo, color y personaje: lo que los demás ven de ti, y cómo te ven también tus juegos de DS."
 ---
 
-Tu perfil es lo que el resto de la Party ve: un apodo, un color y uno de los ocho personajes. Tus juegos de DS ven
+Tu perfil es lo que el resto de la sala ve: un apodo, un color y uno de los ocho personajes. Tus juegos de DS ven
 el mismo nombre y color, como si los hubieras puesto en una DS de verdad.
 
 ## Editarlo
@@ -13,11 +13,11 @@ el mismo nombre y color, como si los hubieras puesto en una DS de verdad.
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/profile-es-dual.png" alt="La pantalla del perfil, con el apodo, el color y el personaje Nilo" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
-Abre **Ajustes > Perfil**, o el perfil desde la sala de la Party:
+Abre **Ajustes > Perfil**, o el perfil desde la sala:
 
-1. **Apodo**: hasta 10 caracteres, escritos con el teclado en pantalla. Es tu nombre en la Party y en tus juegos de
+1. **Apodo**: hasta 10 caracteres, escritos con el teclado en pantalla. Es tu nombre en la sala y en tus juegos de
    DS.
-2. **Color**: el color de tu insignia P en la Party, y de tu DS en sus juegos.
+2. **Color**: el color de tu insignia P en la sala, y de tu DS en sus juegos.
 3. **Personaje**: elige uno de los ocho.
 
 Los cambios se aplican al momento. Los jugadores que ya están en la sala ven el aspecto nuevo.
@@ -39,8 +39,8 @@ Dos jugadores pueden elegir el mismo personaje: lo que los distingue es el **nú
 
 ## Tu número
 
-**P1 a P4** es tu lugar en cada Party. El anfitrión es P1; el primer invitado es P2, y así sucesivamente. Cambia de
-una Party a otra, y es el mismo número que la sala muestra junto a tu nombre.
+**P1 a P4** es tu lugar en cada sala. El anfitrión es P1; el primer invitado es P2, y así sucesivamente. Cambia de
+una sala a otra, y es el mismo número que la sala muestra junto a tu nombre.
 
 ## Idioma
 

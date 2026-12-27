@@ -1,6 +1,12 @@
 /* The beta landing (BetaHome.astro). Everything is scoped to .beta so the stable landing never changes.
    All blocks share the edges of .wrap; captures are 480px wide at most. */
 
+/* Keep the scrollbar gutter reserved while medium-zoom locks the scroll: the page width must not change
+   when a capture opens. */
+html {
+  scrollbar-gutter: stable;
+}
+
 .beta h3 {
   margin: 0 0 var(--space-2);
   font-size: 22px;
@@ -32,6 +38,20 @@
 .beta .hero .lede {
   max-width: 40ch;
   margin-bottom: var(--space-6);
+}
+
+/* The accent under the name is a line of its own, smaller than the title. */
+.beta .hero h1 em {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 0.55em;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+/* Limits is plain now, so the support section keeps a seam above it. */
+.beta .support {
+  border-top: 2px solid var(--night-800);
 }
 
 .beta-installers {
@@ -84,35 +104,168 @@
   list-style: none;
 }
 
+/* The chosen form comes from `data-screens` on <html> (set before the first paint); the other form is hidden.
+   A capture that exists in only one form has no form class and shows under either choice. */
+html[data-screens='single'] .beta-shot-form--dual,
+html[data-screens='dual'] .beta-shot-form--single {
+  display: none;
+}
+
+/* A capture at its own proportions, in flow (medium-zoom clones it: an absolute one landed off-centre and stretched the
+   page). The portrait two-screen form takes part of the width, centred, so its border hugs the picture. */
 .beta-shot {
   display: block;
   width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid var(--night-600);
+  background: var(--night-950);
+}
+
+.beta-shot-form--dual {
+  width: 76%;
+}
+
+.beta-shot-wrap {
+  display: block;
+  min-width: 0;
+}
+
+.beta-shot-slot {
+  display: block;
+  width: 100%;
+}
+
+.beta-shot-note {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* In a step card the slot is inset, so the card's stepped corners stay whole around the capture, and every
+   picture has the same height: the single form's own 3/2. */
+.beta-how .beta-shot-wrap {
+  margin: var(--space-3) var(--space-3) 0;
+}
+
+/* ---------- screens: the picker cards and the compact switch ---------- */
+
+.beta-screens-switch {
+  display: inline-flex;
+  margin-top: var(--space-6);
+  border: 2px solid var(--night-400);
+  background: var(--night-950);
+  text-align: start;
+}
+
+.beta-screens-switch label {
+  position: relative;
+  cursor: pointer;
+}
+
+.beta-screens-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.beta-screens-switch span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--ink-muted);
+}
+
+.beta-screens-switch label:has(input:checked) span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.beta-screens-switch input:focus-visible + span {
+  outline: 2px solid var(--accent-light);
+  outline-offset: -2px;
+}
+
+.beta-screen-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* The layout cards only present: no pointer, no selected state. */
+.beta-screen-card {
+  display: block;
+}
+
+/* The square slot centres the picture with a grid, in flow: medium-zoom clones it, and an absolute one lands off-centre. */
+.beta-screen-card-shot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  margin: var(--space-3) var(--space-3) 0;
+}
+
+/* Stacked on a phone, the single-screen card needs no more room than its picture. */
+@media (max-width: 639px) {
+  .beta-screen-cards {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+  }
+
+  .beta-screen-card-shot:has(.beta-screen-card-img--single) {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+.beta-screen-card-img {
+  display: block;
   height: auto;
   border: 2px solid var(--night-600);
   background: var(--night-950);
 }
 
-/* inset, so the card's stepped corners stay whole around the capture */
-.beta-how .beta-shot {
-  width: calc(100% - 2 * var(--space-3));
-  margin: var(--space-3) var(--space-3) 0;
+.beta-screen-card-img--single {
+  width: 100%;
 }
 
-/* The three steps sit in one row: every picture has the same height, the dual one letterboxed inside it. */
-.beta-how .beta-shot {
-  aspect-ratio: 3 / 2;
-  height: auto;
-  object-fit: contain;
+/* 2:3 in a square slot: two thirds of the width is its whole height */
+.beta-screen-card-img--dual {
+  width: 66.66%;
 }
 
-/* A dual-screen capture in a novelty row: portrait, held to a height the row can carry. */
-.beta-shot--dual {
-  width: auto;
-  max-width: 100%;
-  max-height: 440px;
-  margin-left: auto;
-  margin-right: auto;
-  object-fit: contain;
+.beta-screen-card-body {
+  display: block;
+  text-align: center;
+}
+
+.beta-screen-card-name {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.beta-screen-card-consoles {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 19px;
+}
+
+.beta-screen-card-system {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--glow);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .beta p {
@@ -161,24 +314,11 @@
   min-height: 44px;
 }
 
-.beta-panel p.beta-names {
-  margin-bottom: var(--space-3);
-  color: var(--ink);
-  font-size: 19px;
-}
-
-.beta-together {
-  margin: var(--space-8) 0 0;
-  text-align: center;
-  font-size: 20px;
-  text-wrap: balance;
-}
-
 .beta .callout .plate-body {
   border-left: 0;
 }
 
-/* ---------- what's new: a capture on one side, its text on the other ---------- */
+/* ---------- features: a capture on one side, its text on the other ---------- */
 
 .beta-rows {
   display: grid;
@@ -192,11 +332,21 @@
   align-items: center;
 }
 
-.beta-row:nth-child(even) {
+/* A row made for one form leaves no gap under the other choice. */
+html[data-screens='single'] .beta-row--only-dual,
+html[data-screens='dual'] .beta-row--only-single {
+  display: none;
+}
+
+/* The side comes from the row's place among the rows visible under each choice (BetaHome), so the
+   alternation stays right in both choices even though a different row is hidden in each. */
+html[data-screens='single'] .beta-row--single-right,
+html[data-screens='dual'] .beta-row--dual-right {
   grid-template-columns: minmax(0, 1fr) 480px;
 }
 
-.beta-row:nth-child(even) .beta-shot {
+html[data-screens='single'] .beta-row--single-right .beta-shot-wrap,
+html[data-screens='dual'] .beta-row--dual-right .beta-shot-wrap {
   order: 2;
 }
 
@@ -221,13 +371,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .beta-row,
-  .beta-row:nth-child(even) {
+  .beta-row {
     grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
     gap: var(--space-8);
   }
 
-  .beta-row:nth-child(even) {
+  html[data-screens='single'] .beta-row--single-right,
+  html[data-screens='dual'] .beta-row--dual-right {
     grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
   }
 }
@@ -245,13 +395,15 @@
   }
 
   .beta-row,
-  .beta-row:nth-child(even) {
+  html[data-screens='single'] .beta-row--single-right,
+  html[data-screens='dual'] .beta-row--dual-right {
     grid-template-columns: minmax(0, 480px);
     justify-content: center;
     gap: var(--space-4);
   }
 
-  .beta-row:nth-child(even) .beta-shot {
+  html[data-screens='single'] .beta-row--single-right .beta-shot-wrap,
+  html[data-screens='dual'] .beta-row--dual-right .beta-shot-wrap {
     order: 0;
   }
 

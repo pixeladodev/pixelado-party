@@ -1,10 +1,10 @@
 ---
 title: The in-game menu
-description: "Pause and sound, volume, brightness, the HUD, the screens, the top bar and the way out."
+description: "Pause and sound, load and save states, volume, brightness, the HUD, the screens, the top bar and the way out."
 ---
 
-While a game is running, press **Home** (**MENU** on muOS) to open the menu. It is the same menu on every
-console.
+While a game is running, press **Home** (**MENU** on muOS) to open the menu. On muOS, a short press of **MENU** opens
+it; holding it on its own does nothing. It is the same menu on every console.
 
 ## Pause and sound
 
@@ -16,17 +16,19 @@ console.
 In a room, or with the game connected to the internet, the menu does not pause the game. The game keeps running
 behind the menu, and the sound goes down while the menu is open. Playing alone and offline, the menu pauses the game.
 
-## The top bar and the Party band
+## The top bar and the room band
 
 The top bar shows the paused game and how the console is connected: **Wi-Fi**, **Room network** or **Direct Link**.
-On the right are the Wi-Fi and the battery. In a Party, a compact band under it shows the game's box art and the seats.
-With Party off, there is no band.
+On the right are the Wi-Fi and the battery. In a room, a compact band under it shows the game's box art and the seats.
+With Rooms off, there is no band.
 
 ## What the menu holds
 
 The menu card lists only what you can choose, with a line that explains the focused row:
 
 - **Resume**: back to the game.
+- **Load state** and **Save state** (NDS and GBA): 8 slots, each with a picture of that moment. They are not shown in
+  a room, and while online they are disabled (**Not while online**).
 - **Volume** and **Brightness**: the console's sound and screen light.
 - **HUD**: shows the performance data over the game. It replaces the FPS counter of 0.1.2.
 - **NDS emulation** or **GBA emulation**: that system's settings that can change without leaving the game, such as the

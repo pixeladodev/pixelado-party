@@ -1,20 +1,20 @@
 ---
 title: Elegir un juego
-description: "Todos eligen desde la biblioteca compartida. Búscala, fíltrala, ordénala y mira qué juegos puede jugar una Party."
+description: "Todos eligen desde la biblioteca compartida. Búscala, fíltrala, ordénala y mira qué juegos puede jugar una sala."
 ---
 
 La biblioteca es la casa de la app. Tiene una pestaña por sistema: **Todo**, **NDS** y **GBA**. Cada pestaña muestra cuántos juegos tiene.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-es.png" alt="La biblioteca de NDS con carátulas, con Chrono Trigger enfocado y su línea de Multicartucho" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-es-dual.png" alt="La biblioteca de NDS con carátulas, con Chrono Trigger enfocado y su línea de Multicartucho" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-es.png" alt="La biblioteca con carátulas, DS y GBA juntas, con Golden Sun enfocado" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-es-dual.png" alt="La biblioteca con carátulas, DS y GBA juntas, con Golden Sun enfocado" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
 ## Cuadrícula o lista
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-es.png" alt="La biblioteca como lista, con Mario Kart DS enfocado" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-list-es-dual.png" alt="La biblioteca como lista, con Mario Kart DS enfocado" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-es.png" alt="La biblioteca como lista, con Golden Sun enfocado" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-list-es-dual.png" alt="La biblioteca como lista, con Golden Sun enfocado" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
 Pulsa el botón de vista en la biblioteca para cambiar entre:
@@ -35,19 +35,19 @@ Las búsquedas recientes se quedan en la lista; **Borrar historial** las quita.
 ## Filtros
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-side-filter-on-es.png" alt="La biblioteca con el filtro Multicartucho activado: cinco juegos, entre ellos Mario Kart DS" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-side-filter-on-es-dual.png" alt="La biblioteca con el filtro Multicartucho activado: cinco juegos, entre ellos Mario Kart DS" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-side-filter-on-es.png" alt="La biblioteca con el filtro Multicartucho activado" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-side-filter-on-es-dual.png" alt="La biblioteca con el filtro Multicartucho activado" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
 Pulsa **Filtros** para acotar la lista:
 
-- **Solo disponibles**: oculta los juegos que esta Party no puede jugar.
+- **Solo disponibles**: oculta los juegos que esta sala no puede jugar.
 - **Favoritos**: solo los juegos marcados con un corazón.
 - **Multicartucho**: solo los juegos que necesitan una copia en cada consola.
 - **DS Download Play**: solo los juegos que se juegan desde una sola copia.
 - **Online**: solo los juegos de DS que Wiimmfi lista. Ver [Etiquetas de online](#etiquetas-de-online).
 
-**Solo disponibles** funciona en una Party; los tres últimos, con el sistema NDS elegido.
+**Solo disponibles** funciona en una sala; los tres últimos, con el sistema NDS elegido.
 
 **Limpiar filtros** vuelve a la lista completa.
 
@@ -62,7 +62,7 @@ vuelve a encender el sistema para verlos.
 
 ## Todos eligen su juego
 
-En una Party, cada consola elige su propio juego. La primera elección fija el sistema para toda la Party:
+En una sala, cada consola elige su propio juego. La primera elección fija el sistema para toda la sala:
 
 1. Elige tu juego en la biblioteca. La sala muestra quién está listo y quién sigue eligiendo.
 2. Cuando todos estén listos, el anfitrión pulsa **Iniciar**.

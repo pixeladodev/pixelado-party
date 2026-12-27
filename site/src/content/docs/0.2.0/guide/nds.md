@@ -11,7 +11,7 @@ together are supported.
 Every console runs its own copy of the game, as with real DS consoles. It is the default and the most compatible mode:
 
 1. Every player has the game on their card.
-2. From the Party room, or straight from the library, each console opens the same game.
+2. From the room, or straight from the library, each console opens the same game.
 3. The game's own multiplayer menu does the rest.
 
 ## DS Download Play (Beta)
@@ -40,6 +40,8 @@ follows the emulator. The other entries fix one of the DS languages. A change ap
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/ds-language-en.png" alt="The DS language list, with Same as BananaOS selected" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/ds-language-en-dual.png" alt="The DS language list on two screens, with Same as BananaOS selected" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
+
+<div class="only-single">
 
 ## Screens
 
@@ -85,7 +87,7 @@ A game can carry both. Multi-card is still the safer choice for a long session.
 
 ## Different versions of the same game
 
-A Party can hold different versions of the same family. The app takes the rule from a compatibility table, and not every combination is tested on a console:
+A room can hold different versions of the same family. The app takes the rule from a compatibility table, and not every combination is tested on a console:
 
 - Diamond, Pearl and Platinum share all their multiplayer, and so do HeartGold and SoulSilver, so each family mixes freely within itself.
 - Between the two families, only the Union Room and the Colosseum work.
@@ -95,42 +97,40 @@ A Party can hold different versions of the same family. The app takes the rule f
 A copy the table refuses still joins the room, but it cannot play that game.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-compat-en.png" alt="The host's screen: Pokémon Platinum chosen, with its box art, and two guests ready, one on Diamond and one on SoulSilver" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-compat-en-dual.png" alt="Same room on two screens, from a guest on SoulSilver: Pokémon Platinum chosen, and the guest's own copy under Your choice" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/room-compat-en.png" alt="The host's screen: Bomberman Land Touch! 2 chosen, with its box art, and two guests ready, one of them on Bomberman" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-compat-en-dual.png" alt="Same room on two screens, from a guest on Bomberman: Bomberman Land Touch! 2 chosen, and the guest's own copy under Your choice" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-The host plays Pokémon Platinum and Tavo joins with Pokémon SoulSilver.
+It is not only Pokémon: here the host plays Bomberman Land Touch! 2 and a guest joins with Bomberman.
 
 ## If a game does not connect
 
 - Make sure every console runs the same game or a compatible version ([different versions](/0.2.0/guide/nds/#different-versions-of-the-same-game)).
-- In the game, open its wireless menu (usually **Multiplayer**, **Wireless** or **Download Play**) after the Party
+- In the game, open its wireless menu (usually **Multiplayer**, **Wireless** or **Download Play**) after the room
   is already up.
 - Give it a few seconds: DS games search for a link for a moment before giving up.
 
 ## DS Autodiscovery
+
+</div>
+
+## 3D resolution
 
 <figure class="shot-pair">
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/settings-emulation-en.png" alt="NDS emulation settings with DS Autodiscovery on and the 3D resolution at 2x" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/settings-emulation-en-dual.png" alt="NDS emulation settings with DS Autodiscovery on and the 3D resolution at 2x" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-An extra for quick games: up to four consoles on the same Wi-Fi can play Multi-card without a Party. With **DS Autodiscovery** on, they
+An extra for quick games: up to four consoles on the same Wi-Fi can play Multi-card without a room. With **DS Autodiscovery** on, they
 find each other on the local network. Each console needs its own copy of the game.
 
-:::caution[One player starts first]
-The first player opens the game **10 seconds before everyone else**. That console becomes the host and the others join it.
-If everyone opens it at once, several consoles become hosts and do not find each other.
-:::
+1. Every console opens the same game, in any order.
+2. Everyone enters the game's multiplayer mode.
+3. They find each other; the consoles agree which one is the host.
 
-1. The first player opens the game.
-2. Wait 10 seconds.
-3. The others open the same game.
-4. Everyone goes into the game's multiplayer mode.
-
-If you do not find each other, everyone closes the game and starts again from step 1.
+If you do not find each other, close the game on every console and try again.
 
 Turn it on or off in **Settings > Emulation > NDS**. It is a local link between consoles on your own network: not online
-play, and it does not create a Party.
+play, and it does not create a room.
 
-For play over the internet, without a Party, see [Play online](/0.2.0/guide/online/).
+For play over the internet, without a room, see [Play online](/0.2.0/guide/online/).

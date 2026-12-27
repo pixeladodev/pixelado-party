@@ -3,18 +3,16 @@ title: Game Boy Advance
 description: "GBA games with link play over the local network, fast-forward, and which games support it."
 ---
 
-Pixelado Party runs Game Boy Advance games on **gpSP**, inside the same app and the same Party.
+Pixelado Party runs Game Boy Advance games on **gpSP**, inside the same app and the same room.
 
 ## Games with link play
 
 These games connect over the local Wi-Fi:
 
-- **Pokémon FireRed** and **LeafGreen**: the Union Room, through the Wireless Adapter.
-- **Pokémon Emerald**: the Union Room, through the Wireless Adapter.
-- **Pokémon Ruby** and **Sapphire**: the Union Room, through the Wireless Adapter.
-- **Advance Wars**: link battles.
+- **Pokémon FireRed**, **LeafGreen** and **Emerald**: the Union Room, through the Wireless Adapter.
+- **The other games with link play**, such as **Four Swords** or **Advance Wars**: as if the consoles were joined by the cable.
 
-The generic link-cable multiplayer that other games use, like **Mario Kart: Super Circuit**, is not supported yet.
+The cable is new in this version. Some games may run slowly or not link yet.
 
 ## How to enter the link menu
 
@@ -22,10 +20,21 @@ Each game hides it in a different place; the common ones are:
 
 1. Start the game and load your save.
 2. Walk to the in-game location the game uses for multiplayer (a Pokémon Center's upper floor, for example).
-3. Choose the wireless option, not the cable one: look for **Wireless Club**, **Union Room** or **Link**.
+3. Choose the link or multiplayer option. In Pokémon FireRed, LeafGreen and Emerald, the wireless one, not the cable:
+   **Wireless Club** or **Union Room**.
 4. Wait for the other players to appear.
 
-All consoles should be in the same point of the game before you start, with the Party already up.
+All consoles should be in the same point of the game before you start, with the room already up or with
+**GBA Autodiscovery** on.
+
+## GBA Autodiscovery
+
+Turn on **GBA Autodiscovery** in **Settings > Emulation > GBA**. Two or more consoles on the same Wi-Fi with the same
+GBA game that has link play are joined as if by a cable, with no room. Opening the menu in one console does not stop
+the other. It does not work inside a room.
+
+1. Every console opens the same GBA game, in any order.
+2. Everyone enters the game's link menu, as in **How to enter the link menu** above.
 
 ## The HUD
 
@@ -54,9 +63,13 @@ the three values look the same, so the row is not shown.
 </figure>
 
 **Fast-forward** speeds up the game. The button you choose turns it on and off.
-It is set in **Settings > Emulation**. It is not available in a Party.
+It is set in **Settings > Emulation**. It is not available in a room.
+
+## Turbo
+
+Hold **X** for turbo A, or **Y** for turbo B: they press the button over and over.
 
 ## Playing alone
 
-A GBA game works on its own too. The Party is not needed: open the library, pick the game and play. Saves and play time
+A GBA game works on its own too. The room is not needed: open the library, pick the game and play. Saves and play time
 are kept per game, as with Nintendo DS titles.

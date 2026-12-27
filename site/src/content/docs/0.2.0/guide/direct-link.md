@@ -17,7 +17,7 @@ It is free too, and it lives in its own repository: [github.com/pixeladodev/dire
 - **Away from home**, where there is no Wi-Fi to join at all.
 - When you want the two consoles as close as possible, with nothing else in the way.
 
-Direct Link and the app's own Party both use the local network; you do not need both. Use Direct Link when the
+Direct Link and the app's own room both use the local network; you do not need both. Use Direct Link when the
 network you have is not good enough.
 
 ## How it works
@@ -25,7 +25,7 @@ network you have is not good enough.
 1. Install Direct Link on both consoles, next to Pixelado Party.
 2. Open Direct Link on both.
 3. On one, choose **Host**; on the other, **Join**. The guest picks the host when it appears.
-4. When the link is up, open Pixelado Party as usual and create or join a Party. The consoles find each other on
+4. When the link is up, open Pixelado Party as usual and create or join a room. The consoles find each other on
    the direct link.
 
 The link stays up when you leave Direct Link to open the game, and while you change games. **Disconnect** brings

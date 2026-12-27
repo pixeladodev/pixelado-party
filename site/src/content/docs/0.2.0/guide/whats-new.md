@@ -1,67 +1,72 @@
 ---
 title: What's new in 0.2.0
-description: "The changes in Pixelado Party 0.2.0 beta, grouped by what they touch: the Parties, the library, the emulation and the app."
+description: "The changes in Pixelado Party 0.2.0, grouped by what they touch: the rooms, the library, the emulation and the app."
 ---
 
-Pixelado Party 0.2.0 is a **beta**. It installs next to the stable app, as **Pixelado Party 0.2.0 Beta**, with its own
-settings. The stable app and its updates are not touched. These are the main changes from 0.1.2.
+Pixelado Party 0.2.0 is the normal app. It replaces 0.1.2 when you update it and keeps your profile, settings, box art
+and saved games. These are the main changes from 0.1.2.
+What 0.1.2 already did, such as favorites, the sort order or suggesting a game, is still there and is not listed.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/home-en.png" alt="The new Home: a four-seat room open, with the players in their seats and Bomberman 2 chosen" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/home-en-dual.png" alt="The new Home: a four-seat room open, with the players in their seats and Bomberman 2 chosen" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/home-en.png" alt="The new Home: a four-seat room open, with four players and Bomberman Land Touch! 2 chosen" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/home-en-dual.png" alt="The new Home: a four-seat room open, with four players and Bomberman Land Touch! 2 chosen" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 ## Home and menus
 
-- A new **Home**, with the Party at the top: the room, the seats and the game each player chose.
-- What you highlight decides what the screen shows, and the bar at the bottom always names the buttons you can press.
-- Every menu explains the highlighted row.- **Start and clear**: **A** starts the game and **X** clears your choice. A never clears it.
-- **Wi-Fi icon** next to the battery: it shows when the console has no Wi-Fi.
+- A new **Home**, with the room at the top: the room, the seats and the game each player chose.
+- What you highlight decides what the screen shows.
+- Every menu explains the highlighted row.
+- **Start and clear**: **A** starts the game and **X** clears your choice. A never clears it.
+- **Wi-Fi icon** next to the battery. Without Wi-Fi it says so.
+- News from the room also shows as short notices while you play.
 
-- Short notices while you play, such as news from the room.
-
-## Parties
+## Rooms
 
 - **Seats**: make the room bigger or smaller without closing it.
 - **Connection**: move the room between Wi-Fi and its own network, and back.
 - **Own networks**: find and join a room that is already on its own network, with no router.
-- **Code**: protect a room with 4 digits when you host it.
-- **Suggest to the Party**: propose a game from its options, and everyone in the room sees it.
-- **A Party is optional**: turn it off in **Settings > Party** and its sections leave the screens.
+- **Code**: you choose the 4 digits when you host. Before, the app made them up.
+- **Rooms are optional**: turn them off in **Settings > Rooms** and their sections leave the screens. The app is then just your library.
 
-See [Host or join a Party](/0.2.0/guide/party/).
+See [Create or join a room](/0.2.0/guide/party/).
 
-## Playing with no Party
+## Playing with no room
 
-- **Play online**: DS games over the Nintendo Wi-Fi Connection. See [Play online](/0.2.0/guide/online/).
-- **DS Autodiscovery**: DS games on the same Wi-Fi find each other. See [Nintendo DS](/0.2.0/guide/nds/#ds-autodiscovery).
+- **Play online**, in testing: some DS games over the internet. See [Play online](/0.2.0/guide/online/).
+- **Autodiscovery**: consoles open the same DS or GBA game in any order and find each other on the same Wi-Fi, with no
+  room; they agree which one is the host. The new **GBA Autodiscovery** joins GBA games with link play as if by a
+  cable. See [Nintendo DS](/0.2.0/guide/nds/#ds-autodiscovery) and [Game Boy Advance](/0.2.0/guide/gba/#gba-autodiscovery).
 
 ## The library
 
 - **Search** with an on-screen keyboard and your recent searches.
-- **Filters** by what the Party can play, by favorites and by type of multiplayer.
-- **Sort** by recent, A-Z or favorites, in a grid or a list.
-- **Labels in colour**: green for Multi-card, pink for DS Download Play, and light blue or orange for Online.
+- **Filters** by what the room can play, by favorites and by type of multiplayer.
+- **Labels**: each kind of multiplayer has its own color, and there is a new one for Online.
   See [Games](/0.2.0/guide/games/#online-labels).
-- **Box art**: download the covers and delete the ones Party saved. See [Box art](/0.2.0/guide/covers/).
+- **Box art**: download it from the app, and delete what Party saved. See [Box art](/0.2.0/guide/covers/).
 
 ## Emulation
 
-- Each system has its own settings and buttons. Turn one off and it leaves Home and the library.
-- **HUD**: the performance data over the game, for NDS and GBA.
+- Each system has its own settings and its own buttons.
+- **HUD**: it replaces the FPS counter, for NDS and GBA.
 - **3D resolution** at 1x or 2x for NDS. On muOS, **Automatic** uses 2x alone and 1x in a room.
-- **Fast-forward** for GBA, on the button you choose.- **Scale** for GBA in **Settings > Emulation > GBA**: Fit, Integer or Stretch. It left the in-game menu.
+- **Fast-forward** for NDS and GBA, on the button you choose. It is off in a room.
+- **Scale** for GBA has a new **Stretch**, and it moved to **Settings > Emulation > GBA**.
+- **Blow into mic**: put it on a button, for the DS games that ask for it.
 - **Touch** and **Stylus** on muOS. BananaOS has a touch screen and does not show them.
-
 - **On single-screen consoles**, choose how the two DS screens fit: one, stacked, side by side or picture in picture.
   Hold the **Swap screens** button and use the D-pad to move the small screen or resize the split. Your layout is remembered.
+- **Save states**: NDS and GBA have **Load state** and **Save state** in the in-game menu, with 8 slots and a picture
+  of each moment. They are not shown in a room, and while online they are disabled. See
+  [The in-game menu](/0.2.0/guide/menu/).
 
 ## The app
 
 - **Language** and **Sound** have their own settings. **DS language** follows the app's language, the console's, or the one you pick.
-- **Uninstall** from Settings. On muOS it asks whether to keep your data; on BananaOS your saved games are always kept.
+- **Uninstall** on muOS asks whether to keep your data. On BananaOS your saved games are always kept, as before.
 
 ## muOS
 
-Pixelado Party runs on the **RG34XXSP** and the **RG40XXH** with muOS, and they can join the same Party as an RG DS.
+Pixelado Party runs on the **RG34XXSP** and the **RG40XXH** with muOS, and they can join the same room as an RG DS.
 See [Install and update](/0.2.0/guide/install/).

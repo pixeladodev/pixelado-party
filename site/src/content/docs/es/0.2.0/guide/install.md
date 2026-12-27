@@ -1,13 +1,12 @@
 ---
 title: Instalar y actualizar
-description: "Pon la beta 0.2.0 de Pixelado Party en BananaOS o muOS, mantenla al día y bórrala cuando necesites el espacio."
+description: "Pon Pixelado Party 0.2.0 en BananaOS o muOS, mantenla al día y bórrala cuando necesites el espacio."
 ---
 
 Pixelado Party es un programa para **BananaOS**, en la Anbernic **RG DS** y la **RG DS Plus**, y para **muOS**, en la
 Anbernic **RG34XXSP** y la **RG40XXH**. Es una sola app: los cores de emulación van dentro, así que no hay nada más que instalar.
 
-Esta es la **beta 0.2.0**. Se instala junto a la Pixelado Party estable como **Pixelado Party 0.2.0 Beta**, con sus
-propios ajustes, y la estable no se toca.
+Si tienes la 0.1.2, la 0.2.0 la reemplaza y conserva tu perfil, tus ajustes, tus carátulas y tus partidas.
 
 ## Lo que necesitas
 
@@ -15,16 +14,20 @@ propios ajustes, y la estable no se toca.
 - Tus juegos en `roms/nds` y `roms/gba` en BananaOS, o en `ROMS/NDS` y `ROMS/GBA` en muOS.
 - Solo para **DS Download Play**: tu propia BIOS y firmware de la DS en `bios/`, en la raíz de la tarjeta.
 
-## BananaOS: instalar con el instalador
+## BananaOS: instalar
 
-1. Copia **Install-Pixelado-Party-Beta-BananaOS.sh** en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
+Desde la consola, abre la **Store**, busca **Pixelado Party** e instálala.
+
+O con el instalador:
+
+1. Copia **Install-Pixelado-Party-BananaOS.sh** en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
    en la misma red, esa es la carpeta que comparte BananaOS.
 2. Reinicia la consola una vez.
 3. Abre **Apps** y ejecuta el icono del instalador.
 
 ## muOS: instalar el .muxapp
 
-1. Copia el archivo **pixelado-party-0.2.0-beta.3-muOS.muxapp** en **ARCHIVE**, en la tarjeta SD.
+1. Copia el archivo **pixelado-party-0.2.0-muOS.muxapp** en **ARCHIVE**, en la tarjeta SD.
 2. Abre **Archive Manager** en la consola e instálalo.
 3. Abre la app desde el estante de Apps.
 
@@ -32,21 +35,11 @@ Ni un paquete ni el otro incluyen juegos, BIOS ni firmware.
 
 ## Actualizar
 
-<figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/settings-main-es.png" alt="Ajustes, con la fila Actualizaciones marcada como No disponible" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/settings-main-es-dual.png" alt="Ajustes, con la fila Actualizaciones marcada como No disponible" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
-</figure>
-
-En esta beta la fila **Actualizaciones** de los Ajustes sale como **No disponible** en todas las consolas, así que la app
-no se actualiza sola. Para pasar a una versión nueva, instala el paquete nuevo encima del que tienes:
-
-- **En muOS**, copia el **.muxapp** nuevo en **ARCHIVE** e instálalo otra vez con **Archive Manager**, o desde la **Store**.
-- **En BananaOS**, ejecuta de nuevo el instalador de la versión nueva, o actualiza desde la **Store**.
+Abre los Ajustes desde la pantalla de Inicio (el icono de deslizadores, y luego **A**) y elige **Actualizaciones**. La app
+busca una versión nueva y la instala ahí mismo.
 
 Actualizar conserva tus datos. Tu perfil, los ajustes, las carátulas y las partidas guardadas viven en la carpeta `userdata`
 dentro de la app, y ningún paquete la reemplaza.
-
-Para abrir los Ajustes, elige el botón de ajustes de la pantalla de Inicio (el icono de deslizadores) y pulsa **A**.
 
 ## Desinstalar
 
