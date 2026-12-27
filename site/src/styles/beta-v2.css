@@ -223,9 +223,17 @@ html[data-screens='dual'] .v2 [data-stylus-field], .v2 .controls[data-chosen='gb
 .v2-good details { border-top: 2px solid var(--night-700); }
 .v2-good p { margin: 0 0 var(--space-4); color: var(--ink-muted); font-size: 17px; }
 
+/* ---------- larger screens ---------- */
+/* the consoles take the room a wide screen has, past the page's column, and never more than the window's height leaves
+   for them under the tabs (the box is a little taller than wide) */
+@media (min-width: 1280px) {
+  .v2-features { --stage: clamp(560px, 50vh + 180px, 680px); width: min(1520px, 100vw - 96px); margin-inline: calc(50% - min(1520px, 100vw - 96px) / 2);
+    grid-template-columns: minmax(0, var(--stage)) minmax(0, 520px); justify-content: center; column-gap: clamp(48px, 5vw, 96px); }
+}
+
 /* ---------- smaller screens ---------- */
 @media (max-width: 1099px) {
-  .v2-features { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); }
+  .v2-features { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); }
   .v2-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2.beta .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .v2-buddy { width: 56px; }
@@ -233,7 +241,7 @@ html[data-screens='dual'] .v2 [data-stylus-field], .v2 .controls[data-chosen='gb
 @media (max-width: 899px) {
   .v2.beta .hero .wrap, .v2-how, .v2-features, .v2 .controls-stage { grid-template-columns: minmax(0, 1fr); }
   .v2-hero-console { width: min(100%, 560px); }
-  .v2-features-stage { width: min(100%, 460px); margin-inline: auto; }
+  .v2-features-stage { width: min(100%, 580px); margin-inline: auto; }
   .v2-features-side { width: min(100%, 560px); margin-inline: auto; }
   .v2-features-side .beta-screens-switch { display: flex; width: max-content; margin-inline: auto; }
   .v2-arrows { justify-content: center; }
