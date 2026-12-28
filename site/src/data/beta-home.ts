@@ -70,6 +70,8 @@ export interface BetaCopy {
     /** Label under a capture that exists only in the two-screen form. */
     dualOnly: string;
   };
+  /** Around the player: the video itself is still the 0.1.2 one, in data/home.ts. */
+  video: { title: string; lede: string; soon: string };
   how: { kicker: string; title: string; lede: string; steps: Array<{ label: string; title: string; text: string; shot: Shot }> };
   features: { kicker: string; title: string; lede: string; items: Feature[] };
   modes: {
@@ -129,6 +131,11 @@ export const betaHome: Record<Lang, BetaCopy> = {
       homeAlt: 'Home: a four-seat room open, with four players and Bomberman Land Touch! 2 chosen',
       singleOnly: 'Single screen only: RG34XXSP · RG40XXH',
       dualOnly: 'Two screens only: RG DS · RG DS Plus',
+    },
+    video: {
+      title: 'See it in action',
+      lede: 'A whole session in a taxi, with no router. It was recorded with the previous version.',
+      soon: 'The 0.2 video is coming soon.',
     },
     how: {
       kicker: 'How it works',
@@ -237,6 +244,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
           text: 'Open the menu without leaving. In a room or online, the game goes on.',
           points: [
             'Volume, brightness and HUD.',
+            'Save and load states, when you play alone.',
             'DS screens and buttons from inside the game.',
             'Close the game and stay in the room.',
           ],
@@ -295,20 +303,6 @@ export const betaHome: Record<Lang, BetaCopy> = {
       steps: 'Steps',
       panels: [
         {
-          system: 'muos',
-          title: 'muOS',
-          requirements: [
-            'An RG34XXSP or RG40XXH with muOS.',
-            'Your games in ROMS/NDS and ROMS/GBA.',
-            'For DS Download Play only: your own DS BIOS and firmware in bios/.',
-          ],
-          steps: [
-            'Copy the file ending in -muOS.muxapp into ARCHIVE on the SD card.',
-            'Open Archive Manager and install it.',
-            'Open the app from the Apps shelf.',
-          ],
-        },
-        {
           system: 'bananaos',
           title: 'BananaOS',
           requirements: [
@@ -322,6 +316,20 @@ export const betaHome: Record<Lang, BetaCopy> = {
             'Open Apps and run the installer tile.',
           ],
         },
+        {
+          system: 'muos',
+          title: 'muOS',
+          requirements: [
+            'An RG34XXSP or RG40XXH with muOS.',
+            'Your games in ROMS/NDS and ROMS/GBA.',
+            'For DS Download Play only: your own DS BIOS and firmware in bios/.',
+          ],
+          steps: [
+            'Copy the file ending in -muOS.muxapp into ARCHIVE on the SD card.',
+            'Open Archive Manager and install it.',
+            'Open the app from the Apps shelf.',
+          ],
+        },
       ],
       guide: 'Full install guide',
     },
@@ -330,7 +338,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
       title: 'What else it brings',
       items: [
         { icon: 'nilo', title: 'Your profile', text: 'Your nickname, your color and one of the eight characters.' },
-        { icon: 'tavo', title: 'On-screen notices', text: 'Short messages while you play, such as who joined or left.' },
+        { icon: 'tavo', title: 'On-screen notices', text: 'Short messages while you play: who joined or left, and who you linked with.' },
         { icon: 'lumi', title: 'Language and sound', text: 'English and Spanish, interface sounds and the DS language, in Settings.' },
         { icon: 'pixo', title: 'Room control', text: 'Ping in color next to each player, and the host can kick.' },
       ],
@@ -382,6 +390,11 @@ export const betaHome: Record<Lang, BetaCopy> = {
       homeAlt: 'Inicio: una sala de cuatro asientos abierta, con cuatro jugadores y Bomberman Land Touch! 2 elegido',
       singleOnly: 'Solo en una pantalla: RG34XXSP · RG40XXH',
       dualOnly: 'Solo en dos pantallas: RG DS · RG DS Plus',
+    },
+    video: {
+      title: 'Míralo en acción',
+      lede: 'Una sesión entera en un taxi, sin router. Se grabó con la versión anterior.',
+      soon: 'El video de la 0.2 llega pronto.',
     },
     how: {
       kicker: 'Cómo funciona',
@@ -490,6 +503,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
           text: 'Abre el menú sin salir. En una sala o por internet, el juego sigue.',
           points: [
             'Volumen, brillo y HUD.',
+            'Guarda y carga estados, cuando juegas a solas.',
             'Pantallas y botones de la DS desde dentro del juego.',
             'Cierra el juego y quédate en la sala.',
           ],
@@ -548,20 +562,6 @@ export const betaHome: Record<Lang, BetaCopy> = {
       steps: 'Pasos',
       panels: [
         {
-          system: 'muos',
-          title: 'muOS',
-          requirements: [
-            'Una RG34XXSP o RG40XXH con muOS.',
-            'Tus juegos en ROMS/NDS y ROMS/GBA.',
-            'Solo para DS Download Play: tu propia BIOS y firmware de DS en bios/.',
-          ],
-          steps: [
-            'Copia el archivo que termina en -muOS.muxapp en ARCHIVE, en la tarjeta SD.',
-            'Abre Archive Manager e instálalo.',
-            'Abre la app desde el estante de Apps.',
-          ],
-        },
-        {
           system: 'bananaos',
           title: 'BananaOS',
           requirements: [
@@ -575,6 +575,20 @@ export const betaHome: Record<Lang, BetaCopy> = {
             'Abre Apps y ejecuta el icono del instalador.',
           ],
         },
+        {
+          system: 'muos',
+          title: 'muOS',
+          requirements: [
+            'Una RG34XXSP o RG40XXH con muOS.',
+            'Tus juegos en ROMS/NDS y ROMS/GBA.',
+            'Solo para DS Download Play: tu propia BIOS y firmware de DS en bios/.',
+          ],
+          steps: [
+            'Copia el archivo que termina en -muOS.muxapp en ARCHIVE, en la tarjeta SD.',
+            'Abre Archive Manager e instálalo.',
+            'Abre la app desde el estante de Apps.',
+          ],
+        },
       ],
       guide: 'Guía de instalación completa',
     },
@@ -583,7 +597,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
       title: 'Qué trae más',
       items: [
         { icon: 'nilo', title: 'Tu perfil', text: 'Tu apodo, tu color y uno de los ocho personajes.' },
-        { icon: 'tavo', title: 'Avisos en pantalla', text: 'Mensajes breves mientras juegas, como quién entra o sale.' },
+        { icon: 'tavo', title: 'Avisos en pantalla', text: 'Mensajes breves mientras juegas: quién entra o sale, y con quién te enlazaste.' },
         { icon: 'lumi', title: 'Idioma y sonido', text: 'Español e inglés, sonidos de la interfaz e idioma del DS, en Ajustes.' },
         { icon: 'pixo', title: 'Control de la sala', text: 'Ping en color junto a cada jugador, y el anfitrión puede expulsar.' },
       ],

@@ -2,7 +2,7 @@
 // site, kept in localStorage; `?screens=dual` (or `=single`) on the URL wins and is stored. The inline script
 // below runs in <head>, before the first paint, and sets `data-screens` on <html>; the CSS hides the form that
 // was not chosen. Without JavaScript there is no attribute on the guide pages (both forms show, as before) and
-// the beta landing renders `data-screens="single"` by default.
+// the beta landing renders `data-screens="dual"` by default.
 export const SCREENS_STORAGE_KEY = 'pixelado-screens';
 
 export const screensInitScript = `
@@ -18,7 +18,7 @@ export const screensInitScript = `
         value = window.localStorage.getItem('${SCREENS_STORAGE_KEY}');
       }
     } catch (e) {}
-    document.documentElement.dataset.screens = value === 'dual' ? 'dual' : 'single';
+    document.documentElement.dataset.screens = value === 'single' ? 'single' : 'dual';
   };
   apply();
   document.addEventListener('astro:after-swap', apply);

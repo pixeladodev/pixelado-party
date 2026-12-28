@@ -1,12 +1,16 @@
 ---
 // The guide's title: Starlight's own link with the icon, and the logo in place of the plain name.
 import BrandName from './BrandName.astro';
-const { siteTitleHref } = Astro.locals.starlightRoute;
+import SoonTag from './SoonTag.astro';
+import { isBeta, versionOfId } from '../lib/versions.mjs';
+const { siteTitleHref, entry, lang } = Astro.locals.starlightRoute;
+const soon = isBeta(versionOfId(entry.id));
 ---
 
 <a href={siteTitleHref} class="site-title sl-flex">
 	<img alt="" src="/assets/brand/icon.png" width="36" height="36" />
 	<span><BrandName /></span>
+	{soon && <SoonTag es={lang === 'es'} />}
 </a>
 
 <style>

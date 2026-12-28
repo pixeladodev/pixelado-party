@@ -3,8 +3,7 @@ title: What's new in 0.2.0
 description: "The changes in Pixelado Party 0.2.0, grouped by what they touch: the rooms, the library, the emulation and the app."
 ---
 
-Pixelado Party 0.2.0 is the normal app. It replaces 0.1.2 when you update it and keeps your profile, settings, box art
-and saved games. These are the main changes from 0.1.2.
+Pixelado Party 0.2.0 replaces 0.1.2 and keeps your profile, settings, box art and saved games. These are the main changes from 0.1.2.
 What 0.1.2 already did, such as favorites, the sort order or suggesting a game, is still there and is not listed.
 
 <figure class="shot-pair">
@@ -51,6 +50,11 @@ See [Create or join a room](/0.2.0/guide/party/).
 - Each system has its own settings and its own buttons.
 - **HUD**: it replaces the FPS counter, for NDS and GBA.
 - **3D resolution** at 1x or 2x for NDS. On muOS, **Automatic** uses 2x alone and 1x in a room.
+- **GBA link as if by cable**: more games connect in a room, such as **Four Swords**. Some can still be slow or fail to link. See
+  [Game Boy Advance](/0.2.0/guide/gba/).
+- **Link notice**: with no room, a DS game tells you who you linked with. If someone closes the game and opens it again, you link once
+  more.
+- **On two screens**, a GBA game plays above and Party shows your room and your details below.
 - **Fast-forward** for NDS and GBA, on the button you choose. It is off in a room.
 - **Scale** for GBA has a new **Stretch**, and it moved to **Settings > Emulation > GBA**.
 - **Blow into mic**: put it on a button, for the DS games that ask for it.
@@ -63,6 +67,9 @@ See [Create or join a room](/0.2.0/guide/party/).
 
 ## The app
 
+- **New sounds** across the interface.
+- **Battery**: larger, and it changes color when it is running low.
+- **Settings on two screens**: the top one shows the facts of each section.
 - **Language** and **Sound** have their own settings. **DS language** follows the app's language, the console's, or the one you pick.
 - **Uninstall** on muOS asks whether to keep your data. On BananaOS your saved games are always kept, as before.
 

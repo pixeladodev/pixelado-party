@@ -1,7 +1,7 @@
 ---
 // The default DS controls of each kind of console: pick the screens (the page's own switch) and the sticks, and the stylus mode,
 // and the drawing and the list follow. Every list is rendered here, one per setup, and CSS or the script shows the chosen
-// one, so without JavaScript the page still tells the controls of a one-screen console with two sticks.
+// one, so without JavaScript the page still tells the controls of a two-screen console with two sticks.
 import type { Lang } from '../data/home';
 import { controls, controlsFor, hasStylus, sticksFor, type Part, type Screens, type Sticks, type System } from '../data/controls';
 import ScreensSwitch from './ScreensSwitch.astro';
@@ -30,7 +30,7 @@ const setups = systems.flatMap((system) =>
     ),
   ),
 );
-const first = 'nds-single-2-off';
+const first = 'nds-dual-2-off';
 // A real console for each kind (screens and sticks).
 const devices = [
   { kind: 'single-0', device: handhelds.xx34 },
@@ -78,7 +78,7 @@ const chord = (keys: Part[]) => keys.map((key) => t.parts[key]);
       {devices.map(({ kind, device }) => {
         const [x, y, w, h] = device.screens[device.screens.length - 1];
         return (
-          <svg class="handheld" viewBox={`0 0 ${BOX.width} ${BOX.height}`} data-device={kind} style={kind === 'single-2' ? undefined : 'display:none'} role="img" aria-label={t.drawing} shape-rendering="crispEdges">
+          <svg class="handheld" viewBox={`0 0 ${BOX.width} ${BOX.height}`} data-device={kind} style={kind === 'dual-2' ? undefined : 'display:none'} role="img" aria-label={t.drawing} shape-rendering="crispEdges">
             <Handheld device={device} labels />
             {device.screens.map(([sx, sy, sw, sh], i) => (
               <g data-part={device.screens.length === 2 && i === 1 ? 'touch' : undefined}><rect class="screen" x={sx} y={sy} width={sw} height={sh} /></g>
@@ -175,7 +175,7 @@ const chord = (keys: Part[]) => keys.map((key) => t.parts[key]);
     };
 
     const render = () => {
-      const screens: Screens = document.documentElement.dataset.screens === 'dual' ? 'dual' : 'single';
+      const screens: Screens = document.documentElement.dataset.screens === 'single' ? 'single' : 'dual';
       const system = valueOf(systemInputs) as System;
       const allowed = sticksFor[screens];
       sticksInputs.forEach((input) => {

@@ -1,5 +1,5 @@
 ---
-// The landing of the 0.2.0 version, in seven parts: what it is (with the app on a console), how a room comes together,
+// The landing of the 0.2.0 version, in eight parts: what it is (with the app on a console), the video, how a room comes together,
 // the three ways to play, the features, the buttons, how to install and the support. The visitor chooses one or two
 // screens once (<html data-screens>), and nothing changes height with that choice.
 // Strings: data/beta-home.ts and data/beta-v2.ts; installer URLs: versions.mjs.
@@ -29,6 +29,7 @@ import Console from './v2/Console.astro';
 import PartyScene from './v2/PartyScene.astro';
 import ScreensSwitch from './ScreensSwitch.astro';
 import ControlsExplorer from './ControlsExplorer.astro';
+import VideoPlayer from './VideoPlayer.astro';
 
 interface Props {
   lang: Lang;
@@ -39,13 +40,15 @@ const { lang, version } = Astro.props;
 const t = betaHome[lang];
 const v = betaV2[lang];
 const support = home[lang].support;
+// The 0.1.2 video stands in until the 0.2 one is out: then its strings and poster go in data/beta-home.ts.
+const video = home[lang].video;
 const base = lang === 'es' ? `/es/${version}` : `/${version}`;
 const guide = `${base}/guide/`;
 const stable = lang === 'es' ? '/es/0.1.2/' : '/0.1.2/';
 
 const installers = {
-  muos: { label: t.hero.installMuos, url: downloads.muos },
   bananaos: { label: t.hero.installBananaos, url: downloads.bananaos },
+  muos: { label: t.hero.installMuos, url: downloads.muos },
 };
 // The downloads open when the release is out (versions.mjs); until then the page says so.
 const closed = !downloads.muos && !downloads.bananaos;
@@ -117,6 +120,17 @@ const versionsOf = (f: (typeof features)[number]) =>
           <span data-kind="dual">{v.hero.consoles.dual}</span>
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t.video.title}</h2>
+        <p>{t.video.lede}</p>
+      </div>
+      <VideoPlayer video={video} />
+      <p class="video-soon">{t.video.soon}</p>
     </div>
   </section>
 
@@ -304,7 +318,7 @@ const versionsOf = (f: (typeof features)[number]) =>
   // in <head> (Base.astro) has already applied the stored choice to <html> before the first paint; here every
   // radio group is synced to it, and a change in any group updates all of them, the attribute and localStorage.
   type Screens = 'single' | 'dual';
-  const screensOf = (value: string | null | undefined): Screens => (value === 'dual' ? 'dual' : 'single');
+  const screensOf = (value: string | null | undefined): Screens => (value === 'single' ? 'single' : 'dual');
   const radios = () => document.querySelectorAll<HTMLInputElement>('input[type="radio"][name^="screens-"]');
 
   const applyScreens = (value: Screens, save: boolean) => {

@@ -47,12 +47,12 @@ const showScreens = version === '0.2.0' && hasCaptures;
   showScreens && (
     <span class="screens-switch" role="radiogroup" aria-label={t.screensLabel}>
       <label>
-        <input type="radio" name="screens-guide" value="single" checked />
-        <span>{t.single}</span>
+        <input type="radio" name="screens-guide" value="dual" checked />
+        <span>{t.dual}</span>
       </label>
       <label>
-        <input type="radio" name="screens-guide" value="dual" />
-        <span>{t.dual}</span>
+        <input type="radio" name="screens-guide" value="single" />
+        <span>{t.single}</span>
       </label>
     </span>
   )
@@ -66,7 +66,7 @@ const showScreens = version === '0.2.0' && hasCaptures;
       // Same stored choice as the landing: every radio group on the page (this one) follows `data-screens`,
       // which the inline script in <head> set before the first paint.
       type Screens = 'single' | 'dual';
-      const screensOf = (value: string | null | undefined): Screens => (value === 'dual' ? 'dual' : 'single');
+      const screensOf = (value: string | null | undefined): Screens => (value === 'single' ? 'single' : 'dual');
       const radios = () => document.querySelectorAll<HTMLInputElement>('input[type="radio"][name^="screens-"]');
 
       const applyScreens = (value: Screens, save: boolean) => {

@@ -1,8 +1,8 @@
 ---
-// The compact one-screen / two-screen switch that sits in a section head. It is one of several radio groups
+// The compact two-screen / one-screen switch that sits in a section head. It is one of several radio groups
 // with different names on the page; the script in BetaHome keeps them all (and `data-screens`) in sync, and
-// each group keeps its own keyboard navigation. Without JavaScript the checked "single" only marks the group:
-// the pictures stay single, as they render by default.
+// each group keeps its own keyboard navigation. Without JavaScript the checked "dual" only marks the group:
+// the pictures stay dual, as they render by default.
 interface Props {
   /** Radio name of this group, unique per switch on the page. */
   name: string;
@@ -13,8 +13,8 @@ interface Props {
 
 const { name, label, single, dual } = Astro.props;
 const options = [
-  { value: 'single', text: single },
   { value: 'dual', text: dual },
+  { value: 'single', text: single },
 ];
 ---
 
@@ -22,7 +22,7 @@ const options = [
   {
     options.map((option) => (
       <label>
-        <input type="radio" name={name} value={option.value} checked={option.value === 'single'} />
+        <input type="radio" name={name} value={option.value} checked={option.value === 'dual'} />
         <span>{option.text}</span>
       </label>
     ))

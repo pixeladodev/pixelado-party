@@ -128,7 +128,9 @@ On leaving, each console goes back to its Wi-Fi by itself.
 
 The top right of the Home screen shows the Wi-Fi icon, next to the battery. The icon means the console has an address on
 the network. It does not check the internet. If the console has no Wi-Fi, the icon turns into **No Wi-Fi** in the
-warning colour.
+warning color.
+
+The battery changes color at 20 % and again at 10 %.
 
 ## Suggest a game
 

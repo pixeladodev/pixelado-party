@@ -1,0 +1,9 @@
+---
+// The tag beside the logo while a version is not out: it goes away by itself when versions.mjs takes `beta` off.
+interface Props {
+  es: boolean;
+}
+const { es } = Astro.props;
+---
+
+<span class="soon-tag" lang={es ? 'es' : 'en'}>{es ? 'Pronto' : 'Soon'}</span>

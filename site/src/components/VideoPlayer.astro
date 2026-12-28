@@ -1,0 +1,80 @@
+---
+// The YouTube video as a poster: the player loads from youtube-nocookie.com only when the visitor presses play.
+// Strings and addresses: data/home.ts (video).
+import type { Copy } from '../data/home';
+
+interface Props {
+  video: Copy['video'];
+}
+
+const { video } = Astro.props;
+---
+
+<figure class="video">
+  <div
+    class="video-frame"
+    data-video
+    data-src={video.embedSrc}
+    data-title={video.iframeTitle}
+  >
+    <div class="video-stage">
+      <img
+        class="video-poster"
+        src="/assets/images/party-taxi-poster-1280x720.jpg"
+        srcset="/assets/images/party-taxi-poster-640x360.jpg 640w, /assets/images/party-taxi-poster-1280x720.jpg 1280w, /assets/images/party-taxi-poster-1920x1080.jpg 1920w"
+        sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 924px) calc(100vw - 44px), 876px"
+        width="1280"
+        height="720"
+        alt={video.posterAlt}
+        loading="lazy"
+        decoding="async"
+      />
+      <a
+        class="video-play"
+        href={video.watchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-video-play
+        aria-label={video.playLabel}
+      >
+        <span class="video-play-icon" aria-hidden="true"></span>
+      </a>
+      <span class="video-duration" aria-hidden="true">{video.duration}</span>
+    </div>
+  </div>
+  <figcaption class="video-caption">
+    <span>{video.caption}</span>
+    <a href={video.watchUrl} target="_blank" rel="noopener noreferrer">{video.youtubeLink}</a>
+  </figcaption>
+</figure>
+
+<script>
+  const frames = document.querySelectorAll<HTMLElement>('[data-video]');
+
+  frames.forEach((frame) => {
+    const play = frame.querySelector<HTMLAnchorElement>('[data-video-play]');
+    const src = frame.dataset.src;
+    const title = frame.dataset.title;
+    if (!play || !src || !title) return;
+
+    play.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const url = new URL(src);
+      url.searchParams.set('autoplay', '1');
+
+      const iframe = document.createElement('iframe');
+      iframe.className = 'video-iframe';
+      iframe.src = url.href;
+      iframe.title = title;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+
+      const stage = frame.querySelector<HTMLElement>('.video-stage') ?? frame;
+      stage.replaceChildren(iframe);
+      iframe.focus({ preventScroll: true });
+    });
+  });
+</script>

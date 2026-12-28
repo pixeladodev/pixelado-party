@@ -129,6 +129,8 @@ Al salir, cada consola vuelve sola a su Wi-Fi.
 Arriba a la derecha de Inicio, el icono de Wi-Fi está junto a la batería. El icono indica que la consola tiene dirección
 en la red; no comprueba internet. Si la consola no tiene Wi-Fi, el icono cambia a **Sin Wi-Fi** en el color de aviso.
 
+La batería cambia de color al llegar al 20 % y otra vez al 10 %.
+
 ## Sugerir un juego
 
 En las opciones de un juego, **Sugerir a la sala** muestra un aviso a todos los de la sala, con quién lo sugiere y el

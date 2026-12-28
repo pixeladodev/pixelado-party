@@ -51,6 +51,11 @@ Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
   **Autodescubrimiento DS** ya no pide que un jugador abra el juego antes. Ver [Game Boy Advance](/es/0.2.0/guide/gba/#autodescubrimiento-gba).
 - **Estados guardados** en NDS y GBA: **Cargar estado** y **Guardar estado** en el menú del juego, con 8 espacios y la imagen
   de cada momento. No salen en una sala. Ver [El menú del juego](/es/0.2.0/guide/menu/).
+- **Enlace de GBA como con cable**: más juegos se conectan en una sala, como **Four Swords**. Algunos todavía pueden ir lentos o no
+  enlazarse. Ver [Game Boy Advance](/es/0.2.0/guide/gba/).
+- **Aviso al enlazarse**: sin una sala, el juego de DS te dice con quién te enlazaste. Si alguien cierra y vuelve a abrir el juego, se
+  enlazan otra vez.
+- **En dos pantallas**, un juego de GBA va arriba y Party muestra tu sala y tus datos abajo.
 - **Avance rápido** en NDS y GBA, con el botón que elijas. En una sala no está disponible.
 - **Escala** en GBA tiene una opción nueva, **Estirar**, y ahora está en **Ajustes > Emulación > GBA**.
 - **Soplar micrófono**: ponlo en un botón, para los juegos de DS que lo piden.
@@ -60,6 +65,9 @@ Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
 
 ## La app
 
+- **Sonidos nuevos** en toda la interfaz.
+- **Batería** más grande, que cambia de color cuando queda poca.
+- **Ajustes en dos pantallas**: la de arriba muestra los datos de cada sección.
 - **Idioma** y **Sonido** tienen su propio ajuste. El **Idioma del DS** sigue al de la app, al de la consola o al que elijas.
 - **Desinstalar** en muOS pregunta si quieres conservar tus datos. En BananaOS tus partidas guardadas se conservan siempre, como antes.
 

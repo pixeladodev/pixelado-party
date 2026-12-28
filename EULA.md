@@ -75,7 +75,7 @@ later version of these terms does not take it back.
 ## 6. Your content
 
 The games, the covers, the saves and the profiles are yours. The app does not upload
-them, and it does not need an account to work: the room runs on the local network.
+them: the room runs on the local network.
 
 ## 7. Privacy
 

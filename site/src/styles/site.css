@@ -785,6 +785,12 @@ section:target .section-head h2 {
   font-size: 16px;
 }
 
+.video-soon {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 /* A 44 px tap target without adding height to the caption row. */
 .video-caption a {
   display: inline-flex;
@@ -1326,6 +1332,19 @@ section:target .section-head h2 {
 @media (max-width: 699px) {
   html {
     scroll-padding-top: 82px;
+  }
+}
+
+/* The logo with its tag and the menu share one row: GitHub stays in the footer. */
+@media (max-width: 430px) {
+  .brand:has(.soon-tag) ~ .nav-mobile > .nav-github {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .brand:has(.soon-tag) > img {
+    display: none;
   }
 }
 
