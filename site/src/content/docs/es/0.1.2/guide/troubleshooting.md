@@ -49,7 +49,7 @@ otra vez y ejecútalo; la actualización y el instalador hacen lo mismo.
 
 ## ¿Se puede jugar en Android?
 
-Todavía no. Una app de Android está en camino: una app aparte para teléfonos, con su propia descarga cuando esté
+Todavía no. Una app de Android llega muy pronto: una app aparte para teléfonos, con su propia descarga cuando esté
 lista. Hoy no hay nada que instalar.
 
 ## Dónde reportar

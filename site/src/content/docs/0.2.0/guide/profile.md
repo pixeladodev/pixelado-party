@@ -1,16 +1,16 @@
 ---
 title: Your profile
-description: "Nickname, colour and character: what the others see of you, and how your DS games see you too."
+description: "Nickname, colour, character and skin tone: what the others see of you, and how your DS games see you too."
 ---
 
-Your profile is what the rest of the room sees: a nickname, a colour and one of the eight characters. Your DS
+Your profile is what the rest of the room sees: a nickname, a colour and one of the eight characters, in the skin tone you choose. Your DS
 games see the same name and colour, as if you had set them on a real DS.
 
 ## Edit it
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/profile-en.png" alt="The profile screen, with the nickname, the colour and the character Nilo" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/profile-en-dual.png" alt="The profile screen, with the nickname, the colour and the character Nilo" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/profile-en.png" alt="The profile screen, with the nickname, the colour, the character Nilo and the skin tone" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/profile-en-dual.png" alt="The profile screen, with the nickname, the colour, the character Nilo and the skin tone" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 Open **Settings > Profile**, or the profile from the room:
@@ -19,6 +19,7 @@ Open **Settings > Profile**, or the profile from the room:
    DS games.
 2. **Colour**: the colour of your P badge in the room, and of your DS in its games.
 3. **Character**: pick one of the eight.
+4. **Skin tone**: pick one of the six. It works with any character, and everyone in the room sees it.
 
 Changes apply at once. Players already in the room see the new look.
 

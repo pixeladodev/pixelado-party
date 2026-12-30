@@ -9,8 +9,9 @@ Ping is measured between consoles, so it includes your Wi-Fi. A few things help,
 
 1. Put the consoles closer to the router, and away from microwaves, TVs and metal.
 2. Use the 5 GHz band if your router has one. On a busy 2.4 GHz network, everything suffers.
-3. Try [Direct Link](/0.2.0/guide/direct-link/): it takes the router out of the picture.
-4. Restart both consoles.
+3. Move the room to [its own network](/0.2.0/guide/party/#the-rooms-own-network): the consoles connect to each other, without the router.
+4. Restart the consoles.
+5. Between two consoles on BananaOS, you can also try [Direct Link](/0.2.0/guide/direct-link/), a separate app.
 
 ## The console suspends in the middle of a game
 
@@ -66,6 +67,11 @@ Open the game and enter its multiplayer mode. See [DS Autodiscovery](/0.2.0/guid
 
 It is a rule of the game: a console that goes 30 seconds without a touch is disconnected. See
 [Play online](/0.2.0/guide/online/).
+
+## Does it run on Android?
+
+Not yet. An Android app is coming very soon: a separate app, with its own download when it is ready.
+Nothing to install today.
 
 ## Where to report
 

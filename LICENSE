@@ -6,5 +6,7 @@ modify, publish or distribute it.
 The app itself is free to install and use: EULA.md is the licence of its official
 releases, and NOTICE says when those releases may be redistributed.
 
+The website in site/ is public to read, not free to reuse: see site/LICENSE.
+
 The emulator cores are separate programs under the GPL-3.0, and the other
 third-party parts keep their own licences: see NOTICE.

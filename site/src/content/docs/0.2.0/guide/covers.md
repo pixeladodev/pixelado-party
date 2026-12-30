@@ -7,8 +7,8 @@ Box art is the picture of each game in the library. Pixelado Party can download 
 for each game. The covers are looked up in libretro-thumbnails.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-options-en.png" alt="The options of a game in the library, with Delete Party's cover" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-options-en-dual.png" alt="The options of a game in the library, with Delete Party's cover" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-en.png" alt="The library with your games' box art" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-en-dual.png" alt="The library with your games' box art" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 ## Download the box art
@@ -28,6 +28,11 @@ for each game. The covers are looked up in libretro-thumbnails.
 You can cancel while it runs with **Cancel**; the covers saved so far stay. Without a connection, nothing is downloaded.
 
 ## One game at a time
+
+<figure class="shot-pair">
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-options-en.png" alt="The options of a game, with Update cover focused" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-options-en-dual.png" alt="The options of a game, with Update cover focused" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+</figure>
 
 Press **START** on a game in the library (or on its tile on Home) to open its options:
 

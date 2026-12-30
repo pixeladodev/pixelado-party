@@ -14,3 +14,11 @@
   font-weight: 500 700;
   font-display: swap;
 }
+
+/* Pixelado Block 0.1, our own letters, from pixelado-brand/type: only for the name. Sharp at multiples of 16 px. */
+@font-face {
+  font-family: 'Pixelado Block';
+  src: url('../fonts/PixeladoBlock.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}

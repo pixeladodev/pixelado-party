@@ -22,8 +22,7 @@ O con el instalador:
 
 1. Copia **Install-Pixelado-Party-BananaOS.sh** en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
    en la misma red, esa es la carpeta que comparte BananaOS.
-2. Reinicia la consola una vez.
-3. Abre **Apps** y ejecuta el icono del instalador.
+2. Sal de **Apps** y vuelve a entrar, y ejecuta el icono del instalador.
 
 ## muOS: instalar el .muxapp
 
@@ -39,7 +38,8 @@ Abre los Ajustes desde la pantalla de Inicio (el icono de deslizadores, y luego 
 busca una versión nueva y la instala ahí mismo.
 
 Actualizar conserva tus datos. Tu perfil, los ajustes, las carátulas y las partidas guardadas viven en la carpeta `userdata`
-dentro de la app, y ningún paquete la reemplaza.
+dentro de la app, y ningún paquete la reemplaza. Si actualizas desde la 0.1.x, la imagen en Apps sigue siendo la
+anterior hasta el próximo reinicio.
 
 ## Desinstalar
 

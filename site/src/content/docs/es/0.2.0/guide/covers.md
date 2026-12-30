@@ -7,8 +7,8 @@ La carátula es la imagen de cada juego en la biblioteca. Pixelado Party puede d
 copia de cada juego. Las carátulas se buscan en libretro-thumbnails.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-options-es.png" alt="Las opciones de un juego en la biblioteca, con Borrar carátula de Party" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-options-es-dual.png" alt="Las opciones de un juego en la biblioteca, con Borrar carátula de Party" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-es.png" alt="La biblioteca con las carátulas de tus juegos" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-es-dual.png" alt="La biblioteca con las carátulas de tus juegos" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
 ## Descargar las carátulas
@@ -28,6 +28,11 @@ copia de cada juego. Las carátulas se buscan en libretro-thumbnails.
 Puedes cancelar mientras se descarga con **Cancelar**; las que ya se guardaron se quedan. Sin conexión no se descarga nada.
 
 ## Un juego cada vez
+
+<figure class="shot-pair">
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-options-es.png" alt="Las opciones de un juego, con Actualizar carátula enfocada" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-options-es-dual.png" alt="Las opciones de un juego, con Actualizar carátula enfocada" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+</figure>
 
 Pulsa **START** sobre un juego de la biblioteca (o sobre su ficha en Inicio) para abrir sus opciones:
 

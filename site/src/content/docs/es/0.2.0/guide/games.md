@@ -65,7 +65,7 @@ vuelve a encender el sistema para verlos.
 En una sala, cada consola elige su propio juego. La primera elección fija el sistema para toda la sala:
 
 1. Elige tu juego en la biblioteca. La sala muestra quién está listo y quién sigue eligiendo.
-2. Cuando todos estén listos, el anfitrión pulsa **Iniciar**.
+2. Cuando todos estén listos, el anfitrión elige **Iniciar** en la pantalla y pulsa **A**.
 
 Si alguien no ha elegido, la sala te dice a quién espera la app. Nadie queda fuera sin avisar.
 

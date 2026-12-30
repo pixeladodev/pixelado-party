@@ -1,10 +1,10 @@
 ---
 import BrandName from './BrandName.astro';
 import SoonTag from './SoonTag.astro';
-import { defaultVersion, downloads, versions } from '../versions.mjs';
+import VersionSwitch from './VersionSwitch.astro';
+import { defaultVersion, downloads, releaseUrlFor, versions } from '../versions.mjs';
 import downloadIcon from 'pixelarticons/svg/download.svg?raw';
 import bookIcon from 'pixelarticons/svg/book-open.svg?raw';
-import githubIcon from 'pixelarticons/svg/github.svg?raw';
 import menuIcon from 'pixelarticons/svg/menu.svg?raw';
 import closeIcon from 'pixelarticons/svg/close.svg?raw';
 import type { Lang } from '../data/home';
@@ -55,8 +55,7 @@ const labels =
       };
 
 const guideHref = p('/guide/');
-const repoHref = 'https://github.com/pixeladodev/pixelado-party';
-const releasesHref = `${repoHref}/releases/latest/`;
+const releasesHref = releaseUrlFor(version);
 // The beta follows the landing's install buttons: nothing to download until one of them has a URL.
 const betaDownload = Object.values(downloads).some(Boolean);
 // Not out yet: no button, the tag beside the logo says it.
@@ -85,7 +84,7 @@ const versionLinks = versions.map((v) => ({
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href={landing(version)}>
-      <img src="/assets/brand/icon.png" width="36" height="36" alt="" />
+      <img src="/favicon.svg" width="32" height="32" alt="" />
       <BrandName />
       {isBeta && <SoonTag es={lang === 'es'} />}
     </a>
@@ -96,18 +95,11 @@ const versionLinks = versions.map((v) => ({
         <span class="nav-icon" aria-hidden="true" set:html={bookIcon} />
         {labels.guide}
       </a>
-      <span class="lang-switch" role="group" aria-label={labels.version}>
-        {versionLinks.map((v) => (
-          <a href={v.href} aria-current={v.current ? 'page' : undefined}>{v.text}</a>
-        ))}
-      </span>
+      <VersionSwitch options={versionLinks} label={labels.version} compact />
       <span class="lang-switch" role="group" aria-label={labels.language}>
         <a href={lang === 'en' ? `/${version}/` : `/${version}/`} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
         <a href={`/es/${version}/`} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
       </span>
-      <a class="nav-github" href={repoHref} aria-label={labels.github} title={labels.github}>
-        <span class="nav-icon" aria-hidden="true" set:html={githubIcon} />
-      </a>
       {!closed && (
         <a class="btn btn--small" href={isBeta ? p('/#install') : releasesHref}>
           <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
@@ -117,9 +109,6 @@ const versionLinks = versions.map((v) => ({
     </nav>
 
     <div class="nav-mobile">
-      <a class="nav-github" href={repoHref} aria-label={labels.github} title={labels.github}>
-        <span class="nav-icon" aria-hidden="true" set:html={githubIcon} />
-      </a>
       <details class="nav-drawer">
         <summary aria-label={labels.menu} title={labels.menu}>
           <span class="nav-icon drawer-menu" aria-hidden="true" set:html={menuIcon} />
@@ -131,11 +120,7 @@ const versionLinks = versions.map((v) => ({
             <span class="nav-icon" aria-hidden="true" set:html={bookIcon} />
             {labels.guide}
           </a>
-          <span class="lang-switch" role="group" aria-label={labels.version}>
-            {versionLinks.map((v) => (
-              <a href={v.href} aria-current={v.current ? 'page' : undefined}>{v.text}</a>
-            ))}
-          </span>
+          <VersionSwitch options={versionLinks} label={labels.version} />
           <span class="lang-switch" role="group" aria-label={labels.language}>
             <a href={`/${version}/`} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
             <a href={`/es/${version}/`} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>

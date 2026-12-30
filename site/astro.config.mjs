@@ -111,9 +111,6 @@ export default defineConfig({
         root: { label: 'English', lang: 'en' },
         es: { label: 'Español', lang: 'es' },
       },
-      social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/pixeladodev/pixelado-party' },
-      ],
       customCss: [
         './src/styles/fonts.css',
         './src/styles/brand-name.css',

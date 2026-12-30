@@ -7,6 +7,7 @@ import BrandName from './BrandName.astro';
 import '../styles/beta.css';
 import '../styles/controls.css';
 import '../styles/beta-v2.css';
+import androidIcon from 'pixelarticons/svg/android.svg?raw';
 import arrowLeft from 'pixelarticons/svg/arrow-left.svg?raw';
 import arrowRight from 'pixelarticons/svg/arrow-right.svg?raw';
 import bookIcon from 'pixelarticons/svg/book-open.svg?raw';
@@ -40,6 +41,13 @@ const { lang, version } = Astro.props;
 const t = betaHome[lang];
 const v = betaV2[lang];
 const support = home[lang].support;
+// Drawn by scripts/make-consoles.py at one scale, with the app on by scripts/bake-lineup.sh: the widths keep their real proportions.
+const lineup = [
+  { file: 'rg-ds-plus-pink', width: 888, height: 944, name: 'RG DS Plus', system: 'BananaOS', buddy: 'nilo' },
+  { file: 'rg34xxsp', width: 456, height: 876, name: 'RG34XXSP', system: 'muOS', buddy: 'lumi' },
+  { file: 'rg-ds-cyan', width: 832, height: 872, name: 'RG DS', system: 'BananaOS', buddy: 'kira' },
+  { file: 'rg40xxh', width: 816, height: 416, name: 'RG40XXH', system: 'muOS', buddy: 'tavo' },
+];
 // The 0.1.2 video stands in until the 0.2 one is out: then its strings and poster go in data/beta-home.ts.
 const video = home[lang].video;
 const base = lang === 'es' ? `/es/${version}` : `/${version}`;
@@ -97,10 +105,14 @@ const versionsOf = (f: (typeof features)[number]) =>
         <div class="hero-actions beta-secondary">
           <a class="btn btn--ghost" href={guide}><span class="nav-icon" aria-hidden="true" set:html={bookIcon} />{t.hero.guide}</a>
         </div>
+        <p class="hero-coming">
+          <span class="hero-coming-icon" aria-hidden="true" set:html={androidIcon} />
+          <span><strong>{t.hero.androidLabel}</strong> · {t.hero.androidSoon}</span>
+        </p>
         {closed && <p class="hero-note">{t.hero.note} <a href={stable}>{t.hero.stableLink}</a>.</p>}
       </div>
 
-      <div class="v2-hero-stage" data-rotator data-count={heroSlides.length} data-every="4200">
+      <div class="v2-hero-stage" data-rotator data-count={heroSlides.length} data-every="2800">
         <div class="v2-hero-console">
           <Console slides={heroSlides} eager />
           {['nilo', 'lumi', 'tavo', 'kira'].map((name, i) => (
@@ -140,7 +152,7 @@ const versionsOf = (f: (typeof features)[number]) =>
         <h2>{t.how.title}</h2>
         <p>{t.how.lede}</p>
       </div>
-      <div class="v2-how" data-rotator data-count="3" data-every="4500">
+      <div class="v2-how" data-rotator data-count="3" data-every="2000">
         <PartyScene lang={lang} />
         <ol class="v2-steps">
           {t.how.steps.map((step, i) => (
@@ -199,7 +211,7 @@ const versionsOf = (f: (typeof features)[number]) =>
           ))}
         </div>
         <div class="v2-features-stage" data-swipe>
-          <Console slides={features.map((f) => slide(f.single.shot, f.dual.shot))} />
+          <Console slides={features.map((f) => slide(f.single.shot, f.dual.shot))} dualModel="plus-blue" />
         </div>
         <div class="v2-features-side">
           <ScreensSwitch name="screens-features" label={t.screens.switchLabel} single={t.screens.single} dual={t.screens.dual} />
@@ -245,6 +257,26 @@ const versionsOf = (f: (typeof features)[number]) =>
     </div>
   </section>
 
+  <section class="section v2-lineup" id="consoles">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{v.lineup.title}</h2>
+        <p>{v.lineup.lede}</p>
+      </div>
+      <ul>
+        {lineup.map((item) => (
+          <li style={`--w:${item.width}`}>
+            <img class="v2-lineup-console" src={`/assets/consoles/${item.file}.webp`} width={item.width} height={item.height} loading="lazy" decoding="async" alt="" />
+            <span class="v2-lineup-name">
+              <img src={`/assets/characters/${item.buddy}-4x.png`} width="88" height="96" loading="lazy" alt="" />
+              <span><strong>{item.name}</strong><span>{v.lineup.on} {item.system}</span></span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section section--alt" id="install">
     <div class="wrap">
       <div class="section-head">
@@ -283,6 +315,7 @@ const versionsOf = (f: (typeof features)[number]) =>
         </div>
       </div>
       <p class="link-row"><a class="beta-more" href={guide + 'install/'}>{t.install.guide} ›</a></p>
+      <p class="link-row">{t.install.androidSoon}</p>
     </div>
   </section>
 

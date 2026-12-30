@@ -1,0 +1,154 @@
+---
+// The version switch: a compact disclosure showing only the current version. It works without JavaScript and
+// with the keyboard: Tab to the summary, Enter opens the list, Tab through the links. One component for the
+// home header (desktop nav and phone drawer) and for the guide's Starlight header (VersionSelect.astro):
+// each caller passes its own options (landing pages on the home, the same guide page in the other version
+// in the guide) and its own labels. Colours use the Starlight tokens with home-token fallbacks, since this
+// component also renders on the home, which loads no Starlight CSS. `compact` hides the visible "Version" label (it stays for screen
+// readers); the summary is always at least 44 px high for touch.
+interface Option {
+  id: string;
+  text: string;
+  href: string;
+  current: boolean;
+}
+
+interface Props {
+  options: Option[];
+  /** Visible (or screen-reader-only, when compact) label of the switch. */
+  label: string;
+  /** Accessible name of the list, when it differs from the label (the guide's "Guide version"). */
+  navLabel?: string;
+  compact?: boolean;
+}
+
+const { options, label, navLabel, compact = false } = Astro.props;
+const currentText = options.find((o) => o.current)?.text ?? '';
+---
+
+<details class="version-select">
+  <summary>
+    <span class:list={['label', compact && 'visually-hidden']}>{label}</span>
+    <span class="value">{currentText}</span>
+    <span class="caret" aria-hidden="true">▾</span>
+  </summary>
+  <nav aria-label={navLabel ?? label}>
+    <ul>
+      {options.map((o) => (
+        <li>
+          <a href={o.href} aria-current={o.current ? 'page' : undefined} data-version={o.id}>{o.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<script>
+  // Closes the list on a click outside it and on Escape, returning the focus to the summary.
+  document.addEventListener('pointerdown', (event) => {
+    const inside = (event.target as Element | null)?.closest('details.version-select');
+    document.querySelectorAll<HTMLDetailsElement>('details.version-select[open]').forEach((el) => {
+      if (el !== inside) el.open = false;
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = document.querySelector<HTMLDetailsElement>('details.version-select[open]');
+    if (!open) return;
+    open.open = false;
+    open.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .version-select {
+    position: relative;
+    flex: none;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.25rem 0.6rem;
+    border: 2px solid var(--sl-color-hairline-light, var(--night-400));
+    background: var(--sl-color-black, var(--night-950));
+    color: var(--sl-color-white, var(--ink));
+    font-size: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high, var(--accent-light));
+    outline-offset: 2px;
+  }
+
+  .label {
+    color: var(--sl-color-gray-3, var(--ink-muted));
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 49.99rem) {
+    .label:not(.visually-hidden) {
+      display: none;
+    }
+  }
+
+  .value {
+    font-weight: 600;
+  }
+
+  nav {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 4px);
+    inset-inline-start: 0;
+  }
+
+  .version-select:not([open]) nav {
+    display: none;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+    min-width: 9rem;
+    border: 2px solid var(--sl-color-hairline-light, var(--night-400));
+    background: var(--sl-color-black, var(--night-950));
+  }
+
+  a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    color: var(--sl-color-white, var(--ink));
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover,
+  a:focus-visible {
+    background: var(--sl-color-accent-low, var(--night-800));
+    outline: none;
+  }
+
+  a[aria-current='page'] {
+    color: var(--sl-color-accent-high, var(--accent-light));
+    font-weight: 600;
+  }
+</style>

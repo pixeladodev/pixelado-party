@@ -46,6 +46,8 @@ export interface BetaCopy {
     lede: string;
     installBananaos: string;
     installMuos: string;
+    androidLabel: string;
+    androidSoon: string;
     soon: string;
     guide: string;
     note: string;
@@ -89,6 +91,7 @@ export interface BetaCopy {
     steps: string;
     panels: Array<{ system: 'bananaos' | 'muos'; title: string; requirements: string[]; steps: string[] }>;
     guide: string;
+    androidSoon: string;
   };
   more: { kicker: string; title: string; items: Array<{ icon: string; title: string; text: string }> };
   limits: { kicker: string; title: string; items: Array<{ title: string; text: string }> };
@@ -110,11 +113,13 @@ export const betaHome: Record<Lang, BetaCopy> = {
       lede: 'Put your consoles in one room and play Nintendo DS and Game Boy Advance together. Alone, it is your library.',
       installBananaos: 'Install on BananaOS',
       installMuos: 'Install on muOS',
+      androidLabel: 'Android app',
+      androidSoon: 'coming very soon',
       soon: 'Coming soon',
       guide: 'Read the guide',
       note: 'Version 0.2.0 is coming soon. Today you can download',
       stableLink: '0.1.2',
-      logoAlt: 'Pixelado Party: four characters in a ring, each with a gamepad, around a party star',
+      logoAlt: 'Pixelado Party logo: a pixel gamepad for two under confetti, half blue and half yellow, orange and pink',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala and Pixo',
     },
     screens: {
@@ -159,7 +164,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
         {
           label: 'Step 3',
           title: 'Play',
-          text: 'Everyone picks a game in the library. When all are ready, the host presses Start.',
+          text: 'Everyone picks a game in the library. When all are ready, the host chooses Start on the screen and presses A.',
           shot: { name: 'room-ready',
             fallback: 'library',
             alt: 'The room with every player ready to start',
@@ -312,8 +317,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
           ],
           steps: [
             'Copy Install-Pixelado-Party-BananaOS.sh into store/tiles, in the shared banana folder.',
-            'Reboot the console once.',
-            'Open Apps and run the installer tile.',
+            'Leave Apps and open it again, and run the installer tile.',
           ],
         },
         {
@@ -332,6 +336,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
         },
       ],
       guide: 'Full install guide',
+      androidSoon: 'Android: coming very soon.',
     },
     more: {
       kicker: 'Also',
@@ -369,11 +374,13 @@ export const betaHome: Record<Lang, BetaCopy> = {
       lede: 'Reúne varias consolas en una sala y juega Nintendo DS y Game Boy Advance con tus amigos. A solas, es tu biblioteca.',
       installBananaos: 'Instalar en BananaOS',
       installMuos: 'Instalar en muOS',
+      androidLabel: 'App de Android',
+      androidSoon: 'muy pronto',
       soon: 'Muy pronto',
       guide: 'Leer la guía',
       note: 'La versión 0.2.0 llega pronto. Hoy puedes descargar la',
       stableLink: '0.1.2',
-      logoAlt: 'Pixelado Party: cuatro personajes en ronda, cada uno con su control, alrededor de una estrella de fiesta',
+      logoAlt: 'Logo de Pixelado Party: un mando pixelado para dos bajo el confeti, mitad azul y mitad amarillo, naranja y rosa',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala y Pixo',
     },
     screens: {
@@ -418,7 +425,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
         {
           label: 'Paso 3',
           title: 'A jugar',
-          text: 'Cada uno elige su juego en la biblioteca. Cuando todos están listos, el anfitrión pulsa Iniciar.',
+          text: 'Cada uno elige su juego en la biblioteca. Cuando todos estén listos, el anfitrión elige Iniciar en la pantalla y pulsa A.',
           shot: { name: 'room-ready',
             fallback: 'library',
             alt: 'La sala con todos los jugadores listos para empezar',
@@ -571,8 +578,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
           ],
           steps: [
             'Copia Install-Pixelado-Party-BananaOS.sh en store/tiles, en la carpeta compartida banana.',
-            'Reinicia la consola una vez.',
-            'Abre Apps y ejecuta el icono del instalador.',
+            'Sal de Apps y vuelve a entrar, y ejecuta el icono del instalador.',
           ],
         },
         {
@@ -591,6 +597,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
         },
       ],
       guide: 'Guía de instalación completa',
+      androidSoon: 'Android: muy pronto.',
     },
     more: {
       kicker: 'Además',

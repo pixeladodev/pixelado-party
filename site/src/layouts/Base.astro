@@ -9,6 +9,7 @@ import PreviewZoom from '../components/PreviewZoom.astro';
 import type { Lang } from '../data/home';
 import { defaultVersion } from '../versions.mjs';
 import { screensInitScript } from '../lib/screens.mjs';
+import { dsSprite, h40Sprite } from '../data/consoles';
 
 interface Props {
   lang: Lang;
@@ -43,6 +44,9 @@ const ogAlt =
     <link rel="icon" href="/assets/brand/icon.png" type="image/png" sizes="32x32" />
     <meta name="theme-color" content="#0B1124" />
     {screens && <script is:inline set:html={screensInitScript} />}
+    {/* The landing's hero consoles (both forms, so switching never flashes): preloaded with the page. */}
+    {screens && <link rel="preload" as="image" href={dsSprite.src} fetchpriority="high" />}
+    {screens && <link rel="preload" as="image" href={h40Sprite.src} fetchpriority="high" />}
 
     <link rel="alternate" hreflang="en" href={`${site}/`} />
     <link rel="alternate" hreflang="es" href={`${site}/es/`} />

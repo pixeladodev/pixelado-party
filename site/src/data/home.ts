@@ -107,6 +107,7 @@ export interface Copy {
     brand: string;
     brandText: string;
     privacy: string;
+    rights: string;
   };
 }
 
@@ -138,9 +139,9 @@ export const home: Record<Lang, Copy> = {
       howto: 'How to install',
       note: 'Free · No cookies · Your games stay on your card',
       androidLabel: 'Android app',
-      androidSoon: 'coming soon',
+      androidSoon: 'coming very soon',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala and Pixo',
-      logoAlt: 'Pixelado Party: four characters in a ring, each with a gamepad, around a party star',
+      logoAlt: 'Pixelado Party logo: a pixel gamepad for two under confetti, half blue and half yellow, orange and pink',
     },
     video: {
       kicker: 'Video',
@@ -305,14 +306,14 @@ export const home: Record<Lang, Copy> = {
       ],
       stepsTitle: 'Install in three steps',
       steps: [
-        'Download <strong>Install-Pixelado-Party.sh</strong> and copy it to <code class="code-inline">store/tiles</code> on the shared <strong>banana</strong> folder.',
+        'Download <strong><a href="https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh">Install-Pixelado-Party.sh</a></strong> and copy it to <code class="code-inline">store/tiles</code> on the shared <strong>banana</strong> folder.',
         'Reboot the console once.',
         'Open <strong>Apps</strong> and run the installer. From then on, updates come from inside the app.',
       ],
       zip: 'Prefer the zip? Unpack it, copy <code class="code-inline">pixelado-party</code> to <code class="code-inline">store/apps</code> and <code class="code-inline">Pixelado Party.sh</code> to <code class="code-inline">store/tiles</code>, then reboot.',
       guideLink: 'Open the full guide',
       zipLink: 'Installer and zip on GitHub',
-      android: 'Android: coming soon. A separate app, no date yet.',
+      android: 'Android: coming very soon. A separate app.'
     },
     issues: {
       kicker: 'Known issues',
@@ -326,7 +327,7 @@ export const home: Record<Lang, Copy> = {
     support: {
       kicker: 'Support',
       title: 'It is free, and it stays free',
-      text: 'Pixelado Party is made by one person and tested on real hardware. If you like it, you can invite me a coffee. It pays for consoles, cards and the time to keep the cores updated.',
+      text: 'Pixelado Party is made by one person and tested on real consoles. The emulators that make it possible are the work of the authors of melonDS, BananaDS and gpSP. If you enjoy Party, your support helps get consoles for testing and gives it more time.',
       alt: 'Pixelado Dev: pixel-art apps that let handhelds play together. Support me on Ko-fi.',
       button: 'Support on Ko-fi',
     },
@@ -345,8 +346,9 @@ export const home: Record<Lang, Copy> = {
       notice: 'Credits and notices',
       cores: 'Core source (GPL-3)',
       brand: 'Pixelado Party',
-      brandText: 'Local wireless multiplayer, DS Download Play and your library, in one app for BananaOS. An Android app is on the way.',
+      brandText: 'Local wireless multiplayer, DS Download Play and your library, in one app for BananaOS. An Android app is coming very soon.',
       privacy: 'This site uses no cookies and no trackers. The app works on your local network.',
+      rights: 'All rights reserved',
     },
   },
 
@@ -374,9 +376,9 @@ export const home: Record<Lang, Copy> = {
       howto: 'Cómo instalar',
       note: 'Gratis · Sin cookies · Tus juegos se quedan en tu tarjeta',
       androidLabel: 'App de Android',
-      androidSoon: 'próximamente',
+      androidSoon: 'muy pronto',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala y Pixo',
-      logoAlt: 'Pixelado Party: cuatro personajes en ronda, cada uno con su control, alrededor de una estrella de fiesta',
+      logoAlt: 'Logo de Pixelado Party: un mando pixelado para dos bajo el confeti, mitad azul y mitad amarillo, naranja y rosa',
     },
     video: {
       kicker: 'Vídeo',
@@ -541,14 +543,14 @@ export const home: Record<Lang, Copy> = {
       ],
       stepsTitle: 'Instalar en tres pasos',
       steps: [
-        'Descarga <strong>Install-Pixelado-Party.sh</strong> y cópialo en <code class="code-inline">store/tiles</code>, en la carpeta compartida <strong>banana</strong>.',
+        'Descarga <strong><a href="https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh">Install-Pixelado-Party.sh</a></strong> y cópialo en <code class="code-inline">store/tiles</code>, en la carpeta compartida <strong>banana</strong>.',
         'Reinicia la consola una vez.',
         'Abre <strong>Apps</strong> y ejecuta el instalador. A partir de ahí, las actualizaciones salen de la propia app.',
       ],
       zip: '¿Prefieres el zip? Descomprímelo, copia <code class="code-inline">pixelado-party</code> en <code class="code-inline">store/apps</code> y <code class="code-inline">Pixelado Party.sh</code> en <code class="code-inline">store/tiles</code>, y reinicia.',
       guideLink: 'Abrir la guía completa',
       zipLink: 'Instalador y zip en GitHub',
-      android: 'Android: próximamente. Una app aparte, sin fecha todavía.',
+      android: 'Android: muy pronto. Una app aparte.'
     },
     issues: {
       kicker: 'Problemas conocidos',
@@ -562,7 +564,7 @@ export const home: Record<Lang, Copy> = {
     support: {
       kicker: 'Apoyo',
       title: 'Es gratis, y sigue siéndolo',
-      text: 'Pixelado Party lo hace una persona y lo prueba en consolas de verdad. Si te gusta, puedes invitarme un café. Sirve para pagar consolas, tarjetas y el tiempo de seguir mejorando los cores.',
+      text: 'Pixelado Party lo hace una persona y se prueba en consolas reales. Los emuladores que lo hacen posible son obra de los autores de melonDS, BananaDS y gpSP. Si te gusta Party, tu apoyo ayuda a conseguir consolas para probar y a dedicarle más tiempo.',
       alt: 'Pixelado Dev: apps de pixel art para que las consolas jueguen juntas. Apóyame en Ko-fi.',
       button: 'Apoyar en Ko-fi',
     },
@@ -581,8 +583,9 @@ export const home: Record<Lang, Copy> = {
       notice: 'Créditos y avisos',
       cores: 'Código de los cores (GPL-3)',
       brand: 'Pixelado Party',
-      brandText: 'Multijugador inalámbrico local, Descarga DS y tu biblioteca, en una app para BananaOS. Una app de Android está en camino.',
+      brandText: 'Multijugador inalámbrico local, Descarga DS y tu biblioteca, en una app para BananaOS. Una app de Android llega muy pronto.',
       privacy: 'Este sitio no usa cookies ni rastreadores. La app funciona en tu red local.',
+      rights: 'Todos los derechos reservados',
     },
   },
 };

@@ -12,7 +12,6 @@ document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((root) => {
   let index = 0;
   let paused = !every || calm.matches;
   let seen = false;
-  let hover = false;
   let timer = 0;
 
   const show = (next: number) => {
@@ -39,7 +38,7 @@ document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((root) => {
   };
   const run = () => {
     window.clearTimeout(timer);
-    const going = !paused && seen && !hover;
+    const going = !paused && seen;
     root.toggleAttribute('data-running', going);
     root.toggleAttribute('data-paused', paused);
     if (toggle) toggle.setAttribute('aria-label', (paused ? toggle.dataset.play : toggle.dataset.pause) ?? '');
@@ -75,8 +74,6 @@ document.querySelectorAll<HTMLElement>('[data-rotator]').forEach((root) => {
   });
   stage?.addEventListener('pointercancel', () => { from = null; });
   if (every) {
-    root.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { hover = true; run(); } });
-    root.addEventListener('pointerleave', () => { hover = false; run(); });
     new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }, { threshold: 0.35 }).observe(root);
   }
   show(0);

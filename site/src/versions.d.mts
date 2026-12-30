@@ -10,3 +10,9 @@ export declare const versions: GuideVersion[];
 export declare const defaultVersion: string;
 /** Installer URL per system; null while it cannot be downloaded yet. */
 export declare const downloads: { bananaos: string | null; muos: string | null };
+
+export declare const repoUrl: string;
+export declare const pinnedReleaseUrl: Record<string, string>;
+export declare function releaseUrlFor(version: string): string;
+export declare const installer012Url: string;
+export declare const zip012Url: string;

@@ -4,7 +4,7 @@ description: Pon Pixelado Party en tu tarjeta, mantenlo al día y quítalo cuand
 ---
 
 Pixelado Party es un programa para **BananaOS**, en las Anbernic **RG DS** y **RG DS Plus**. Es una sola app: los
-cores del emulador vienen dentro, así que no hay nada más que instalar. Una app de Android está en camino: una
+cores del emulador vienen dentro, así que no hay nada más que instalar. Una app de Android llega muy pronto: una
 app aparte, sin descarga todavía.
 
 ## Lo que necesitas
@@ -17,7 +17,7 @@ app aparte, sin descarga todavía.
 
 Este es el camino corto: un archivo y un reinicio.
 
-1. Descarga **Install-Pixelado-Party.sh** y cópialo en `store/tiles` de la carpeta compartida **banana**. Desde una
+1. Descarga [**Install-Pixelado-Party.sh**](https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh) y cópialo en `store/tiles` de la carpeta compartida **banana**. Desde una
    computadora en la misma red, esa carpeta es la que BananaOS comparte.
 2. Reinicia la consola una vez.
 3. Abre **Apps** y ejecuta el instalador. Descomprime la app y deja en su lugar el mosaico de **Pixelado Party**.
@@ -26,7 +26,7 @@ Este es el camino corto: un archivo y un reinicio.
 
 Si prefieres ver qué es lo que queda en la tarjeta:
 
-1. Descarga `pixelado-party-<version>.zip` desde la [última versión](https://github.com/pixeladodev/pixelado-party/releases/latest).
+1. Descarga [`pixelado-party-0.1.2.zip`](https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/pixelado-party-0.1.2.zip) desde la [versión 0.1.2](https://github.com/pixeladodev/pixelado-party/releases/tag/v0.1.2).
 2. Descomprímelo y copia **pixelado-party** en `store/apps`.
 3. Copia **Pixelado Party.sh** en `store/tiles`.
 4. Reinicia una vez y abre **Apps**.

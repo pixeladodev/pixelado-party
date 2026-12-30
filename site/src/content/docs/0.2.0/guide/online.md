@@ -7,8 +7,8 @@ Some DS games have a Wi-Fi mode that plays over the internet: the Nintendo Wi-Fi
 it. Open the game from the library and enter its Wi-Fi mode.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-en.png" alt="The library as a list: open the DS game and enter its Wi-Fi mode" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-list-en-dual.png" alt="The library as a list: open the DS game and enter its Wi-Fi mode" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-online-en.png" alt="DS games with an online mode in the library; Mario Kart DS has the Online tag" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-online-en-dual.png" alt="DS games with an online mode in the library; Mario Kart DS has the Online tag" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
 ## What you need

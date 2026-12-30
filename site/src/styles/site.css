@@ -217,10 +217,9 @@ a.btn--ghost:focus-visible {
   align-items: center;
   gap: 10px;
   color: var(--ink);
-  font-size: 22px;
+  font-size: 24px;   /* a block of the name is a sixteenth: 24 and 16 stay sharp on a 2x screen */
   font-weight: 500;
   text-decoration: none;
-  letter-spacing: 0.02em;
 }
 
 .brand img {
@@ -382,6 +381,21 @@ a.btn--ghost:focus-visible {
 
 .nav-drawer-panel .btn {
   width: 100%;
+}
+
+/* The version switch in the drawer opens in place, full width, instead of as an overlay. */
+.nav-drawer-panel .version-select {
+  width: 100%;
+}
+
+.nav-drawer-panel .version-select summary {
+  display: flex;
+  width: 100%;
+}
+
+.nav-drawer-panel .version-select nav {
+  position: static;
+  margin-top: 4px;
 }
 
 .site-nav .nav-icon {
@@ -1249,11 +1263,6 @@ section:target .section-head h2 {
 }
 
 @media (max-width: 380px) {
-  .brand {
-    font-size: 18px;
-    gap: 6px;
-  }
-
   .site-header .wrap {
     gap: var(--space-2);
   }
@@ -1336,6 +1345,13 @@ section:target .section-head h2 {
 }
 
 /* The logo with its tag and the menu share one row: GitHub stays in the footer. */
+@media (max-width: 480px) {
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+}
+
 @media (max-width: 430px) {
   .brand:has(.soon-tag) ~ .nav-mobile > .nav-github {
     display: none;

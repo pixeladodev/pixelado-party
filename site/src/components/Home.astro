@@ -1,6 +1,6 @@
 ---
 import VideoPlayer from './VideoPlayer.astro';
-import { defaultVersion } from '../versions.mjs';
+import { defaultVersion, releaseUrlFor } from '../versions.mjs';
 import androidIcon from 'pixelarticons/svg/android.svg?raw';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
@@ -12,7 +12,7 @@ interface Props {
 
 const { lang, version = defaultVersion } = Astro.props;
 const t = home[lang];
-const releasesUrl = 'https://github.com/pixeladodev/pixelado-party/releases/latest/';
+const releasesUrl = releaseUrlFor(version);
 
 const guideInstall = lang === 'es' ? `/es/${version}/guide/install/` : `/${version}/guide/install/`;
 const cast = ['nilo', 'lumi', 'tavo', 'kira', 'rufo', 'mina', 'gala', 'pixo'];

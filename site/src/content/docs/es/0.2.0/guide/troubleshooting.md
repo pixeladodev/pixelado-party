@@ -9,8 +9,9 @@ El ping se mide entre consolas, así que incluye tu Wi-Fi. Estas cosas ayudan, p
 
 1. Acerca las consolas al router, y aléjalas de microondas, televisores y metal.
 2. Usa la banda de 5 GHz si tu router la tiene. En una red de 2,4 GHz saturada, todo sufre.
-3. Prueba [Direct Link](/es/0.2.0/guide/direct-link/): saca el router de la ecuación.
-4. Reinicia las dos consolas.
+3. Pasa la sala a su [red propia](/es/0.2.0/guide/party/#red-propia-de-la-sala): las consolas se conectan entre sí, sin el router.
+4. Reinicia las consolas.
+5. Entre dos consolas con BananaOS, también puedes probar [Direct Link](/es/0.2.0/guide/direct-link/), una app aparte.
 
 ## La consola se suspende en mitad de un juego
 
@@ -66,6 +67,11 @@ Ver [Autodescubrimiento DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds) y
 
 Es una regla del juego: una consola que pasa 30 segundos sin tocarse se desconecta. Ver
 [Jugar por internet](/es/0.2.0/guide/online/).
+
+## ¿Se puede jugar en Android?
+
+Todavía no. Una app de Android llegará muy pronto: una app aparte, con su propia descarga cuando esté
+lista. Hoy no hay nada que instalar.
 
 ## Dónde informar
 

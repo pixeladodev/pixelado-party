@@ -25,8 +25,7 @@ Or with the installer:
 
 1. Copy **Install-Pixelado-Party-BananaOS.sh** into `store/tiles` on the shared **banana** folder. From a computer on the
    same network, that folder is the one BananaOS shares.
-2. Reboot the console once.
-3. Open **Apps** and run the installer icon.
+2. Leave **Apps** and open it again, and run the installer icon.
 
 ## muOS: install the .muxapp
 
@@ -40,7 +39,8 @@ No games, BIOS or firmware are included in either package.
 
 Open Settings from the Home screen (the sliders icon, then **A**) and choose **Updates**. The app checks for a new
 release and installs it in place: your profile, settings, box art and saved games stay where they are. They live in the
-`userdata` folder inside the app, and no update or package replaces it.
+`userdata` folder inside the app, and no update or package replaces it. If you update from 0.1.x, the picture in
+Apps stays the old one until the next restart.
 
 ## Uninstall
 

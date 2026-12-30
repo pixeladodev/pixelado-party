@@ -1,7 +1,23 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import PreviewZoom from './PreviewZoom.astro';
+
+const rights = Astro.currentLocale === 'es' || Astro.url.pathname.startsWith('/es/')
+  ? 'Todos los derechos reservados'
+  : 'All rights reserved';
 ---
 
 <Default />
+<p class="guide-rights">© 2026 Pixelado Dev · <a href="https://github.com/pixeladodev/pixelado-party">GitHub</a> · <a href="/licenses/site.txt">{rights}</a></p>
 <PreviewZoom />
+
+<style>
+  .guide-rights {
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  .guide-rights a {
+    color: inherit;
+  }
+</style>

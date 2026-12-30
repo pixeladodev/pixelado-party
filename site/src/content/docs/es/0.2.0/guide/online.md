@@ -7,8 +7,8 @@ Algunos juegos de DS tienen un modo Wi-Fi que juega por internet: la Nintendo Wi
 una sala. Abre el juego desde la biblioteca y entra en su modo Wi-Fi.
 
 <figure class="shot-pair">
-<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-list-es.png" alt="La biblioteca como lista: abre el juego de DS y entra en su modo Wi-Fi" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
-<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-list-es-dual.png" alt="La biblioteca como lista: abre el juego de DS y entra en su modo Wi-Fi" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
+<figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/library-online-es.png" alt="Juegos de DS con modo online en la biblioteca; Mario Kart DS lleva la etiqueta Online" width="720" height="480" loading="lazy"><figcaption>Una pantalla</figcaption></figure>
+<figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/library-online-es-dual.png" alt="Juegos de DS con modo online en la biblioteca; Mario Kart DS lleva la etiqueta Online" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
 ## Lo que necesitas

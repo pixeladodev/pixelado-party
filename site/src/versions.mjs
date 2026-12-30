@@ -22,3 +22,20 @@ export const downloads = {
   bananaos: null,
   muos: null,
 };
+
+export const repoUrl = 'https://github.com/pixeladodev/pixelado-party';
+
+/**
+ * The 0.1.2 release is pinned to its own tag: `releases/latest/download/Install-Pixelado-Party.sh` stops existing
+ * once a newer release ships its installer under another name, so every 0.1.2 download link must name the v0.1.2
+ * assets. A version with no pin follows `releases/latest` (the 0.2.0 landing once it is out).
+ */
+export const pinnedReleaseUrl = {
+  '0.1.2': `${repoUrl}/releases/tag/v0.1.2`,
+};
+
+/** The release page for a version: its pinned tag page, or the latest release. */
+export const releaseUrlFor = (version) => pinnedReleaseUrl[version] ?? `${repoUrl}/releases/latest/`;
+
+export const installer012Url = `${repoUrl}/releases/download/v0.1.2/Install-Pixelado-Party.sh`;
+export const zip012Url = `${repoUrl}/releases/download/v0.1.2/pixelado-party-0.1.2.zip`;

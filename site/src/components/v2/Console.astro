@@ -1,36 +1,39 @@
 ---
-// The app's real captures on the screens of a real console: an RG40XXH for one screen and an RG DS Plus for two, drawn
-// with their own proportions (lib/pixels.ts). Both take the same box, so changing between them never moves the page.
+// The app's real captures on the colour consoles (data/consoles.ts): the sprite behind, its emptied glasses
+// measured in sprite pixels, and a 640x480 slide fitted inside each glass at an exact 4:3 (the hole is shrunk
+// a touch where it is not). `dualModel` picks the two-screen console (the white RG DS in the hero by default);
+// every model takes the same box, so changing between forms or models never moves the page.
 import type { ResolvedShot } from '../../data/beta-home';
-import { BOX, handhelds } from '../../lib/pixels';
-import Handheld from './Handheld.astro';
+import { dualSprites, h40Sprite, type ConsoleSprite, type DualModel, type ScreenHole } from '../../data/consoles';
 
 interface Slide { single?: ResolvedShot; dual?: ResolvedShot }
-interface Props { slides: Slide[]; eager?: boolean }
-const { slides, eager = false } = Astro.props;
+interface Props { slides: Slide[]; eager?: boolean; dualModel?: DualModel }
+const { slides, eager = false, dualModel = 'ds' } = Astro.props;
+const dualSprite = dualSprites[dualModel];
 const loading = (i: number) => (eager && i === 0 ? 'eager' : 'lazy');
-const place = ([x, y, w, h]: [number, number, number, number]) =>
-  `left:${(x / BOX.width) * 100}%;top:${(y / BOX.height) * 100}%;width:${(w / BOX.width) * 100}%;height:${(h / BOX.height) * 100}%`;
-const { h40, dsPlus } = handhelds;
-// The RG40XXH is wide and low: only its own part of the box, larger.
-const wide = { x: 0, y: 120, width: 480, height: 288 };
-const placeWide = ([x, y, w, h]: [number, number, number, number]) =>
-  `left:${(x / wide.width) * 100}%;top:${((y - wide.y) / wide.height) * 100}%;width:${(w / wide.width) * 100}%;height:${(h / wide.height) * 100}%`;
+// The largest exact-4:3 rectangle inside a measured hole, centred: where a slide goes.
+const fit43 = (hole: ScreenHole) => {
+  const width = Math.floor(Math.min(hole.width, (hole.height * 4) / 3) / 4) * 4;
+  const height = (width / 4) * 3;
+  return { x: hole.x + Math.round((hole.width - width) / 2), y: hole.y + Math.round((hole.height - height) / 2), width, height };
+};
+const place = (sprite: ConsoleSprite, rect: ScreenHole) =>
+  `left:${(rect.x / sprite.width) * 100}%;top:${(rect.y / sprite.height) * 100}%;width:${(rect.width / sprite.width) * 100}%;height:${(rect.height / sprite.height) * 100}%`;
 ---
 
 <div class="dev-box">
   <div class="dev dev--single">
-    <svg class="handheld" viewBox={`${wide.x} ${wide.y} ${wide.width} ${wide.height}`} shape-rendering="crispEdges" aria-hidden="true"><Handheld device={h40} /></svg>
-    <div class="dev-screen" style={placeWide(h40.screens[0])}>
+    <img class="dev-sprite" src={h40Sprite.src} alt="" width={h40Sprite.width} height={h40Sprite.height} loading={loading(0)} fetchpriority={eager ? 'high' : undefined} />
+    <div class="dev-screen" style={place(h40Sprite, fit43(h40Sprite.screens[0]))}>
       {slides.map((s, i) => s.single && (
         <img class:list={['dev-slide', { 'is-on': i === 0 }]} data-index={i} src={s.single.src} alt={s.single.alt} width="640" height="480" loading={loading(i)} />
       ))}
     </div>
   </div>
-  <div class="dev dev--dual">
-    <svg class="handheld" viewBox={`0 0 ${BOX.width} ${BOX.height}`} shape-rendering="crispEdges" aria-hidden="true"><Handheld device={dsPlus} /></svg>
+  <div class="dev dev--dual" style={`aspect-ratio:${dualSprite.width}/${dualSprite.height}`}>
+    <img class="dev-sprite" src={dualSprite.src} alt="" width={dualSprite.width} height={dualSprite.height} loading={loading(0)} fetchpriority={eager ? 'high' : undefined} />
     {['top', 'bottom'].map((half, n) => (
-      <div class={`dev-screen dev-screen--${half}`} style={place(dsPlus.screens[n])} aria-hidden={half === 'bottom' ? 'true' : undefined}>
+      <div class={`dev-screen dev-screen--${half}`} style={place(dualSprite, fit43(dualSprite.screens[n]))} aria-hidden={half === 'bottom' ? 'true' : undefined}>
         {slides.map((s, i) => s.dual && (
           <img class:list={['dev-slide', { 'is-on': i === 0 }]} data-index={i} src={s.dual.src} alt={half === 'top' ? s.dual.alt : ''} width="640" height="960" loading={loading(i)} />
         ))}

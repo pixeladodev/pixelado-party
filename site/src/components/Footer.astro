@@ -1,6 +1,6 @@
 ---
 import BrandName from './BrandName.astro';
-import { defaultVersion, versions } from '../versions.mjs';
+import { defaultVersion, releaseUrlFor, versions } from '../versions.mjs';
 import { betaHome } from '../data/beta-home';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
@@ -15,7 +15,7 @@ const t = home[lang].footer;
 const p = (path: string) => (lang === 'es' ? `/es/${version}${path}` : `/${version}${path}`);
 const guideHref = lang === 'es' ? `/es/${version}/guide/` : `/${version}/guide/`;
 const repo = 'https://github.com/pixeladodev/pixelado-party';
-const releaseUrl = `${repo}/releases/latest/`;
+const releaseUrl = releaseUrlFor(version);
 const isBeta = versions.find((v) => v.id === version)?.beta === true;
 const brandText = isBeta ? betaHome[lang].footerText : t.brandText;
 ---
@@ -55,7 +55,7 @@ const brandText = isBeta ? betaHome[lang].footerText : t.brandText;
       </nav>
     </div>
     <p class="footer-legal">
-      {t.privacy} · <span class="nowrap">© 2026 Pixelado Dev</span>
+      {t.privacy} · <span class="nowrap">© 2026 Pixelado Dev</span> · <a class="nowrap" href="/licenses/site.txt">{t.rights}</a>
     </p>
     <p class="footer-legal footer-credit">
       Icons: <a href="https://github.com/halfmage/pixelarticons">Pixelarticons</a>

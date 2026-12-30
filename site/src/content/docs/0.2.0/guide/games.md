@@ -65,7 +65,7 @@ system on again to see them.
 In a room, each console chooses its own game. The first pick sets the system for the whole room:
 
 1. Choose your game in the library. The room shows who is ready and who is still choosing.
-2. When everyone is ready, the host presses **Start**.
+2. When everyone is ready, the host chooses **Start** on the screen and presses **A**.
 
 If somebody has not picked yet, the room tells you who the app is waiting for. Nobody is left out silently.
 

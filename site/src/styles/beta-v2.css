@@ -14,11 +14,12 @@ html[data-screens='dual'] .v2 [data-kind='single'] { display: none; }
 .v2-icon .when-paused, [data-paused] .v2-icon .when-running { display: none; }
 [data-paused] .v2-icon .when-paused { display: block; }
 
-/* ---------- the consoles: every one is drawn in the same box (lib/pixels.ts) ---------- */
+/* ---------- the consoles: colour sprites (data/consoles.ts) in the same box for both forms ---------- */
 .dev-box { position: relative; width: 100%; aspect-ratio: 480 / 490; }
 .dev { position: absolute; }
-.dev--single { inset: 0; margin: auto; width: 100%; aspect-ratio: 480 / 288; }
-.dev--dual { inset: 0; margin: auto; height: 100%; aspect-ratio: 480 / 540; }
+.dev--single { inset: 0; margin: auto; width: 100%; aspect-ratio: 816 / 416; }
+.dev--dual { inset: 0; margin: auto; height: 100%; /* aspect-ratio comes from the chosen model (Console.astro) */ }
+.dev-sprite { display: block; width: 100%; height: 100%; }
 html:not([data-screens='dual']) .dev--dual,
 html[data-screens='dual'] .dev--single { display: none; }
 .dev { animation: open 320ms steps(6) both; transform-origin: 50% 46%; }
@@ -33,7 +34,7 @@ html[data-screens='dual'] .dev--single { display: none; }
 .handheld .key .face { fill: var(--night-700); }
 .handheld .cap .face { fill: var(--night-800); }
 .handheld .dots .edge { fill: var(--night-600); }
-.dev-screen { position: absolute; overflow: hidden; background: var(--night-950); box-shadow: 0 0 0 4px var(--night-950), 0 0 0 6px var(--night-600); }
+.dev-screen { position: absolute; overflow: hidden; background: var(--night-900); }
 
 .dev-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 240ms steps(4); }
 .dev-slide.is-on { opacity: 1; pointer-events: auto; }
@@ -43,6 +44,9 @@ html[data-screens='dual'] .dev--single { display: none; }
 @keyframes open { from { transform: scaleY(0.9); } to { transform: none; } }
 
 /* ---------- hero ---------- */
+/* The one-screen console keeps clear of the name beside it; the friends stand below the two sticks, never on them. */
+.v2-hero-console .dev--single { width: 94%; }
+.v2-hero-console { padding-bottom: 60px; }
 .v2.beta .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-8); align-items: center; }
 .v2 .btn--ghost .nav-icon svg { fill: currentColor; }
 .v2-hero-stage { display: grid; justify-items: center; gap: var(--space-3); min-width: 0; }
@@ -59,8 +63,8 @@ html[data-screens='dual'] .dev--single { display: none; }
 .v2-hero-pick .beta-screens-switch { margin: 0; }
 .v2-hero-consoles { margin: 0; color: var(--ink-muted); font-size: 16px; }
 /* the RG40XXH is low, in the middle of the box: they stand at its foot */
-html:not([data-screens='dual']) .v2-buddy { bottom: 5%; }
-html:not([data-screens='dual']) .v2-buddy:is(.v2-buddy--1, .v2-buddy--2) { bottom: 2%; }
+html:not([data-screens='dual']) .v2-buddy { bottom: calc(5% + 60px); }
+html:not([data-screens='dual']) .v2-buddy:is(.v2-buddy--1, .v2-buddy--2) { bottom: calc(2% + 60px); }
 @keyframes hop { 0% { transform: none; } 45% { transform: translateY(-22px); } 100% { transform: none; } }
 @keyframes idle { 0% { transform: none; } 100% { transform: translateY(-4px); } }
 
@@ -111,7 +115,7 @@ html:not([data-screens='dual']) .v2-buddy:is(.v2-buddy--1, .v2-buddy--2) { botto
 .v2-step-text span { font-size: 17px; }
 .v2-step-bar { position: absolute; inset: auto 0 0; height: 4px; overflow: hidden; }
 .v2-step-bar i { display: block; width: 100%; height: 100%; background: var(--accent-light); transform: translateX(-101%); }
-[data-running] .is-on .v2-step-bar i { animation: fill 4.5s steps(30) both; }
+[data-running] .is-on .v2-step-bar i { animation: fill 2s steps(30) both; }
 @keyframes fill { to { transform: none; } }
 .v2-how-toggle { position: absolute; left: var(--space-3); bottom: var(--space-3); }
 
@@ -222,6 +226,19 @@ html[data-screens='dual'] .v2 [data-stylus-field], .v2 .controls[data-chosen='gb
 .v2-good details { border-top: 2px solid var(--night-700); }
 .v2-good p { margin: 0 0 var(--space-4); color: var(--ink-muted); font-size: 17px; }
 
+/* ---------- every console, on one floor ---------- */
+.v2-lineup .section-head { margin-inline: auto; text-align: center; }
+.v2-lineup ul { display: flex; align-items: flex-end; gap: clamp(16px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.v2-lineup li { flex: var(--w) 1 0; min-width: 0; display: grid; justify-items: center; }
+.v2-lineup-console { display: block; width: 100%; height: auto; }
+.v2-lineup-name { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-3); width: 100%; min-height: 96px; margin-top: var(--space-4); padding-top: var(--space-4); }
+/* the floor runs under the whole row, gaps included */
+.v2-lineup-name::before { content: ''; position: absolute; inset: 0 calc(clamp(16px, 3vw, 40px) / -2) auto; border-top: 4px dashed var(--night-600); }
+.v2-lineup-name img { width: 44px; height: auto; image-rendering: pixelated; flex: none; }
+.v2-lineup-name > span { display: grid; white-space: nowrap; }
+.v2-lineup-name strong { font-weight: 500; }
+.v2-lineup-name span span { color: var(--ink-muted); font-size: 16px; }
+
 /* ---------- larger screens ---------- */
 /* the consoles take the room a wide screen has, past the page's column, and never more than the window's height leaves
    for them under the tabs (the box is a little taller than wide) */
@@ -238,6 +255,11 @@ html[data-screens='dual'] .v2 [data-stylus-field], .v2 .controls[data-chosen='gb
   .v2-buddy { width: 56px; }
 }
 @media (max-width: 899px) {
+  /* two rows of two, still at one scale */
+  .v2-lineup ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-4); }
+  .v2-lineup li { align-self: end; }
+  .v2-lineup-console { width: calc(var(--w) / 888 * 100%); }
+  .v2-lineup-name { flex-direction: column; gap: var(--space-2); text-align: center; }
   .v2.beta .hero .wrap, .v2-how, .v2-features, .v2 .controls-stage { grid-template-columns: minmax(0, 1fr); }
   .v2-hero-console { width: min(100%, 560px); }
   .v2-features-stage { width: min(100%, 580px); margin-inline: auto; }

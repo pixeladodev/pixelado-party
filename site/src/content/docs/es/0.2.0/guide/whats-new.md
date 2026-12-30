@@ -32,7 +32,7 @@ Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
 
 ## Jugar sin una sala
 
-- **Jugar por internet**, en pruebas: algunos juegos de DS. Ver [Jugar por internet](/es/0.2.0/guide/online/).
+- **Jugar por internet**: funciona a través de Wiimmfi; algunos juegos siguen en pruebas. Ver [Jugar por internet](/es/0.2.0/guide/online/).
 
 ## La biblioteca
 

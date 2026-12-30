@@ -32,7 +32,7 @@ See [Create or join a room](/0.2.0/guide/party/).
 
 ## Playing with no room
 
-- **Play online**, in testing: some DS games over the internet. See [Play online](/0.2.0/guide/online/).
+- **Play online**: works, through Wiimmfi; a few games are still being tested. See [Play online](/0.2.0/guide/online/).
 - **Autodiscovery**: consoles open the same DS or GBA game in any order and find each other on the same Wi-Fi, with no
   room; they agree which one is the host. The new **GBA Autodiscovery** joins GBA games with link play as if by a
   cable. See [Nintendo DS](/0.2.0/guide/nds/#ds-autodiscovery) and [Game Boy Advance](/0.2.0/guide/gba/#gba-autodiscovery).

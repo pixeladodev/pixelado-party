@@ -49,7 +49,7 @@ update and the installer do the same thing.
 
 ## Does it run on Android?
 
-Not yet. An Android app is on the way: a separate app for phones, with its own download when it is ready. Nothing
+Not yet. An Android app is coming very soon: a separate app for phones, with its own download when it is ready. Nothing
 to install today.
 
 ## Where to report

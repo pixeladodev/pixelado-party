@@ -1,14 +1,14 @@
 # Pixelado Party
 
 <p align="center">
-  <img src="assets/brand/logo.png" width="160" height="144" alt="Pixelado Party logo: Tavo, Lumi, Kira and Nilo in a ring, each with their own gamepad, round a party star"><br>
+  <img src="assets/brand/logo.png" width="160" height="144" alt="Pixelado Party logo: a pixel gamepad for two under confetti, half blue and half yellow, orange and pink"><br>
   <b>Play together on your handhelds: local wireless multiplayer, DS Download Play and your library, in one app.</b>
 </p>
 
 <p align="center">
   <a href="https://party.pixelado.dev"><b>Website and guide</b></a> ·
-  <a href="https://github.com/pixeladodev/pixelado-party/releases/latest/download/Install-Pixelado-Party.sh"><b>Download the installer</b></a> ·
-  <a href="https://github.com/pixeladodev/pixelado-party/releases/latest">Latest release</a> ·
+  <a href="https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh"><b>Download the installer</b></a> ·
+  <a href="https://github.com/pixeladodev/pixelado-party/releases/tag/v0.1.2">0.1.2 release</a> ·
   <a href="https://ko-fi.com/pixeladodev">Support on Ko-fi</a>
 </p>
 
@@ -102,10 +102,10 @@ Hosting opens the Party: you are P1, and friends on the network see it. A guest 
 ## Get it on your card
 
 **Option A — one installer file:** download
-**[Install-Pixelado-Party.sh](https://github.com/pixeladodev/pixelado-party/releases/latest/download/Install-Pixelado-Party.sh)**, copy it into **store/tiles** on the
+**[Install-Pixelado-Party.sh](https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh)**, copy it into **store/tiles** on the
 shared **banana** folder, reboot once, open **Apps** and run it.
 
-**Option B — the zip:** from the [latest release](https://github.com/pixeladodev/pixelado-party/releases/latest), unpack `pixelado-party-<version>.zip`, copy
+**Option B — the zip:** from the [0.1.2 release](https://github.com/pixeladodev/pixelado-party/releases/tag/v0.1.2), unpack [`pixelado-party-0.1.2.zip`](https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/pixelado-party-0.1.2.zip), copy
 **pixelado-party** into **store/apps** and **Pixelado Party.sh** into **store/tiles**, then reboot once and open
 **Apps**. More steps in `INSTALL.txt`, inside the zip.
 
@@ -127,6 +127,8 @@ Pixelado's design system, built on a renderer that follows **BananaOS**'s own (M
 **Pixelado Dev** — built with AI-assisted development and tested on real hardware. The app is free and closed
 source: it is licensed to you under the [EULA](EULA.md); [NOTICE](NOTICE) lists the credits, the trademarks and the
 permission to redistribute the unmodified official releases.
+
+The website (`site/` and `assets/`) is public to read, not free to reuse: all rights reserved, see [site/LICENSE](site/LICENSE).
 
 ## Support
 

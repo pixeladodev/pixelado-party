@@ -10,6 +10,7 @@ export interface BetaV2Copy {
   needs: string;
   install: { pick: string; file: string; closed: string; also: Partial<Record<'muos' | 'bananaos', string>> };
   good: string;
+  lineup: { title: string; lede: string; on: string };
 }
 
 export const betaV2: Record<Lang, BetaV2Copy> = {
@@ -35,6 +36,7 @@ export const betaV2: Record<Lang, BetaV2Copy> = {
       also: { bananaos: 'Or from the console: open the BananaOS Store, look for Pixelado Party and install it.' },
     },
     good: 'Good to know',
+    lineup: { title: 'One room, many consoles', lede: 'They all play together, whichever system they run.', on: 'with' },
   },
   es: {
     hero: {
@@ -58,5 +60,6 @@ export const betaV2: Record<Lang, BetaV2Copy> = {
       also: { bananaos: 'O desde la consola: abre la Store de BananaOS, busca Pixelado Party e instálala.' },
     },
     good: 'Lo que debes saber',
+    lineup: { title: 'Una sala, muchas consolas', lede: 'Todas juegan juntas, tengan el sistema que tengan.', on: 'con' },
   },
 };

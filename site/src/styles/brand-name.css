@@ -1,17 +1,17 @@
-/* The logo «PIXELADO PARTY» (components/BrandName.astro). The shadow grows with the text: a pixel for every 16. */
+/* The logo «PIXELADO PARTY» (components/BrandName.astro), in Pixelado Block: a block is a sixteenth of the size. */
 .brand-name {
-  --s: max(1px, round(0.0625em, 1px));
-  font-family: var(--font-name);
-  font-weight: 500;
+  font-family: 'Pixelado Block', var(--font-name);
+  font-weight: 400;
+  letter-spacing: 0;
   white-space: nowrap;
 }
-.brand-name .bn-px, .brand-name .bn-party > span { color: var(--c); text-shadow: var(--s) var(--s) 0 var(--d); }
-.brand-name .bn-px { --c: #eef3ff; --d: #3a5296; }
-.brand-name .bn-p { --c: #4c8dff; --d: #1d3f8f; }
-.brand-name .bn-a { --c: #5fe08c; --d: #1f7a47; }
-.brand-name .bn-r { --c: #ff8b3d; --d: #9c4a12; }
-.brand-name .bn-t { --c: #ffc846; --d: #a06e0c; }
-.brand-name .bn-y { --c: #9a7bff; --d: #4b34a8; }
+.brand-name .bn-px, .brand-name .bn-party > span { color: var(--c); }
+.brand-name .bn-px { --c: #eaf0ff; }
+.brand-name .bn-p { --c: #ffc846; }
+.brand-name .bn-a { --c: #ff8b3d; }
+.brand-name .bn-r { --c: #ff6fb5; }
+.brand-name .bn-t { --c: #5fe08c; }
+.brand-name .bn-y { --c: #45d4ff; }
 
 /* Beside the logo while a version is not out (components/SoonTag.astro). */
 .soon-tag {
