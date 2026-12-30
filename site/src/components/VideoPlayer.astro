@@ -8,9 +8,14 @@ interface Props {
   /** A presentation video id: builds the watch and youtube-nocookie embed URLs from this one id.
    *  An empty string draws nothing (the caller hides the whole section while there is no video yet). */
   videoId?: string;
+  /** The poster's path in assets/images, without its size: <poster>-640x360.jpg and <poster>-1280x720.jpg. */
+  poster?: string;
 }
 
-const { video, videoId } = Astro.props;
+const { video, videoId, poster } = Astro.props;
+const image = `/assets/images/${poster ?? 'party-taxi-poster'}`;
+const sizes = poster ? ['640x360', '1280x720'] : ['640x360', '1280x720', '1920x1080'];
+const srcset = sizes.map((size) => `${image}-${size}.jpg ${size.split('x')[0]}w`).join(', ');
 const hide = videoId === '';
 const watchUrl = videoId ? `https://youtu.be/${videoId}` : video.watchUrl;
 const embedSrc = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : video.embedSrc;
@@ -27,8 +32,8 @@ const embedSrc = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` :
     <div class="video-stage">
       <img
         class="video-poster"
-        src="/assets/images/party-taxi-poster-1280x720.jpg"
-        srcset="/assets/images/party-taxi-poster-640x360.jpg 640w, /assets/images/party-taxi-poster-1280x720.jpg 1280w, /assets/images/party-taxi-poster-1920x1080.jpg 1920w"
+        src={`${image}-1280x720.jpg`}
+        srcset={srcset}
         sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 924px) calc(100vw - 44px), 876px"
         width="1280"
         height="720"

@@ -1,11 +1,11 @@
 // Every string of the beta landing (BetaHome.astro), in both languages. UI names are the app's own.
-import type { Lang } from './home';
+import { home, type Copy, type Lang } from './home';
 
 /**
  * The one place for the 0.2.0 presentation video's YouTube id. While it is empty, the landing draws no video
  * section at all. Set it when the video is public; the player then loads from youtube-nocookie.com on click.
  */
-export const presentationVideoId = '';
+export const presentationVideoId = 'LzygW0NULyY';
 
 /**
  * A capture in assets/images/guide/<version>/, without the language suffix. Every capture exists in a single-screen
@@ -75,8 +75,8 @@ export interface BetaCopy {
     /** Label under a capture that exists only in the two-screen form. */
     dualOnly: string;
   };
-  /** Around the player: the video itself is still the 0.1.2 one, in data/home.ts. */
-  video: { title: string; lede: string };
+  /** The presentation video: the section's words and the player's (the id is presentationVideoId). */
+  video: { title: string; lede: string; player: Copy['video'] };
   how: { kicker: string; title: string; lede: string; steps: Array<{ label: string; title: string; text: string; shot: Shot }> };
   features: { kicker: string; title: string; lede: string; items: Feature[] };
   modes: {
@@ -139,7 +139,16 @@ export const betaHome: Record<Lang, BetaCopy> = {
     },
     video: {
       title: 'See it in action',
-      lede: 'Pixelado Party 0.2.0 on real consoles, with several consoles in one room.',
+      lede: 'What is new in 0.2.0, in one minute of pixel art.',
+      player: {
+        ...home.en.video,
+        playLabel: 'Play the video: Pixelado Party 0.2, 1 minute 4 seconds',
+        posterAlt: 'Pixelado Party 0.2, out now',
+        duration: '1:04',
+        caption: 'All the games in the video are invented.',
+        youtubeLink: 'Watch on YouTube',
+        iframeTitle: 'Pixelado Party 0.2: the presentation video',
+      },
     },
     how: {
       kicker: 'How it works',
@@ -396,7 +405,16 @@ export const betaHome: Record<Lang, BetaCopy> = {
     },
     video: {
       title: 'Míralo en acción',
-      lede: 'Pixelado Party 0.2.0 en consolas reales, con varias consolas en una sala.',
+      lede: 'Lo nuevo de la 0.2.0, en un minuto de pixel art.',
+      player: {
+        ...home.es.video,
+        playLabel: 'Reproducir el video: Pixelado Party 0.2, 1 minuto y 4 segundos',
+        posterAlt: 'Pixelado Party 0.2, ya disponible',
+        duration: '1:04',
+        caption: 'Todos los juegos del video son inventados.',
+        youtubeLink: 'Ver en YouTube',
+        iframeTitle: 'Pixelado Party 0.2: el video de presentación',
+      },
     },
     how: {
       kicker: 'Cómo funciona',

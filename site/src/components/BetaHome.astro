@@ -48,7 +48,6 @@ const lineup = [
   { file: 'rg-ds-cyan', width: 832, height: 872, name: 'RG DS', system: 'BananaOS', buddy: 'kira' },
   { file: 'rg40xxh', width: 816, height: 416, name: 'RG40XXH', system: 'muOS', buddy: 'tavo' },
 ];
-const video = home[lang].video;
 const base = lang === 'es' ? `/es/${version}` : `/${version}`;
 const guide = `${base}/guide/`;
 
@@ -137,7 +136,7 @@ const versionsOf = (f: (typeof features)[number]) =>
           <h2>{t.video.title}</h2>
           <p>{t.video.lede}</p>
         </div>
-        <VideoPlayer video={video} videoId={presentationVideoId} />
+        <VideoPlayer video={t.video.player} videoId={presentationVideoId} poster={`party-02-poster-${lang}`} />
       </div>
     </section>
   )}
