@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://party.pixelado.dev"><b>Website, guide and downloads → party.pixelado.dev</b></a><br>
-  <sub>Install steps · Requirements · FAQ · Full tour</sub>
+  <sub>Install steps · Requirements · FAQ</sub>
 </p>
 
 <p align="center">
@@ -28,22 +28,22 @@ separate programs that come in the package). It runs on **BananaOS** (Anbernic *
 
 ## Tour
 
-The full tour, screen by screen, and the guide are at **[party.pixelado.dev](https://party.pixelado.dev)**.
+The guide and more screenshots are at **[party.pixelado.dev](https://party.pixelado.dev)**.
 
 ### BananaOS · two screens
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="33%">
-      <img src="assets/images/guide/0.2.0/room-net-own-en-dual.png" width="220" alt="A Party on its own network on two screens, with the yellow Own network chip and Advance Wars: Days of Ruin chosen"><br>
+      <img src="assets/images/guide/0.2.0/room-net-own-en-dual.png" width="300" alt="A Party on its own network on two screens, with the yellow Own network chip and Advance Wars: Days of Ruin chosen"><br>
       <sub><b>Party on its own network</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/images/guide/0.2.0/library-en-dual.png" width="220" alt="The library on two screens, with Advance Wars focused, its Link cable badge and its box art on the top screen"><br>
+      <img src="assets/images/guide/0.2.0/library-en-dual.png" width="300" alt="The library on two screens, with Advance Wars focused, its Link cable badge and its box art on the top screen"><br>
       <sub><b>The library</b></sub>
     </td>
     <td align="center" width="33%">
-      <img src="assets/images/guide/0.2.0/game-menu-party-en-dual.png" width="220" alt="The in-game menu on two screens, with resume, volume, brightness, HUD and NDS emulation"><br>
+      <img src="assets/images/guide/0.2.0/game-menu-party-en-dual.png" width="300" alt="The in-game menu on two screens, with resume, volume, brightness, HUD and NDS emulation"><br>
       <sub><b>In-game menu</b></sub>
     </td>
   </tr>
@@ -51,14 +51,14 @@ The full tour, screen by screen, and the guide are at **[party.pixelado.dev](htt
 
 ### muOS · one screen
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="50%">
-      <img src="assets/images/guide/0.2.0/room-net-own-en.png" width="380" alt="A Party on its own network on a single screen, with the yellow Own network chip and Advance Wars: Days of Ruin chosen"><br>
+      <img src="assets/images/guide/0.2.0/room-net-own-en.png" width="460" alt="A Party on its own network on a single screen, with the yellow Own network chip and Advance Wars: Days of Ruin chosen"><br>
       <sub><b>Party on its own network</b></sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/images/guide/0.2.0/library-party-en.png" width="380" alt="The library on a single screen, with Jump Ultimate Stars focused"><br>
+      <img src="assets/images/guide/0.2.0/library-party-en.png" width="460" alt="The library on a single screen, with Jump Ultimate Stars focused"><br>
       <sub><b>The library</b></sub>
     </td>
   </tr>
