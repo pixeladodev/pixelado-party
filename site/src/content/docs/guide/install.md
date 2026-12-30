@@ -29,6 +29,8 @@ Or with the installer:
 
 ## muOS: install the .muxapp
 
+Tested on **muOS 2606 Andromeda**. Not yet tested on **muOS 2612 Supernova**.
+
 1. Copy the [**pixelado-party-0.2.0-muOS.muxapp**](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/pixelado-party-0.2.0-muOS.muxapp) file into **ARCHIVE** on the SD card.
 2. Open **Archive Manager** on the console and install it.
 3. Open the app from the Apps shelf.

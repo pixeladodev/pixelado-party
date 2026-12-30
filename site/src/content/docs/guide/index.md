@@ -7,11 +7,11 @@ Pixelado Party turns two or more handhelds on the same Wi-Fi into one room. This
 guide is for the BananaOS and muOS apps.
 
 :::tip[New here?]
-Start with [Install and update](/0.2.0/guide/install/), then [Create or join a room](/0.2.0/guide/party/).
+Start with [Install and update](/guide/install/), then [Create or join a room](/guide/party/).
 :::
 
 :::note[What changed]
-See [What's new in 0.2.0](/0.2.0/guide/whats-new/) for the changes from 0.1.2.
+See [What's new in 0.2.0](/guide/whats-new/) for the changes from 0.1.2.
 :::
 
 ## Four ways to play
@@ -21,12 +21,12 @@ See [What's new in 0.2.0](/0.2.0/guide/whats-new/) for the changes from 0.1.2.
 - **DS Autodiscovery**: two DS games find each other on the same Wi-Fi, with no room. It needs the DS game's own
   multiplayer mode. Each console opens the same game in any order and enters its multiplayer mode; they find each
   other, and the consoles agree which one is the host. Choose it for a quick DS game at home. See
-  [Nintendo DS](/0.2.0/guide/nds/#ds-autodiscovery).
+  [Nintendo DS](/guide/nds/#ds-autodiscovery).
 - **GBA Autodiscovery**: two or more consoles on the same Wi-Fi with the same GBA game that has link play are joined
   as if by a cable, with no room. Opening the menu in one does not stop the other. Choose it for a quick GBA game at
-  home. See [Game Boy Advance](/0.2.0/guide/gba/#gba-autodiscovery).
+  home. See [Game Boy Advance](/guide/gba/#gba-autodiscovery).
 - **Internet**: the Nintendo Wi-Fi Connection mode of a DS game, with no room. It needs Wi-Fi with internet. Choose it
-  to play with someone far away. See [Play online](/0.2.0/guide/online/).
+  to play with someone far away. See [Play online](/guide/online/).
 
 <figure class="shot-pair">
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/home-en.png" alt="The new Home: a four-seat room open, with four players and Bomberman Land Touch! 2 chosen" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
@@ -35,20 +35,20 @@ See [What's new in 0.2.0](/0.2.0/guide/whats-new/) for the changes from 0.1.2.
 
 ## Get started
 
-- [Install and update](/0.2.0/guide/install/): the Store, the installer, updates and uninstalling.
-- [Create or join a room](/0.2.0/guide/party/): the room, the 4-digit code, the ping colours and the room's own network.
-- [Choose a game](/0.2.0/guide/games/): the library, search, filters and who picks what.
+- [Install and update](/guide/install/): the Store, the installer, updates and uninstalling.
+- [Create or join a room](/guide/party/): the room, the 4-digit code, the ping colours and the room's own network.
+- [Choose a game](/guide/games/): the library, search, filters and who picks what.
 
 ## Playing together
 
-- [Nintendo DS](/0.2.0/guide/nds/): Multi-card, DS Download Play, screens and buttons.
-- [Game Boy Advance](/0.2.0/guide/gba/): link play over the local network, with a room or with **GBA Autodiscovery**.
-- [The in-game menu](/0.2.0/guide/menu/): pause and sound, load and save states, volume, screens and the way out.
-- [Play online](/0.2.0/guide/online/): DS games over the internet, with no room.
+- [Nintendo DS](/guide/nds/): Multi-card, DS Download Play, screens and buttons.
+- [Game Boy Advance](/guide/gba/): link play over the local network, with a room or with **GBA Autodiscovery**.
+- [The in-game menu](/guide/menu/): pause and sound, load and save states, volume, screens and the way out.
+- [Play online](/guide/online/): DS games over the internet, with no room.
 
 ## The app
 
-- [Your profile](/0.2.0/guide/profile/): nickname, colour, character and your P number.
-- [Box art](/0.2.0/guide/covers/): download the covers and delete the ones Party saved.
-- [Direct Link](/0.2.0/guide/direct-link/): a direct link with no router in the middle.
-- [Problems and FAQ](/0.2.0/guide/troubleshooting/): high ping, missing games, rooms that do not appear.
+- [Your profile](/guide/profile/): nickname, colour, character and your P number.
+- [Box art](/guide/covers/): download the covers and delete the ones Party saved.
+- [Direct Link](/guide/direct-link/): a direct link with no router in the middle.
+- [Problems and FAQ](/guide/troubleshooting/): high ping, missing games, rooms that do not appear.

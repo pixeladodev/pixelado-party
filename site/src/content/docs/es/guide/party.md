@@ -6,7 +6,7 @@ description: "Crea una sala en tu consola, invita a hasta tres amigos y mantén 
 En una **sala** juegan juntas varias consolas. Una consola la crea; las demás se unen. Pueden entrar hasta cuatro
 consolas en una sala, u ocho si activas **Salas de hasta 8**, que es experimental, en **Ajustes > Salas**. Las consolas se encuentran y se unen en la misma Wi-Fi. Después, la sala puede pasar a su propia red (ver más abajo).
 
-Para jugar por internet, sin sala, mira [Jugar por internet](/es/0.2.0/guide/online/).
+Para jugar por internet, sin sala, mira [Jugar por internet](/es/guide/online/).
 
 ## Crear una sala
 
@@ -105,7 +105,7 @@ volver cuando quiera. Se cambia sin ningún juego en marcha.
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-net-back-es-dual.png" alt="El mismo aviso en la pantalla de abajo" width="640" height="960" loading="lazy"><figcaption>Dos pantallas (RG DS)</figcaption></figure>
 </figure>
 
-Si el chip dice **Direct Link**, solo informa: ese enlace lo lleva [otra app](/es/0.2.0/guide/direct-link/).
+Si el chip dice **Direct Link**, solo informa: ese enlace lo lleva [otra app](/es/guide/direct-link/).
 
 ## Sin router
 

@@ -1,10 +1,11 @@
 ---
-// Starlight's page title, with a notice above it on the pages of a beta version. On the 0.2.0 guide pages
+// Starlight's page title, with a notice above it on the pages of a beta version, and the Direct Link notice
+// while the current release is 0.2.0. On the 0.2.x guide pages
 // that carry captures, the compact one-screen / two-screen switch sits under the title, inside the content:
 // it shares the choice stored on the landing (see StarlightHead).
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { getCollection } from 'astro:content';
-import { defaultVersion } from '../versions.mjs';
+import { currentRelease, defaultVersion } from '../versions.mjs';
 import { counterpartId, hrefOfId, isBeta, versionOfId } from '../lib/versions.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -33,12 +34,32 @@ const t = isEs
     };
 // The raw markdown is in the entry body: a page with captures pairs them in .shot-pair figures.
 const hasCaptures = ((entry as { body?: string }).body ?? '').includes('shot-pair');
-const showScreens = version === '0.2.0' && hasCaptures;
+const showScreens = version === '0.2.x' && hasCaptures;
+// The Direct Link notice belongs to the 0.2.0 release only: it disappears when `currentRelease` moves on.
+const showDirectLinkNotice =
+  currentRelease === '0.2.0' && version === '0.2.x' && (entry.id === 'guide/direct-link' || entry.id === 'es/guide/direct-link');
 ---
 
 {beta && (
   <aside class="beta-notice">
     <p>{t.text} <a href={href}>{t.link}</a>.</p>
+  </aside>
+)}
+{showDirectLinkNotice && (
+  <aside class="guide-banner" role="note">
+    {isEs ? (
+      <p>
+        <strong>Direct Link no está funcionando ahora.</strong> Nos han reportado que Direct Link ha dejado de funcionar en la
+        0.2. Todavía no lo hemos podido probar porque no tenemos dos consolas a mano; lo resolveremos en un par de semanas.
+        Mientras tanto, usa la <a href="/es/guide/party/#red-propia-de-la-sala">red propia de la sala</a> que ya trae la 0.2.
+      </p>
+    ) : (
+      <p>
+        <strong>Direct Link is not working right now.</strong> We have received reports that Direct Link has stopped working in
+        0.2. We haven't been able to test it yet because we don't have two consoles at hand; we will fix it in a couple of
+        weeks. In the meantime, use the <a href="/guide/party/#the-rooms-own-network">room's own network</a> built into 0.2.
+      </p>
+    )}
   </aside>
 )}
 <Default />
@@ -117,6 +138,30 @@ const showScreens = version === '0.2.0' && hasCaptures;
   .beta-notice a {
     color: var(--sl-color-orange-high);
     font-weight: 600;
+  }
+
+  .guide-banner {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--sl-color-orange);
+    background: var(--sl-color-orange-low);
+    color: var(--sl-color-white);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .guide-banner p {
+    margin: 0;
+  }
+
+  .guide-banner strong {
+    color: var(--sl-color-orange-high);
+  }
+
+  .guide-banner a {
+    color: var(--sl-color-orange-high);
+    font-weight: 600;
+    text-underline-offset: 3px;
   }
 
   /* The compact switch under the title, in the guide's own colours. */

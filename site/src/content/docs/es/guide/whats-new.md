@@ -28,19 +28,19 @@ Lo que la 0.1.2 ya hacía, como los favoritos, el orden o proponer un juego, sig
 - **Código**: eliges los 4 dígitos al crear la sala. Antes los inventaba la app.
 - **Las salas son opcionales**: apágalas en **Ajustes > Salas** y sus secciones salen de las pantallas. La app queda solo como tu biblioteca.
 
-Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
+Ver [Crear o unirse a una sala](/es/guide/party/).
 
 ## Jugar sin una sala
 
-- **Jugar por internet**: funciona a través de Wiimmfi; algunos juegos siguen en pruebas. Ver [Jugar por internet](/es/0.2.0/guide/online/).
+- **Jugar por internet**: funciona a través de Wiimmfi; algunos juegos siguen en pruebas. Ver [Jugar por internet](/es/guide/online/).
 
 ## La biblioteca
 
 - **Buscar**, con teclado en pantalla y tus búsquedas recientes.
 - **Filtros** por lo que la sala puede jugar, por favoritos y por tipo de multijugador.
 - **Etiquetas**: cada tipo de multijugador tiene su color, y hay una nueva para Online.
-  Ver [Juegos](/es/0.2.0/guide/games/#etiquetas-de-online).
-- **Carátulas**: descárgalas desde la app y borra las que guardó Party. Ver [Carátulas](/es/0.2.0/guide/covers/).
+  Ver [Juegos](/es/guide/games/#etiquetas-de-online).
+- **Carátulas**: descárgalas desde la app y borra las que guardó Party. Ver [Carátulas](/es/guide/covers/).
 
 ## Emulación
 
@@ -48,11 +48,11 @@ Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
 - **HUD**: reemplaza al contador de FPS, en NDS y GBA.
 - **Resolución 3D** a 1x o 2x en NDS. En muOS, **Automático** usa 2x a solas y 1x en sala.
 - **Autodescubrimiento GBA**: dos consolas con el mismo juego de GBA se enlazan solas en la misma Wi-Fi, sin sala. El
-  **Autodescubrimiento DS** ya no pide que un jugador abra el juego antes. Ver [Game Boy Advance](/es/0.2.0/guide/gba/#autodescubrimiento-gba).
+  **Autodescubrimiento DS** ya no pide que un jugador abra el juego antes. Ver [Game Boy Advance](/es/guide/gba/#autodescubrimiento-gba).
 - **Estados guardados** en NDS y GBA: **Cargar estado** y **Guardar estado** en el menú del juego, con 8 espacios y la imagen
-  de cada momento. No salen en una sala. Ver [El menú del juego](/es/0.2.0/guide/menu/).
+  de cada momento. No salen en una sala. Ver [El menú del juego](/es/guide/menu/).
 - **Enlace de GBA como con cable**: más juegos se conectan en una sala, como **Four Swords**. Algunos todavía pueden ir lentos o no
-  enlazarse. Ver [Game Boy Advance](/es/0.2.0/guide/gba/).
+  enlazarse. Ver [Game Boy Advance](/es/guide/gba/).
 - **Aviso al enlazarse**: sin una sala, el juego de DS te dice con quién te enlazaste. Si alguien cierra y vuelve a abrir el juego, se
   enlazan otra vez.
 - **En dos pantallas**, un juego de GBA va arriba y Party muestra tu sala y tus datos abajo.
@@ -73,5 +73,5 @@ Ver [Crear o unirse a una sala](/es/0.2.0/guide/party/).
 
 ## muOS
 
-Pixelado Party funciona en la **RG34XXSP** y la **RG40XXH** con muOS, y pueden unirse a la misma sala que una RG DS.
-Ver [Instalar y actualizar](/es/0.2.0/guide/install/).
+Pixelado Party funciona en la **RG34XXSP** y la **RG40XXH** con muOS (probado en **muOS 2606 Andromeda**; todavía no se ha probado en **muOS 2612 Supernova**), y pueden unirse a la misma sala que una RG DS.
+Ver [Instalar y actualizar](/es/guide/install/).

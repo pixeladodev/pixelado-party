@@ -9,9 +9,9 @@ El ping se mide entre consolas, así que incluye tu Wi-Fi. Estas cosas ayudan, p
 
 1. Acerca las consolas al router, y aléjalas de microondas, televisores y metal.
 2. Usa la banda de 5 GHz si tu router la tiene. En una red de 2,4 GHz saturada, todo sufre.
-3. Pasa la sala a su [red propia](/es/0.2.0/guide/party/#red-propia-de-la-sala): las consolas se conectan entre sí, sin el router.
+3. Pasa la sala a su [red propia](/es/guide/party/#red-propia-de-la-sala): las consolas se conectan entre sí, sin el router.
 4. Reinicia las consolas.
-5. Entre dos consolas con BananaOS, también puedes probar [Direct Link](/es/0.2.0/guide/direct-link/), una app aparte.
+5. Entre dos consolas con BananaOS, también puedes probar [Direct Link](/es/guide/direct-link/), una app aparte.
 
 ## La consola se suspende en mitad de un juego
 
@@ -38,8 +38,8 @@ demás juegan, toca un botón de vez en cuando, o déjala conectada y despierta.
 - Todas tienen el mismo juego y la misma versión de Pixelado Party.
 - Ninguna está en una sala.
 
-Ver [Autodescubrimiento DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds) y
-[Autodescubrimiento GBA](/es/0.2.0/guide/gba/#autodescubrimiento-gba).
+Ver [Autodescubrimiento DS](/es/guide/nds/#autodescubrimiento-ds) y
+[Autodescubrimiento GBA](/es/guide/gba/#autodescubrimiento-gba).
 
 ## La sala no aparece en la otra consola
 
@@ -61,12 +61,12 @@ Ver [Autodescubrimiento DS](/es/0.2.0/guide/nds/#autodescubrimiento-ds) y
 - Compara el código de amigo de 12 cifras de cada consola, cifra a cifra. Un solo número distinto y nunca se van a
   encontrar. Regístralo otra vez si cambió.
 - Los dos jugadores deben conectarse para que el amigo quede confirmado.
-- Agrega a la otra persona como amiga: es la forma que hemos probado. Regional y Mundial, en Mario Kart DS, están sin comprobar. Ver [Jugar por internet](/es/0.2.0/guide/online/).
+- Agrega a la otra persona como amiga: es la forma que hemos probado. Regional y Mundial, en Mario Kart DS, están sin comprobar. Ver [Jugar por internet](/es/guide/online/).
 
 ## Me desconecta a los 30 segundos
 
 Es una regla del juego: una consola que pasa 30 segundos sin tocarse se desconecta. Ver
-[Jugar por internet](/es/0.2.0/guide/online/).
+[Jugar por internet](/es/guide/online/).
 
 ## ¿Se puede jugar en Android?
 

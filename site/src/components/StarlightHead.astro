@@ -1,14 +1,16 @@
 ---
-// Starlight's <head>, with the screen layout choice applied before the first paint on the 0.2.0 guide only:
+// Starlight's <head>, with the screen layout choice applied before the first paint on the 0.2.x guide only:
 // its captures come in single / two-screen pairs (.shot-pair in starlight.css), and the pair follows the
 // choice stored on the landing (or `?screens=dual`). The 0.1.2 guide keeps showing everything as before.
 import Default from '@astrojs/starlight/components/Head.astro';
 import { screensInitScript } from '../lib/screens.mjs';
 import { versionOfId } from '../lib/versions.mjs';
+import { fontPreloads } from '../lib/fontPreloads';
 
 const { entry } = Astro.locals.starlightRoute;
-const followsScreens = versionOfId(entry.id) === '0.2.0';
+const followsScreens = versionOfId(entry.id) === '0.2.x';
 ---
 
+{fontPreloads.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 <Default {...Astro.props}><slot /></Default>
 {followsScreens && <script is:inline set:html={screensInitScript} />}

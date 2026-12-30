@@ -35,7 +35,7 @@ que tu código de amigo se mantiene entre sesiones. Puede cambiar si borras los 
 
 ## Amigos
 
-La biblioteca marca los juegos de DS con la etiqueta **Online**: azul celeste cuando Wiimmfi los admite, naranja cuando están en pruebas allí. Solo Mario Kart DS se ha probado con Party. Ver [Juegos](/es/0.2.0/guide/games/#etiquetas-de-online).
+La biblioteca marca los juegos de DS con la etiqueta **Online**: azul celeste cuando Wiimmfi los admite, naranja cuando están en pruebas allí. Solo Mario Kart DS se ha probado con Party. Ver [Juegos](/es/guide/games/#etiquetas-de-online).
 
 1. Cada jugador registra el código de amigo de 12 cifras del otro.
 2. Las dos consolas se conectan. El amigo queda confirmado cuando ambos se han conectado.
@@ -58,10 +58,10 @@ Mario Kart DS: una carrera completa entre una RG DS y una RG34XXSP, agregadas co
 
 :::caution[En Mario Kart DS, 30 segundos sin tocar la consola te desconectan]
 Es una regla del juego por internet, no de Party, y también cuenta con el menú de Party abierto. Es la desventaja frente al
-multijugador local: en una [sala](/es/0.2.0/guide/party/) puedes parar sin que el juego te eche.
+multijugador local: en una [sala](/es/guide/party/) puedes parar sin que el juego te eche.
 :::
 
 ## Ver también
 
-- [Nintendo DS](/es/0.2.0/guide/nds/)
-- [Problemas y preguntas](/es/0.2.0/guide/troubleshooting/)
+- [Nintendo DS](/es/guide/nds/)
+- [Problemas y preguntas](/es/guide/troubleshooting/)

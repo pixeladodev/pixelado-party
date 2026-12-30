@@ -1,5 +1,5 @@
 ---
-// The landing of the 0.2.0 version, in eight parts: what it is (with the app on a console), the video, how a room comes together,
+// The landing of the current 0.2.x line, in eight parts: what it is (with the app on a console), the video, how a room comes together,
 // the three ways to play, the features, the buttons, how to install and the support. The visitor chooses one or two
 // screens once (<html data-screens>), and nothing changes height with that choice.
 // Strings: data/beta-home.ts and data/beta-v2.ts; installer URLs: versions.mjs.
@@ -19,7 +19,7 @@ import pauseIcon from 'pixelarticons/svg/pause.svg?raw';
 import playIcon from 'pixelarticons/svg/play.svg?raw';
 import slidersIcon from 'pixelarticons/svg/sliders.svg?raw';
 import usersIcon from 'pixelarticons/svg/users.svg?raw';
-import { downloads } from '../versions.mjs';
+import { currentRelease, defaultVersion, downloads } from '../versions.mjs';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
 import { betaHome, presentationVideoId, type Feature, type Shot } from '../data/beta-home';
@@ -48,7 +48,8 @@ const lineup = [
   { file: 'rg-ds-cyan', width: 832, height: 872, name: 'RG DS', system: 'BananaOS', buddy: 'kira' },
   { file: 'rg40xxh', width: 816, height: 416, name: 'RG40XXH', system: 'muOS', buddy: 'tavo' },
 ];
-const base = lang === 'es' ? `/es/${version}` : `/${version}`;
+const versionPrefix = version === defaultVersion ? '' : `/${version}`;
+const base = lang === 'es' ? `/es${versionPrefix}` : versionPrefix;
 const guide = `${base}/guide/`;
 
 const installers = {
@@ -56,8 +57,8 @@ const installers = {
   muos: { label: t.hero.installMuos, url: downloads.muos },
 };
 const slide = (single: Shot, dual: Shot = single) => ({
-  single: shotForms(single, lang, version, true).find((form) => form.kind === 'single'),
-  dual: shotForms(dual, lang, version, true).find((form) => form.kind === 'dual'),
+  single: shotForms(single, lang, currentRelease, true).find((form) => form.kind === 'single'),
+  dual: shotForms(dual, lang, currentRelease, true).find((form) => form.kind === 'dual'),
 });
 
 // The hero shows the app itself: the room, the library, a room ready to start and the menu in a game.

@@ -1,18 +1,24 @@
-// The guide's versions. Each one has its own folder and permanent URLs: /0.1.2/guide/... and /0.2.0/guide/...
-// To launch a version, set its `beta` to false and `defaultVersion` to its id. Nothing else changes: the old
-// /guide/ URLs redirect to the default version, and the landing page follows it.
+// The guide's lines. The current line lives unversioned in src/content/docs/guide/ and is copied to its versioned
+// canonical URLs (/0.2.x/guide/... and /es/0.2.x/guide/...) at build time; old versions keep their own folder and
+// permanent URLs (0.1.2/guide/... and es/0.1.2/guide/...). The landing pages follow the same rule: / and /es/ show the
+// current line, and /0.2.x/ and /es/0.2.x/ are the same page by version.
+// To launch a patch (0.2.1), update the guide copy, `currentRelease`, the downloads and the landing texts: the 0.2.x
+// URLs keep working. To launch a new line (0.3.x), freeze the current guide into 0.2.x/ and make the new one default.
 
 /** Newest first: the order of the version selector. */
 export const versions = [
-  { id: '0.2.0', label: '0.2.0', beta: false },
+  { id: '0.2.x', label: '0.2.x', beta: false },
   { id: '0.1.2', label: '0.1.2', beta: false },
 ];
 
-export const defaultVersion = '0.2.0';
+export const defaultVersion = '0.2.x';
+
+/** The release the default line ships today: its download assets and capture set live under this version. */
+export const currentRelease = '0.2.0';
 
 /**
- * Where the 0.2.0 installers are downloaded from: the v0.2.0 release assets. While a value is null, its
- * "Install" button shows as disabled.
+ * Where the installers are downloaded from: the current release assets. While a value is null, its "Install"
+ * button shows as disabled.
  * @type {{ bananaos: string | null, muos: string | null }}
  */
 export const downloads = {
@@ -25,10 +31,9 @@ export const repoUrl = 'https://github.com/pixeladodev/pixelado-party';
 /**
  * The 0.1.2 release is pinned to its own tag: `releases/latest/download/Install-Pixelado-Party.sh` stops existing
  * once a newer release ships its installer under another name, so every 0.1.2 download link must name the v0.1.2
- * assets. A version with no pin follows `releases/latest` (the 0.2.0 landing once it is out).
+ * assets. A line with no pin (0.2.x) follows `releases/latest`.
  */
 export const pinnedReleaseUrl = {
-  '0.2.0': `${repoUrl}/releases/tag/v0.2.0`,
   '0.1.2': `${repoUrl}/releases/tag/v0.1.2`,
 };
 

@@ -15,10 +15,14 @@ interface Props {
 }
 
 const { lang, version = defaultVersion } = Astro.props;
-const p = (path: string) => (lang === 'es' ? `/es/${version}${path}` : `/${version}${path}`);
-const landing = (v: string) => (lang === 'es' ? `/es/${v}/` : `/${v}/`);
+// The current line lives at unversioned URLs (/, /es/, /guide/...); old versions keep their prefix.
+const versionPrefix = (v: string) => (v === defaultVersion ? '' : `/${v}`);
+const p = (path: string) => (lang === 'es' ? `/es${versionPrefix(version)}${path}` : `${versionPrefix(version)}${path}`);
+const landing = (v: string) => (lang === 'es' ? `/es${versionPrefix(v)}/` : `${versionPrefix(v)}/`);
+const enHref = `${versionPrefix(version)}/`;
+const esHref = `/es${versionPrefix(version)}/`;
 const isBeta = versions.find((v) => v.id === version)?.beta === true;
-const is020 = version === '0.2.0';
+const is020 = version === '0.2.x';
 
 const labels =
   lang === 'es'
@@ -98,8 +102,8 @@ const versionLinks = versions.map((v) => ({
       </a>
       <VersionSwitch options={versionLinks} label={labels.version} compact />
       <span class="lang-switch" role="group" aria-label={labels.language}>
-        <a href={lang === 'en' ? `/${version}/` : `/${version}/`} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
-        <a href={`/es/${version}/`} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
+        <a href={enHref} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
+        <a href={esHref} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
       </span>
       {!closed && (
         <a class="btn btn--small" href={is020 ? p('/#install') : releasesHref}>
@@ -123,8 +127,8 @@ const versionLinks = versions.map((v) => ({
           </a>
           <VersionSwitch options={versionLinks} label={labels.version} />
           <span class="lang-switch" role="group" aria-label={labels.language}>
-            <a href={`/${version}/`} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
-            <a href={`/es/${version}/`} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
+            <a href={enHref} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en">EN</a>
+            <a href={esHref} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es">ES</a>
           </span>
           {!closed && (
             <a class="btn btn--small" href={is020 ? p('/#install') : releasesHref}>

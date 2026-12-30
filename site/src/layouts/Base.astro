@@ -10,6 +10,7 @@ import type { Lang } from '../data/home';
 import { defaultVersion } from '../versions.mjs';
 import { screensInitScript } from '../lib/screens.mjs';
 import { dsSprite, h40Sprite } from '../data/consoles';
+import { fontPreloads } from '../lib/fontPreloads';
 
 interface Props {
   lang: Lang;
@@ -37,6 +38,7 @@ const ogAlt =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {fontPreloads.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -48,9 +50,9 @@ const ogAlt =
     {screens && <link rel="preload" as="image" href={dsSprite.src} fetchpriority="high" />}
     {screens && <link rel="preload" as="image" href={h40Sprite.src} fetchpriority="high" />}
 
-    <link rel="alternate" hreflang="en" href={`${site}/`} />
-    <link rel="alternate" hreflang="es" href={`${site}/es/`} />
-    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <link rel="alternate" hreflang="en" href={`${site}/${version}/`} />
+    <link rel="alternate" hreflang="es" href={`${site}/es/${version}/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/${version}/`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pixelado Party" />

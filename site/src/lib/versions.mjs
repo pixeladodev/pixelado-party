@@ -1,7 +1,8 @@
-// Helpers for the versioned guide. Routes are Starlight entry ids: "0.1.2/guide/install", "es/0.2.0/guide/".
+// Helpers for the versioned guide. Routes are Starlight entry ids: "guide/install" and "es/guide/install" for the
+// current line, "0.1.2/guide/install" and "es/0.1.2/guide/install" for an old version.
 import { defaultVersion, versions } from '../versions.mjs';
 
-const VERSION_SEGMENT = /(^|\/)(\d+\.\d+\.\d+)\//;
+const VERSION_SEGMENT = /(^|\/)(\d+\.\d+\.(?:\d+|x))\//;
 
 /** The version an entry id belongs to, or the default version for pages outside the guide (404). */
 export function versionOfId(id) {
@@ -15,15 +16,18 @@ export function isBeta(version) {
 }
 
 /**
- * The entry id of the same page in another version. When that page does not exist there, the guide's index
- * of that version is returned.
+ * The entry id of the same page in another version. The default version has no version segment in its ids. When
+ * that page does not exist there, the guide's index of that version is returned.
  */
 export function counterpartId(id, targetVersion, existingIds) {
-  const from = versionOfId(id);
-  const swapped = id.replace(VERSION_SEGMENT, `$1${targetVersion}/`);
-  if (existingIds.has(swapped)) return swapped;
   const langPrefix = id.startsWith('es/') ? 'es/' : '';
-  return `${langPrefix}${targetVersion}/guide`;
+  let rest = id.slice(langPrefix.length);
+  const match = /^(\d+\.\d+\.(?:\d+|x))\//.exec(rest);
+  if (match) rest = rest.slice(match[0].length);
+  const versionPrefix = targetVersion === defaultVersion ? '' : `${targetVersion}/`;
+  const swapped = `${langPrefix}${versionPrefix}${rest}`;
+  if (existingIds.has(swapped)) return swapped;
+  return `${langPrefix}${versionPrefix}guide`;
 }
 
 /** The URL of an entry id: Starlight's ids map to paths with a trailing slash. */

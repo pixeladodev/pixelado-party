@@ -1,16 +1,17 @@
 /* Geist Pixel (SIL OFL), through Fontsource: self-hosted at build time, no third-party requests. */
 @import '../../node_modules/@fontsource/geist-pixel/latin-400.css';
 
-/* Pixelify Sans (SIL OFL), from pixelado-brand/fonts: the app's own typeface. 400 is its lightest weight. */
+/* Pixelify Sans (SIL OFL), from pixelado-brand/fonts: the app's own typeface. 400 is its lightest weight.
+   The WOFF2 files are lossless compressions of the brand's TTF originals (fontTools, flavor=woff2). */
 @font-face {
   font-family: 'Pixelify Sans';
-  src: url('../fonts/PixelifySans-Regular.ttf') format('truetype');
+  src: url('../fonts/PixelifySans-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Pixelify Sans';
-  src: url('../fonts/PixelifySans-Medium.ttf') format('truetype');
+  src: url('../fonts/PixelifySans-Medium.woff2') format('woff2');
   font-weight: 500 700;
   font-display: swap;
 }
@@ -18,7 +19,7 @@
 /* Pixelado Block 0.1, our own letters, from pixelado-brand/type: only for the name. Sharp at multiples of 16 px. */
 @font-face {
   font-family: 'Pixelado Block';
-  src: url('../fonts/PixeladoBlock.ttf') format('truetype');
+  src: url('../fonts/PixeladoBlock.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }

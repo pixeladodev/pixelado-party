@@ -87,8 +87,8 @@ La sala avisa si los juegos no van a conectar:
 La insignia del juego dice lo que admite:
 
 - **Multi-card** (verde): cada consola tiene su propia copia. Es lo habitual y lo más fluido.
-- **DS Download Play** (rosa): una sola copia; las demás la descargan del anfitrión. Beta; mira [Nintendo DS](/es/0.2.0/guide/nds/).
-- **Enlace** (verde): un juego de GBA con juego en enlace. Mira [Game Boy Advance](/es/0.2.0/guide/gba/).
+- **DS Download Play** (rosa): una sola copia; las demás la descargan del anfitrión. Beta; mira [Nintendo DS](/es/guide/nds/).
+- **Enlace** (verde): un juego de GBA con juego en enlace. Mira [Game Boy Advance](/es/guide/gba/).
 
 ## Etiquetas de online
 
@@ -102,4 +102,4 @@ La etiqueta dice que el juego está listado, no que funcione con Party: solo Mar
 ## Juegos que no aparecen
 
 La biblioteca lee las carpetas de juegos de la tarjeta. Si falta un juego, comprueba que la carpeta es la correcta y que el
-archivo termina en `.nds` o `.gba`. Un juego sin carátula aparece igualmente, con sus iniciales. Para añadir una, mira [Carátulas](/es/0.2.0/guide/covers/).
+archivo termina en `.nds` o `.gba`. Un juego sin carátula aparece igualmente, con sus iniciales. Para añadir una, mira [Carátulas](/es/guide/covers/).

@@ -28,22 +28,22 @@ What 0.1.2 already did, such as favorites, the sort order or suggesting a game, 
 - **Code**: you choose the 4 digits when you host. Before, the app made them up.
 - **Rooms are optional**: turn them off in **Settings > Rooms** and their sections leave the screens. The app is then just your library.
 
-See [Create or join a room](/0.2.0/guide/party/).
+See [Create or join a room](/guide/party/).
 
 ## Playing with no room
 
-- **Play online**: works, through Wiimmfi; a few games are still being tested. See [Play online](/0.2.0/guide/online/).
+- **Play online**: works, through Wiimmfi; a few games are still being tested. See [Play online](/guide/online/).
 - **Autodiscovery**: consoles open the same DS or GBA game in any order and find each other on the same Wi-Fi, with no
   room; they agree which one is the host. The new **GBA Autodiscovery** joins GBA games with link play as if by a
-  cable. See [Nintendo DS](/0.2.0/guide/nds/#ds-autodiscovery) and [Game Boy Advance](/0.2.0/guide/gba/#gba-autodiscovery).
+  cable. See [Nintendo DS](/guide/nds/#ds-autodiscovery) and [Game Boy Advance](/guide/gba/#gba-autodiscovery).
 
 ## The library
 
 - **Search** with an on-screen keyboard and your recent searches.
 - **Filters** by what the room can play, by favorites and by type of multiplayer.
 - **Labels**: each kind of multiplayer has its own color, and there is a new one for Online.
-  See [Games](/0.2.0/guide/games/#online-labels).
-- **Box art**: download it from the app, and delete what Party saved. See [Box art](/0.2.0/guide/covers/).
+  See [Games](/guide/games/#online-labels).
+- **Box art**: download it from the app, and delete what Party saved. See [Box art](/guide/covers/).
 
 ## Emulation
 
@@ -51,7 +51,7 @@ See [Create or join a room](/0.2.0/guide/party/).
 - **HUD**: it replaces the FPS counter, for NDS and GBA.
 - **3D resolution** at 1x or 2x for NDS. On muOS, **Automatic** uses 2x alone and 1x in a room.
 - **GBA link as if by cable**: more games connect in a room, such as **Four Swords**. Some can still be slow or fail to link. See
-  [Game Boy Advance](/0.2.0/guide/gba/).
+  [Game Boy Advance](/guide/gba/).
 - **Link notice**: with no room, a DS game tells you who you linked with. If someone closes the game and opens it again, you link once
   more.
 - **On two screens**, a GBA game plays above and Party shows your room and your details below.
@@ -63,7 +63,7 @@ See [Create or join a room](/0.2.0/guide/party/).
   Hold the **Swap screens** button and use the D-pad to move the small screen or resize the split. Your layout is remembered.
 - **Save states**: NDS and GBA have **Load state** and **Save state** in the in-game menu, with 8 slots and a picture
   of each moment. They are not shown in a room, and while online they are disabled. See
-  [The in-game menu](/0.2.0/guide/menu/).
+  [The in-game menu](/guide/menu/).
 
 ## The app
 
@@ -75,5 +75,5 @@ See [Create or join a room](/0.2.0/guide/party/).
 
 ## muOS
 
-Pixelado Party runs on the **RG34XXSP** and the **RG40XXH** with muOS, and they can join the same room as an RG DS.
-See [Install and update](/0.2.0/guide/install/).
+Pixelado Party runs on the **RG34XXSP** and the **RG40XXH** with muOS (tested on **muOS 2606 Andromeda**; not yet tested on **muOS 2612 Supernova**), and they can join the same room as an RG DS.
+See [Install and update](/guide/install/).

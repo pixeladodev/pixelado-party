@@ -8,7 +8,7 @@ import { defaultVersion, versions } from './src/versions.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-// The pages of each guide version, in sidebar order. A version lists only the pages it has: 0.2.0 adds the cover
+// The pages of each guide version, in sidebar order. A version lists only the pages it has: 0.2.x adds the cover
 // art page and drops the eight-player page until it is decided for that release.
 const pages = {
   '0.1.2': {
@@ -29,7 +29,7 @@ const pages = {
       ['Problems and FAQ', 'Problemas y preguntas', 'troubleshooting'],
     ],
   },
-  '0.2.0': {
+  '0.2.x': {
     start: [
       ["What's new in 0.2.0", 'Novedades de la 0.2.0', 'whats-new'],
       ['Install and update', 'Instalar y actualizar', 'install'],
@@ -51,10 +51,11 @@ const pages = {
   },
 };
 
+const slugFor = (version, page) => (version === defaultVersion ? page : `${version}/${page}`);
 const item = (version, [label, es, slug]) => ({
   label,
   translations: { es },
-  slug: `${version}/guide/${slug}`,
+  slug: slugFor(version, `guide/${slug}`),
 });
 
 const group = (label, es, items) => ({ label, translations: { es }, items });
@@ -65,7 +66,7 @@ const sidebarFor = (version) => {
   return {
     label: version,
     items: [
-      { label: 'Guide', translations: { es: 'Guía' }, slug: `${version}/guide` },
+      { label: 'Guide', translations: { es: 'Guía' }, slug: slugFor(version, 'guide') },
       group('Get started', 'Primeros pasos', p.start.map((page) => item(version, page))),
       group('Playing together', 'Jugar juntos', p.playing.map((page) => item(version, page))),
       group('The app', 'La app', p.app.map((page) => item(version, page))),
@@ -73,26 +74,35 @@ const sidebarFor = (version) => {
   };
 };
 
-// The URLs without a version (/guide/...) go to the default version: they are kept so old links still work.
-// Astro needs every destination page, so the redirects are listed from the default version's files.
-const guideRedirects = (lang) => {
-  const dir = join(here, 'src/content/docs', lang, defaultVersion, 'guide');
-  const from = lang === '' ? '' : `/${lang}`;
-  const to = lang === '' ? '' : `/${lang}`;
-  const pages = readdirSync(dir)
+// The current line lives unversioned in src/content/docs/guide/ (see src/versions.mjs); old links that name the
+// previous release redirect to its canonical versioned URLs. Astro needs every destination page, so the redirects
+// are listed from the current guide's files.
+const guidePageNames = (lang) => {
+  const dir = join(here, 'src/content/docs', lang, 'guide');
+  return readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
     .map((f) => f.replace(/\.md$/, ''))
-    .map((name) => (name === 'index' ? '' : `/${name}`));
-  const redirects = {
-    [`${from}/guide`]: `${to}/${defaultVersion}/guide/`,
-  };
-  for (const page of pages) {
-    if (page) redirects[`${from}/guide${page}`] = `${to}/${defaultVersion}/guide${page}/`;
+    .map((name) => (name === 'index' ? '' : `/${name}`))
+    .filter(Boolean);
+};
+
+const legacyGuideRedirects = () => {
+  const redirects = {};
+  for (const lang of ['', 'es']) {
+    const prefix = lang === '' ? '' : `/${lang}`;
+    redirects[`${prefix}/0.2.0/guide`] = `${prefix}/0.2.x/guide/`;
+    for (const page of guidePageNames(lang)) {
+      redirects[`${prefix}/0.2.0/guide${page}`] = `${prefix}/0.2.x/guide${page}/`;
+    }
   }
   return redirects;
 };
 
-const redirects = { ...guideRedirects(''), ...guideRedirects('es') };
+const redirects = {
+  '/0.2.0/': '/0.2.x/',
+  '/es/0.2.0/': '/es/0.2.x/',
+  ...legacyGuideRedirects(),
+};
 
 export default defineConfig({
   site: 'https://party.pixelado.dev',

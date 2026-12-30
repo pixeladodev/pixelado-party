@@ -34,7 +34,7 @@ identity, so your friend code stays the same between sessions. It can change if 
 
 ## Friends
 
-The library marks DS games with an **Online** label: light blue when Wiimmfi admits them, orange when they are in testing there. Only Mario Kart DS has been tested with Party. See [Games](/0.2.0/guide/games/#online-labels).
+The library marks DS games with an **Online** label: light blue when Wiimmfi admits them, orange when they are in testing there. Only Mario Kart DS has been tested with Party. See [Games](/guide/games/#online-labels).
 
 1. Each player registers the other's 12-digit friend code.
 2. The two consoles connect. A friend is confirmed when both have connected.
@@ -57,10 +57,10 @@ with Mario Kart DS: a full race between an RG DS and an RG34XXSP, added as frien
 
 :::caution[In Mario Kart DS, 30 seconds without touching the console disconnect you]
 It is a rule of the game's online mode, not of Party, and it also counts with Party's menu open. It is the drawback compared
-with local multiplayer: in a [room](/0.2.0/guide/party/) you can stop without the game dropping you.
+with local multiplayer: in a [room](/guide/party/) you can stop without the game dropping you.
 :::
 
 ## See also
 
-- [Nintendo DS](/0.2.0/guide/nds/)
-- [Problems and FAQ](/0.2.0/guide/troubleshooting/)
+- [Nintendo DS](/guide/nds/)
+- [Problems and FAQ](/guide/troubleshooting/)

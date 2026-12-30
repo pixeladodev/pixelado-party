@@ -87,8 +87,8 @@ The room warns you if the games will not connect:
 The badge on the game tells you what it supports:
 
 - **Multi-card** (green): every console runs its own copy. This is the default and the smoothest option.
-- **DS Download Play** (pink): one card, the others download the game from the host. Beta; see [Nintendo DS](/0.2.0/guide/nds/).
-- **Link** (green): a GBA game with link play. See [Game Boy Advance](/0.2.0/guide/gba/).
+- **DS Download Play** (pink): one card, the others download the game from the host. Beta; see [Nintendo DS](/guide/nds/).
+- **Link** (green): a GBA game with link play. See [Game Boy Advance](/guide/gba/).
 
 ## Online labels
 
@@ -102,4 +102,4 @@ A label says the game is listed, not that it works with Party: only Mario Kart D
 ## Games that do not appear
 
 The library reads the ROM folders on the card. If a game is missing, check that the folder is right and that the file
-ends in `.nds` or `.gba`. A game with no cover still appears, with its initials. To add a cover, see [Box art](/0.2.0/guide/covers/).
+ends in `.nds` or `.gba`. A game with no cover still appears, with its initials. To add a cover, see [Box art](/guide/covers/).

@@ -105,7 +105,7 @@ It is not only Pokémon: here the host plays Bomberman Land Touch! 2 and a guest
 
 ## If a game does not connect
 
-- Make sure every console runs the same game or a compatible version ([different versions](/0.2.0/guide/nds/#different-versions-of-the-same-game)).
+- Make sure every console runs the same game or a compatible version ([different versions](/guide/nds/#different-versions-of-the-same-game)).
 - In the game, open its wireless menu (usually **Multiplayer**, **Wireless** or **Download Play**) after the room
   is already up.
 - Give it a few seconds: DS games search for a link for a moment before giving up.
@@ -133,4 +133,4 @@ If you do not find each other, close the game on every console and try again.
 Turn it on or off in **Settings > Emulation > NDS**. It is a local link between consoles on your own network: not online
 play, and it does not create a room.
 
-For play over the internet, without a room, see [Play online](/0.2.0/guide/online/).
+For play over the internet, without a room, see [Play online](/guide/online/).

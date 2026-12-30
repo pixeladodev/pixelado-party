@@ -6,7 +6,7 @@ description: "Create a room on your console, invite up to three friends, and kee
 In a **room**, several consoles play together. One console hosts it; the others join. Up to four consoles can be in one
 room, or eight if you turn on **Rooms of up to 8**, which is experimental, in **Settings > Rooms**. The consoles find each other and join on the same Wi-Fi. The room can then move to its own network, as the section below explains.
 
-For play over the internet, with no room, see [Play online](/0.2.0/guide/online/).
+For play over the internet, with no room, see [Play online](/guide/online/).
 
 ## Create a room
 
@@ -105,7 +105,7 @@ and go back at any time. It changes with no game running.
 <figure class="shot shot--dual"><img src="/assets/images/guide/0.2.0/room-net-back-en-dual.png" alt="The same notice on the bottom screen" width="640" height="960" loading="lazy"><figcaption>Dual screen (RG DS)</figcaption></figure>
 </figure>
 
-If the chip says **Direct Link**, it only informs: that link belongs to [another app](/0.2.0/guide/direct-link/).
+If the chip says **Direct Link**, it only informs: that link belongs to [another app](/guide/direct-link/).
 
 ## Without a router
 

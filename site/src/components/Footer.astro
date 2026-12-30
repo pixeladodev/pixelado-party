@@ -12,11 +12,12 @@ interface Props {
 
 const { lang, version = defaultVersion } = Astro.props;
 const t = home[lang].footer;
-const p = (path: string) => (lang === 'es' ? `/es/${version}${path}` : `/${version}${path}`);
-const guideHref = lang === 'es' ? `/es/${version}/guide/` : `/${version}/guide/`;
+const versionPrefix = version === defaultVersion ? '' : `/${version}`;
+const p = (path: string) => (lang === 'es' ? `/es${versionPrefix}${path}` : `${versionPrefix}${path}`);
+const guideHref = lang === 'es' ? `/es${versionPrefix}/guide/` : `${versionPrefix}/guide/`;
 const repo = 'https://github.com/pixeladodev/pixelado-party';
 const releaseUrl = releaseUrlFor(version);
-const brandText = version === '0.2.0' ? betaHome[lang].footerText : t.brandText;
+const brandText = version === '0.2.x' ? betaHome[lang].footerText : t.brandText;
 ---
 
 <footer class="site-footer">

@@ -111,7 +111,7 @@ No es solo Pokémon: aquí el anfitrión juega Bomberman Land Touch! 2 y un invi
 
 ## Si un juego no conecta
 
-- Asegúrate de que todas las consolas tienen el mismo juego o una versión compatible ([versiones distintas](/es/0.2.0/guide/nds/#versiones-distintas-del-mismo-juego)).
+- Asegúrate de que todas las consolas tienen el mismo juego o una versión compatible ([versiones distintas](/es/guide/nds/#versiones-distintas-del-mismo-juego)).
 - En el juego, abre su menú inalámbrico (normalmente **Multijugador**, **Inalámbrico** o **Download Play**) cuando la sala ya esté en marcha.
 - Dale unos segundos: los juegos de DS buscan un enlace un momento antes de rendirse.
 
@@ -134,4 +134,4 @@ Si no se encuentran, cierra el juego en todas las consolas y prueba otra vez.
 Actívalo o desactívalo en **Ajustes > Emulación > NDS**. Es un enlace local entre consolas en tu propia red: no es juego en
 línea y no crea una sala.
 
-Para jugar por internet, sin sala, mira [Jugar por internet](/es/0.2.0/guide/online/).
+Para jugar por internet, sin sala, mira [Jugar por internet](/es/guide/online/).

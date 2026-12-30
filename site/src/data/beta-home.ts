@@ -332,7 +332,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
           system: 'muos',
           title: 'muOS',
           requirements: [
-            'An RG34XXSP or RG40XXH with muOS.',
+            'An RG34XXSP or RG40XXH with muOS 2606 Andromeda (tested; 2612 Supernova not tested yet).',
             'Your games in ROMS/NDS and ROMS/GBA.',
             'For DS Download Play only: your own DS BIOS and firmware in bios/.',
           ],
@@ -598,7 +598,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
           system: 'muos',
           title: 'muOS',
           requirements: [
-            'Una RG34XXSP o RG40XXH con muOS.',
+            'Una RG34XXSP o RG40XXH con muOS 2606 Andromeda (probado; 2612 Supernova aún no).',
             'Tus juegos en ROMS/NDS y ROMS/GBA.',
             'Solo para DS Download Play: tu propia BIOS y firmware de DS en bios/.',
           ],
