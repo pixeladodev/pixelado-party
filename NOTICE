@@ -49,15 +49,30 @@ Third-party parts, under their own licences
   License text as above.
 
   stb_truetype.h and stb_image.h are public domain (Sean Barrett).
-  The typeface is Geist Pixel (SIL Open Font License, in assets/fonts/OFL.txt). Some
-  screens use Pixelify Sans (same licence), already on the handheld at
-  /usr/share/banana/rnds/fonts. The multi-card list comes from GameTDB.
+  The typeface of the app is Pixelify Sans (SIL Open Font License, in
+  assets/fonts/OFL-Pixelify-Sans.txt), in the modified build that BananaLinux
+  ships. The DS core's own notices use it too. The multi-card list comes from GameTDB.
+  The GBA players list (data/gba-players.tsv) comes from libretro-database
+  (metadat/maxusers.dat and metadat/serial.dat, https://github.com/libretro/libretro-database),
+  under the Creative Commons Attribution-ShareAlike 4.0 International licence
+  (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/). This file is under
+  that licence; we joined the two sources by CRC32, shortened each serial's game code
+  to its 3-letter game id, and corrected a few games the public list calls
+  single-player.
 
 The emulators
   The emulators (the cores) are separate programs that come in Pixelado Party's
   package and that it starts as their own processes; they are not part of Pixelado
-  Party, they share no code with it, and they keep their own licence. There are two
-  cores for the Nintendo DS and one for the Game Boy Advance, all GPLv3:
+  Party and they keep their own licence. Party does not link or load them: it talks to
+  them through a local socket, their command line and files, and shared memory for the
+  picture.
+
+  Party contains no code from BananaDS, SuperDrastic, melonDS or gpSP. A few pieces that
+  Pixelado Dev wrote are in both places, each under the licence of the package it comes
+  in: helpers of the BananaOS scripts (common.sh, lan.sh), and short parts of the muOS
+  screen, input and backlight code.
+
+  There are two cores for the Nintendo DS and one for the Game Boy Advance, all GPLv3:
 
   - pixelado-core-bananads, on BananaDS (from SuperDrastic) and melonDS: its LICENSE, NOTICE
     and SOURCE are in cores/ds/, and its source at
@@ -66,4 +81,21 @@ The emulators
   - pixelado-core-melonds, on melonDS: the same licence, with its LICENSE, NOTICE and
     SOURCE in cores/melonds/. It is the one in the Google Play build.
   - pixelado-core-gpsp, on gpSP (which is GPL-2.0-or-later, combined here under the
-    GPL v3): its LICENSE, NOTICE and SOURCE are in cores/gba/.
+    GPL v3): its LICENSE, NOTICE and SOURCE are in cores/gba/. Its real-time link cable
+    is Ninoh-FOX's work from gpSP PR 292, kept under the notices in that file.
+
+Network helpers (the room's own cell, Direct Link)
+  While a room is on its own cell (PA-DL-002), net-link runs these programs and libraries,
+  shipped unmodified in net/bin and net/lib, each under its own licence (texts in net/licenses):
+
+  - hostapd 2.12.2 and hostapd_cli (Jouni Malinen and contributors): BSD licence, the BSD
+    option of its dual licence (the GPL option is not used). Source:
+    https://w1.fi/releases/hostapd-2.12.2.tar.gz (sha256 f5288647328d761c618929a5b3f012ab534bbaaff597975f4f53332126e31f44).
+  - iw 6.17 (Johannes Berg and contributors): ISC licence. Source:
+    https://www.kernel.org/pub/software/network/iw/iw-6.17.tar.xz (sha256 7d182e498289ab39b257da6780d562e415377107f50358ee5b55b8cfe40b1e33).
+  - libnl 3.12.0, libnl-3 and libnl-genl-3 (Thomas Haller and contributors): GNU Lesser General
+    Public Licence 2.1. Source: https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz
+    (sha256 fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18). The library is a
+    separate shared object, dynamically linked: it can be replaced by a rebuilt copy.
+  The build recipe (platforms/net/build-net-bins.sh, with the verified sources) is in the source
+  tree; the binaries are not. The system's wpa_supplicant is used as it is.

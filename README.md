@@ -7,22 +7,23 @@
 
 <p align="center">
   <a href="https://party.pixelado.dev"><b>Website and guide</b></a> ·
-  <a href="https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh"><b>Download the installer</b></a> ·
-  <a href="https://github.com/pixeladodev/pixelado-party/releases/tag/v0.1.2">0.1.2 release</a> ·
+  <a href="https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/Install-Pixelado-Party-BananaOS.sh"><b>Download the installer</b></a> ·
+  <a href="https://github.com/pixeladodev/pixelado-party/releases/tag/v0.2.0">0.2.0 release</a> ·
   <a href="https://ko-fi.com/pixeladodev">Support on Ko-fi</a>
 </p>
 
-Pixelado Party turns two to four handhelds on the same Wi-Fi into a party: one console hosts, the others join, and
+Pixelado Party turns two or more handhelds on the same Wi-Fi into a party: one console hosts, the others join, and
 the games see each other as real consoles do. The library is the app's home: covers or a list, favorites, recents,
 play time and saves.
 
 The website and the guide live at **[party.pixelado.dev](https://party.pixelado.dev)**: how to install it, how to
 play together and what each version brings.
 
-It plays Nintendo DS and Game Boy Advance games on its own cores, made for multiplayer: the DS core on **BananaDS**
-and **melonDS**, the GBA core on **gpSP** (both GPLv3, separate programs that come in the package; their source is
-in [pixelado-cores](https://github.com/pixeladodev/pixelado-cores)). It runs on **BananaOS** (Anbernic **RG DS** and
-**RG DS Plus**).
+Today it plays Nintendo DS and Game Boy Advance games on its cores, made for multiplayer and based on **BananaDS** and
+**melonDS** (DS) and **gpSP** (GBA)
+([pixelado-cores](https://github.com/pixeladodev/pixelado-cores), GPLv3, separate programs that come
+in the package). It runs on **BananaOS** (Anbernic **RG DS** and **RG DS Plus**) and on **muOS**
+(Anbernic **RG34XXSP** and **RG40XXH**). Android is coming very soon and is not in 0.2.0.
 
 ## Tour
 
@@ -77,9 +78,9 @@ Hosting opens the Party: you are P1, and friends on the network see it. A guest 
   play together.
 - 📡 **DS Download Play (Beta)** — single-card multiplayer: the others download the game from the host, with no
   second copy. Several games only offer this mode. It needs your own DS BIOS and firmware (see Requirements).
-- 👾 **GBA** — Game Boy Advance games too, alone or in the Party, with link play for the games that support it:
-  Pokémon FireRed, LeafGreen and Emerald (Wireless Adapter: the Union Room), Ruby and Sapphire, and Advance Wars.
-  The generic link-cable multiplayer other games use (like Mario Kart: Super Circuit) isn't supported yet.
+- 👾 **GBA** — Game Boy Advance games too, alone or in a room. Any GBA game can be picked in a room and tried
+  over the real-time link cable, including the Wireless Adapter games (Pokémon FireRed, LeafGreen and Emerald:
+  the Union Room; Ruby and Sapphire) and Advance Wars; some games can still be slow or fail to link.
 - 📚 **Library** — one catalog per system, grid or list, favorites, recents, play time, saves, covers, and badges
   for **Multi-card** and **DS Download Play** games.
 - 🔗 **[Direct Link](https://github.com/pixeladodev/direct-link)** — a direct link between the consoles with no
@@ -94,23 +95,28 @@ Hosting opens the Party: you are P1, and friends on the network see it. A guest 
 
 ## Requirements
 
-- A handheld running **BananaOS** (RG DS or RG DS Plus).
-- Your games in **roms/nds** (and **roms/gba**) on the card.
+- A handheld running **BananaOS** (RG DS or RG DS Plus) or **muOS** (RG34XXSP or RG40XXH).
+- Your games in **roms/nds** (and **roms/gba**) on the card; on muOS, in **ROMS/NDS** (and **ROMS/GBA**).
 - **Optional, for DS Download Play:** your own DS BIOS and firmware in the **bios** folder at the root of the
   card: `bios7.bin` (16 KB), `bios9.bin` (4 KB), `firmware.bin` (256 KB). Pixelado Party doesn't include them.
 
 ## Get it on your card
 
-**Option A — one installer file:** download
-**[Install-Pixelado-Party.sh](https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/Install-Pixelado-Party.sh)**, copy it into **store/tiles** on the
-shared **banana** folder, reboot once, open **Apps** and run it.
+**Option A — one installer file:** copy
+**[Install-Pixelado-Party-BananaOS.sh](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/Install-Pixelado-Party-BananaOS.sh)** from the release into **store/tiles**
+on the shared **banana** folder, leave **Apps** and open it again, and run it.
 
-**Option B — the zip:** from the [0.1.2 release](https://github.com/pixeladodev/pixelado-party/releases/tag/v0.1.2), unpack [`pixelado-party-0.1.2.zip`](https://github.com/pixeladodev/pixelado-party/releases/download/v0.1.2/pixelado-party-0.1.2.zip), copy
-**pixelado-party** into **store/apps** and **Pixelado Party.sh** into **store/tiles**, then reboot once and open
-**Apps**. More steps in `INSTALL.txt`, inside the zip.
+**Option B — the zip:** from the [0.2.0 release](https://github.com/pixeladodev/pixelado-party/releases/tag/v0.2.0), unpack [`pixelado-party-0.2.0.zip`](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/pixelado-party-0.2.0.zip), copy
+**pixelado-party** into **store/apps** and **Pixelado Party.sh** into **store/tiles**, then leave **Apps** and open
+it again.
 
-Updates come from inside the app (Settings > Updates). To remove it: open the app, **F** (Menu / Settings), **Y**
-(Uninstall), **A**.
+**On muOS:** copy **[pixelado-party-0.2.0-muOS.muxapp](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/pixelado-party-0.2.0-muOS.muxapp)** into **ARCHIVE** on the SD card and install it from
+**Archive Manager**.
+
+More steps in `INSTALL.txt`, inside the zip.
+
+Updates come from inside the app (Settings > Updates). To remove it: open Settings from Home (the sliders icon, then **A**)
+and choose **Uninstall**.
 
 ## Feedback
 
@@ -119,10 +125,8 @@ holds the releases and this page; the app's source code is not public.
 
 ## Credits
 
-The DS core is based on **BananaDS** (SuperDrastic) and **melonDS**, and the GBA core on **gpSP**: both are GPLv3
-programs with their source in [pixelado-cores](https://github.com/pixeladodev/pixelado-cores). The look is
-Pixelado's design system, built on a renderer that follows **BananaOS**'s own (MIT). The multi-card list comes from
-[GameTDB](https://www.gametdb.com). Typeface: Pixelify Sans (OFL).
+The DS core is based on **BananaDS** (SuperDrastic) and **melonDS** (GPLv3); the GBA core on **gpSP** (GPLv2+), whose
+real-time link cable is Ninoh-FOX's work (gpSP PR 292). The look is Pixelado's design system, built on a renderer ported from **BananaOS** (MIT). The multi-card list comes from [GameTDB](https://www.gametdb.com). Typefaces: Pixelify Sans and Geist Pixel (OFL). Icons: pixelarticons (MIT).
 
 **Pixelado Dev** — built with AI-assisted development and tested on real hardware. The app is free and closed
 source: it is licensed to you under the [EULA](EULA.md); [NOTICE](NOTICE) lists the credits, the trademarks and the

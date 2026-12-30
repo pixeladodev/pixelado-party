@@ -1,6 +1,6 @@
 ---
 import BrandName from './BrandName.astro';
-import { defaultVersion, releaseUrlFor, versions } from '../versions.mjs';
+import { defaultVersion, releaseUrlFor } from '../versions.mjs';
 import { betaHome } from '../data/beta-home';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
@@ -16,8 +16,7 @@ const p = (path: string) => (lang === 'es' ? `/es/${version}${path}` : `/${versi
 const guideHref = lang === 'es' ? `/es/${version}/guide/` : `/${version}/guide/`;
 const repo = 'https://github.com/pixeladodev/pixelado-party';
 const releaseUrl = releaseUrlFor(version);
-const isBeta = versions.find((v) => v.id === version)?.beta === true;
-const brandText = isBeta ? betaHome[lang].footerText : t.brandText;
+const brandText = version === '0.2.0' ? betaHome[lang].footerText : t.brandText;
 ---
 
 <footer class="site-footer">

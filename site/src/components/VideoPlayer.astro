@@ -5,16 +5,23 @@ import type { Copy } from '../data/home';
 
 interface Props {
   video: Copy['video'];
+  /** A presentation video id: builds the watch and youtube-nocookie embed URLs from this one id.
+   *  An empty string draws nothing (the caller hides the whole section while there is no video yet). */
+  videoId?: string;
 }
 
-const { video } = Astro.props;
+const { video, videoId } = Astro.props;
+const hide = videoId === '';
+const watchUrl = videoId ? `https://youtu.be/${videoId}` : video.watchUrl;
+const embedSrc = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : video.embedSrc;
 ---
 
+{!hide && (
 <figure class="video">
   <div
     class="video-frame"
     data-video
-    data-src={video.embedSrc}
+    data-src={embedSrc}
     data-title={video.iframeTitle}
   >
     <div class="video-stage">
@@ -31,7 +38,7 @@ const { video } = Astro.props;
       />
       <a
         class="video-play"
-        href={video.watchUrl}
+        href={watchUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-video-play
@@ -44,9 +51,10 @@ const { video } = Astro.props;
   </div>
   <figcaption class="video-caption">
     <span>{video.caption}</span>
-    <a href={video.watchUrl} target="_blank" rel="noopener noreferrer">{video.youtubeLink}</a>
+    <a href={watchUrl} target="_blank" rel="noopener noreferrer">{video.youtubeLink}</a>
   </figcaption>
 </figure>
+)}
 
 <script>
   const frames = document.querySelectorAll<HTMLElement>('[data-video]');

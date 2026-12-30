@@ -20,13 +20,13 @@ Desde la consola, abre la **Store**, busca **Pixelado Party** e instálala.
 
 O con el instalador:
 
-1. Copia **Install-Pixelado-Party-BananaOS.sh** en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
+1. Copia [**Install-Pixelado-Party-BananaOS.sh**](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/Install-Pixelado-Party-BananaOS.sh) en `store/tiles` de la carpeta compartida **banana**. Desde una computadora
    en la misma red, esa es la carpeta que comparte BananaOS.
 2. Sal de **Apps** y vuelve a entrar, y ejecuta el icono del instalador.
 
 ## muOS: instalar el .muxapp
 
-1. Copia el archivo **pixelado-party-0.2.0-muOS.muxapp** en **ARCHIVE**, en la tarjeta SD.
+1. Copia el archivo [**pixelado-party-0.2.0-muOS.muxapp**](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/pixelado-party-0.2.0-muOS.muxapp) en **ARCHIVE**, en la tarjeta SD.
 2. Abre **Archive Manager** en la consola e instálalo.
 3. Abre la app desde el estante de Apps.
 
@@ -50,8 +50,9 @@ anterior hasta el próximo reinicio.
 
 Abre los Ajustes desde la pantalla de Inicio (el icono de deslizadores, y luego **A**) y elige **Desinstalar**. Antes de borrar nada se abre una confirmación.
 
-- **En BananaOS** se borra la app y tus partidas guardadas se conservan. La app no pregunta. En la **Store**, **Quitar**
-  también conserva tus datos, y al instalar la app otra vez vuelven.
+- **En BananaOS** el propio **Desinstalar** de la app borra la app, incluido tu perfil y tus ajustes; tus partidas
+  guardadas se quedan, en `/data/saves`. La app no pregunta. En la **Store**, **Quitar** lo conserva todo (perfil,
+  ajustes y partidas guardadas), y al instalar la app otra vez vuelve.
 - **En muOS** la app pregunta si quieres **Conservar** tus datos (perfil, favoritos, ajustes, carátulas y partidas) para
   cuando la reinstales, o **Borrar**.
 

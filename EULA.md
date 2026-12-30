@@ -52,10 +52,12 @@ of each core travel with it. If you received a core as part of the app, you may 
 inspect, modify and redistribute it under the GPL-3.0, provided you keep its licence and
 notices and offer its corresponding source.
 
+The GBA core's real-time link cable is Ninoh-FOX's work from gpSP PR 292, kept under its
+notices in `cores/gba/`.
+
 The other third-party parts of the app keep their own licences too (the UI renderer that
-follows BananaOS, MIT; stb, public domain; the pixelarticons icons, MIT; the Geist Pixel
-and Pixelify Sans typefaces, SIL OFL; the
-multi-card list, GameTDB). They are listed in the `NOTICE`.
+follows BananaOS, MIT; stb, public domain; the pixelarticons icons, MIT; the Pixelify Sans
+typeface, SIL OFL; the multi-card list, GameTDB). They are listed in the `NOTICE`.
 
 ## 4. Trademarks
 

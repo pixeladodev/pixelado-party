@@ -23,13 +23,13 @@ From the **Store**:
 
 Or with the installer:
 
-1. Copy **Install-Pixelado-Party-BananaOS.sh** into `store/tiles` on the shared **banana** folder. From a computer on the
+1. Copy [**Install-Pixelado-Party-BananaOS.sh**](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/Install-Pixelado-Party-BananaOS.sh) into `store/tiles` on the shared **banana** folder. From a computer on the
    same network, that folder is the one BananaOS shares.
 2. Leave **Apps** and open it again, and run the installer icon.
 
 ## muOS: install the .muxapp
 
-1. Copy the **pixelado-party-0.2.0-muOS.muxapp** file into **ARCHIVE** on the SD card.
+1. Copy the [**pixelado-party-0.2.0-muOS.muxapp**](https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/pixelado-party-0.2.0-muOS.muxapp) file into **ARCHIVE** on the SD card.
 2. Open **Archive Manager** on the console and install it.
 3. Open the app from the Apps shelf.
 
@@ -51,8 +51,9 @@ Apps stays the old one until the next restart.
 
 Open Settings from the Home screen (the sliders icon, then **A**) and choose **Uninstall**. A confirmation opens before anything is removed.
 
-- **On BananaOS** the app is removed and your saved games are kept. The app does not ask. In the **Store**, **Remove**
-  keeps your data too, and installing the app again brings it back.
+- **On BananaOS** the app's own **Uninstall** deletes the app, including your profile and settings; your saved games
+  stay, in `/data/saves`. The app does not ask. In the **Store**, **Remove** keeps everything (profile, settings and
+  saved games), and installing the app again brings it back.
 - **On muOS** the app asks whether to **Keep** your data (profile, favorites, settings, box art and saved games) for the
   next install, or **Delete** it.
 

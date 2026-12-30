@@ -22,7 +22,7 @@ import usersIcon from 'pixelarticons/svg/users.svg?raw';
 import { downloads } from '../versions.mjs';
 import type { Lang } from '../data/home';
 import { home } from '../data/home';
-import { betaHome, type Feature, type Shot } from '../data/beta-home';
+import { betaHome, presentationVideoId, type Feature, type Shot } from '../data/beta-home';
 import { betaV2 } from '../data/beta-v2';
 import { controls } from '../data/controls';
 import { shotForms } from '../lib/shots';
@@ -48,18 +48,14 @@ const lineup = [
   { file: 'rg-ds-cyan', width: 832, height: 872, name: 'RG DS', system: 'BananaOS', buddy: 'kira' },
   { file: 'rg40xxh', width: 816, height: 416, name: 'RG40XXH', system: 'muOS', buddy: 'tavo' },
 ];
-// The 0.1.2 video stands in until the 0.2 one is out: then its strings and poster go in data/beta-home.ts.
 const video = home[lang].video;
 const base = lang === 'es' ? `/es/${version}` : `/${version}`;
 const guide = `${base}/guide/`;
-const stable = lang === 'es' ? '/es/0.1.2/' : '/0.1.2/';
 
 const installers = {
   bananaos: { label: t.hero.installBananaos, url: downloads.bananaos },
   muos: { label: t.hero.installMuos, url: downloads.muos },
 };
-// The downloads open when the release is out (versions.mjs); until then the page says so.
-const closed = !downloads.muos && !downloads.bananaos;
 const slide = (single: Shot, dual: Shot = single) => ({
   single: shotForms(single, lang, version, true).find((form) => form.kind === 'single'),
   dual: shotForms(dual, lang, version, true).find((form) => form.kind === 'dual'),
@@ -97,7 +93,7 @@ const versionsOf = (f: (typeof features)[number]) =>
             ) : (
               <span class="btn btn--off beta-installer" role="link" aria-disabled="true">
                 <span class="nav-icon" aria-hidden="true" set:html={downloadIcon} />
-                <span>{label}<small>{t.hero.soon}</small></span>
+                <span>{label}</span>
               </span>
             ),
           )}
@@ -109,7 +105,6 @@ const versionsOf = (f: (typeof features)[number]) =>
           <span class="hero-coming-icon" aria-hidden="true" set:html={androidIcon} />
           <span><strong>{t.hero.androidLabel}</strong> · {t.hero.androidSoon}</span>
         </p>
-        {closed && <p class="hero-note">{t.hero.note} <a href={stable}>{t.hero.stableLink}</a>.</p>}
       </div>
 
       <div class="v2-hero-stage" data-rotator data-count={heroSlides.length} data-every="2800">
@@ -135,16 +130,17 @@ const versionsOf = (f: (typeof features)[number]) =>
     </div>
   </section>
 
-  <section class="section" id="video">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>{t.video.title}</h2>
-        <p>{t.video.lede}</p>
+  {presentationVideoId && (
+    <section class="section" id="video">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{t.video.title}</h2>
+          <p>{t.video.lede}</p>
+        </div>
+        <VideoPlayer video={video} videoId={presentationVideoId} />
       </div>
-      <VideoPlayer video={video} />
-      <p class="video-soon">{t.video.soon}</p>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section section--alt" id="how">
     <div class="wrap">
@@ -281,7 +277,7 @@ const versionsOf = (f: (typeof features)[number]) =>
     <div class="wrap">
       <div class="section-head">
         <h2>{t.install.title}</h2>
-        <p>{t.install.lede}{closed && ` ${v.install.closed}`}</p>
+        <p>{t.install.lede}</p>
       </div>
       <div class="v2-install" data-rotator data-count={t.install.panels.length}>
         <div class="v2-tabs v2-tabs--two" role="tablist" aria-label={v.install.pick}>

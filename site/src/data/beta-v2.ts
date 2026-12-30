@@ -8,7 +8,7 @@ export interface BetaV2Copy {
   /** The short name of each feature, on its tab. */
   tabs: { room: string; library: string; screens: string; emulation: string; menu: string };
   needs: string;
-  install: { pick: string; file: string; closed: string; also: Partial<Record<'muos' | 'bananaos', string>> };
+  install: { pick: string; file: string; also: Partial<Record<'muos' | 'bananaos', string>> };
   good: string;
   lineup: { title: string; lede: string; on: string };
 }
@@ -32,7 +32,6 @@ export const betaV2: Record<Lang, BetaV2Copy> = {
     install: {
       pick: 'Choose your system',
       file: 'You will need',
-      closed: 'Downloads are not open yet.',
       also: { bananaos: 'Or from the console: open the BananaOS Store, look for Pixelado Party and install it.' },
     },
     good: 'Good to know',
@@ -56,7 +55,6 @@ export const betaV2: Record<Lang, BetaV2Copy> = {
     install: {
       pick: 'Elige tu sistema',
       file: 'Necesitas',
-      closed: 'Las descargas todavía no están abiertas.',
       also: { bananaos: 'O desde la consola: abre la Store de BananaOS, busca Pixelado Party e instálala.' },
     },
     good: 'Lo que debes saber',

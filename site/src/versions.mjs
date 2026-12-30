@@ -4,23 +4,20 @@
 
 /** Newest first: the order of the version selector. */
 export const versions = [
-  { id: '0.2.0', label: '0.2.0', beta: true },
+  { id: '0.2.0', label: '0.2.0', beta: false },
   { id: '0.1.2', label: '0.1.2', beta: false },
 ];
 
-export const defaultVersion = '0.1.2';
+export const defaultVersion = '0.2.0';
 
 /**
- * Where each beta installer is downloaded from. While a value is null, its "Install" button shows as disabled
- * ("Coming soon"); set a URL to turn it on. Nothing else changes.
- * The beta files these URLs must point at (build/channel.sh, build/install-onefile.sh, build/package-muos.sh):
- * BananaOS `Install-Pixelado-Party-Beta-BananaOS.sh`; muOS `pixelado-party-0.2.0-beta.3-muOS.muxapp`. Set the version with
- * the file name when the release is cut.
+ * Where the 0.2.0 installers are downloaded from: the v0.2.0 release assets. While a value is null, its
+ * "Install" button shows as disabled.
  * @type {{ bananaos: string | null, muos: string | null }}
  */
 export const downloads = {
-  bananaos: null,
-  muos: null,
+  bananaos: 'https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/Install-Pixelado-Party-BananaOS.sh',
+  muos: 'https://github.com/pixeladodev/pixelado-party/releases/download/v0.2.0/pixelado-party-0.2.0-muOS.muxapp',
 };
 
 export const repoUrl = 'https://github.com/pixeladodev/pixelado-party';
@@ -31,6 +28,7 @@ export const repoUrl = 'https://github.com/pixeladodev/pixelado-party';
  * assets. A version with no pin follows `releases/latest` (the 0.2.0 landing once it is out).
  */
 export const pinnedReleaseUrl = {
+  '0.2.0': `${repoUrl}/releases/tag/v0.2.0`,
   '0.1.2': `${repoUrl}/releases/tag/v0.1.2`,
 };
 

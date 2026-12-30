@@ -2,6 +2,12 @@
 import type { Lang } from './home';
 
 /**
+ * The one place for the 0.2.0 presentation video's YouTube id. While it is empty, the landing draws no video
+ * section at all. Set it when the video is public; the player then loads from youtube-nocookie.com on click.
+ */
+export const presentationVideoId = '';
+
+/**
  * A capture in assets/images/guide/<version>/, without the language suffix. Every capture exists in a single-screen
  * form (`<name>-<lang>.png`, 720x480) and a two-screen form (`<name>-<lang>-dual.png`, 640x960), except a few that
  * exist in only one form. BetaHome resolves both forms at build time and fails the build if neither exists.
@@ -48,10 +54,7 @@ export interface BetaCopy {
     installMuos: string;
     androidLabel: string;
     androidSoon: string;
-    soon: string;
     guide: string;
-    note: string;
-    stableLink: string;
     logoAlt: string;
     castLabel: string;
   };
@@ -73,7 +76,7 @@ export interface BetaCopy {
     dualOnly: string;
   };
   /** Around the player: the video itself is still the 0.1.2 one, in data/home.ts. */
-  video: { title: string; lede: string; soon: string };
+  video: { title: string; lede: string };
   how: { kicker: string; title: string; lede: string; steps: Array<{ label: string; title: string; text: string; shot: Shot }> };
   features: { kicker: string; title: string; lede: string; items: Feature[] };
   modes: {
@@ -115,10 +118,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
       installMuos: 'Install on muOS',
       androidLabel: 'Android app',
       androidSoon: 'coming very soon',
-      soon: 'Coming soon',
       guide: 'Read the guide',
-      note: 'Version 0.2.0 is coming soon. Today you can download',
-      stableLink: '0.1.2',
       logoAlt: 'Pixelado Party logo: a pixel gamepad for two under confetti, half blue and half yellow, orange and pink',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala and Pixo',
     },
@@ -139,8 +139,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
     },
     video: {
       title: 'See it in action',
-      lede: 'A whole session in a taxi, with no router. It was recorded with the previous version.',
-      soon: 'The 0.2 video is coming soon.',
+      lede: 'Pixelado Party 0.2.0 on real consoles, with several consoles in one room.',
     },
     how: {
       kicker: 'How it works',
@@ -376,10 +375,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
       installMuos: 'Instalar en muOS',
       androidLabel: 'App de Android',
       androidSoon: 'muy pronto',
-      soon: 'Muy pronto',
       guide: 'Leer la guía',
-      note: 'La versión 0.2.0 llega pronto. Hoy puedes descargar la',
-      stableLink: '0.1.2',
       logoAlt: 'Logo de Pixelado Party: un mando pixelado para dos bajo el confeti, mitad azul y mitad amarillo, naranja y rosa',
       castLabel: 'Nilo, Lumi, Tavo, Kira, Rufo, Mina, Gala y Pixo',
     },
@@ -400,8 +396,7 @@ export const betaHome: Record<Lang, BetaCopy> = {
     },
     video: {
       title: 'Míralo en acción',
-      lede: 'Una sesión entera en un taxi, sin router. Se grabó con la versión anterior.',
-      soon: 'El video de la 0.2 llega pronto.',
+      lede: 'Pixelado Party 0.2.0 en consolas reales, con varias consolas en una sala.',
     },
     how: {
       kicker: 'Cómo funciona',
