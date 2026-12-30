@@ -166,8 +166,11 @@ The colours help you place the consoles. A red ping is usually a console too far
 
 - **Leave the room** takes you out of the room. The others keep playing.
 - **Close room** ends the room for everyone. Everyone goes back to the list of rooms.
-- The host can remove a player with **Kick**. That player cannot come back into this room.
-- **Close to new players** stops anyone else from joining with the code while a game is on. Those already in the room stay.
+- The host can change the room's number of seats with **Seats**, in the room's header: a smaller room leaves fewer free seats for new players.
+- Press **START** on another player's seat to open **Kick**, **Ban from this room** and **Kick and block**:
+  - **Kick** removes that player from the room. They can join again.
+  - **Ban from this room** removes them and blocks them from this room; a new room is open to them again.
+  - **Kick and block** removes them and blocks them from all of the host's rooms. The host can undo it in **Settings > Rooms > Blocked players** with **Unblock**.
 
 ## It holds on
 

@@ -165,8 +165,11 @@ Los colores sirven para colocar las consolas. Un ping rojo suele ser una consola
 
 - **Salir de la sala** te saca de la sala. Los demás siguen jugando.
 - **Cerrar sala** termina la sala para todos. Todos vuelven a la lista de salas.
-- El anfitrión puede echar a un jugador con **Expulsar**. Ese jugador no puede volver a entrar en esta sala.
-- **Cerrar a nuevos jugadores** impide que otras personas entren con el código mientras hay un juego. Quienes ya están en la sala se quedan.
+- El anfitrión puede cambiar la cantidad de asientos de la sala con **Asientos**, en la cabecera de la sala: una sala más pequeña deja menos asientos libres para nuevos jugadores.
+- Pulsa **START** en el asiento de otro jugador para abrir **Expulsar**, **Banear de esta sala** y **Expulsar y bloquear**:
+  - **Expulsar** saca a ese jugador de la sala. Puede volver a entrar.
+  - **Banear de esta sala** lo saca y le impide entrar en esta sala; en una sala nueva del anfitrión sí puede entrar.
+  - **Expulsar y bloquear** lo saca y lo bloquea en todas las salas del anfitrión. El anfitrión puede deshacerlo en **Ajustes > Salas > Jugadores bloqueados** con **Desbloquear**.
 
 ## Si se cae la conexión
 
