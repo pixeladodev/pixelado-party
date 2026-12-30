@@ -30,7 +30,7 @@ For play over the internet, with no room, see [Play online](/guide/online/).
 2. Pick the room from **Rooms on your network**. If it is not there, check that both consoles are on the same Wi-Fi.
 3. If the room asks for a code, type the 4-digit one the host gave you.
 
-You land in the room as **P2**, **P3** or **P4**, with your own character and colour.
+You land in the room as **P2** or later, according to the room's size (up to **P8** with **Rooms of up to 8**), with your own character and colour.
 
 ## Start the game or clear it
 
@@ -115,7 +115,7 @@ If it fails, meet on the same Wi-Fi.
 
 1. The host opens the room, even alone or with no Wi-Fi, and moves it to its **own network**.
 2. The others choose **Join** and turn on **Own networks**. The search takes a few seconds.
-3. They choose **Room on its own network** and confirm. Their console leaves its Wi-Fi while they are in the room.
+3. They choose **Own network room** and confirm. Their console leaves its Wi-Fi while they are in the room.
 
 <figure class="shot-pair">
 <figure class="shot shot--single"><img src="/assets/images/guide/0.2.0/join-own-on-en.png" alt="Join with Own networks on: one room on the Wi-Fi and one on its own network" width="720" height="480" loading="lazy"><figcaption>Single screen</figcaption></figure>
@@ -174,5 +174,5 @@ The colours help you place the consoles. A red ping is usually a console too far
 
 ## It holds on
 
-If a console drops off the network, it keeps the room's name and address. When the connection comes back, the app
-finds the room again and returns to the room. You do not need to start over.
+If a console drops off the network, it keeps the room's name and address for 60 seconds. If the connection comes
+back within that time, the app finds the room again and returns to it. After a minute, join the room again.

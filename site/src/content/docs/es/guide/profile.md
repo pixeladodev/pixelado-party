@@ -40,7 +40,7 @@ Dos jugadores pueden elegir el mismo personaje: lo que los distingue es el **nú
 
 ## Tu número
 
-**P1 a P4** es tu lugar en cada sala. El anfitrión es P1; el primer invitado es P2, y así sucesivamente. Cambia de
+**P1 a P4** es tu lugar en cada sala (**P1 a P8** con **Salas de hasta 8**). El anfitrión es P1; el primer invitado es P2, y así sucesivamente. Cambia de
 una sala a otra, y es el mismo número que la sala muestra junto a tu nombre.
 
 ## Idioma

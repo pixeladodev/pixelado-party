@@ -21,8 +21,9 @@ Mira [Novedades de la 0.2.0](/es/guide/whats-new/) para los cambios respecto a l
 - **Autodescubrimiento DS**: dos juegos de DS se encuentran en la misma Wi-Fi, sin sala. Necesita el modo multijugador
   del propio juego. Cada consola lo abre en cualquier orden y se encuentran. Elígelo para una partida rápida de DS en
   casa. Ver [Nintendo DS](/es/guide/nds/#autodescubrimiento-ds).
-- **Autodescubrimiento GBA**: lo mismo con un juego de GBA que tenga enlace, como si las consolas estuvieran unidas por el
-  cable. Ver [Game Boy Advance](/es/guide/gba/#autodescubrimiento-gba).
+- **Autodescubrimiento GBA**: dos o más consolas en la misma Wi-Fi con el mismo juego de GBA, o uno compatible de su
+  familia, y un modo de enlace que gpSP lista se enlazan como si estuvieran unidas por el cable. Ver
+  [Game Boy Advance](/es/guide/gba/#autodescubrimiento-gba).
 - **Internet**: el modo Nintendo Wi-Fi Connection de un juego de DS, sin sala. Necesita Wi-Fi con internet. Elígelo para
   jugar con alguien lejos. Ver [Jugar por internet](/es/guide/online/).
 

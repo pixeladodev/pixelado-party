@@ -15,13 +15,14 @@ El ping se mide entre consolas, así que incluye tu Wi-Fi. Estas cosas ayudan, p
 
 ## La consola se suspende en mitad de un juego
 
-Una consola portátil puede suspenderse tras un rato sin actividad local. Si dejas una consola en la mesa mientras los
-demás juegan, toca un botón de vez en cuando, o déjala conectada y despierta.
+Mientras hay un juego abierto, Party impide que la consola entre en reposo en muOS y avisa a BananaOS de que hay un
+juego en marcha, así que no debería suspenderse por inactividad. Si aun así lo hace, revisa los ajustes de reposo del
+sistema o déjala conectada; no pulses botones dentro del juego solo para mantenerla despierta.
 
 ## Un juego no aparece en la biblioteca
 
 - Comprueba la carpeta: `roms/nds` o `roms/gba` en BananaOS, `ROMS/NDS` o `ROMS/GBA` en muOS.
-- Comprueba la extensión: `.nds` y `.gba`.
+- Comprueba la extensión: `.nds` o `.gba`. Un archivo `.dsi` cuenta como NDS, y un `.zip` con un juego dentro también aparece.
 - Comprueba que su sistema está encendido en **Ajustes > Emulación**.
 
 ## DS Download Play no arranca
@@ -35,7 +36,7 @@ demás juegan, toca un botón de vez en cuando, o déjala conectada y despierta.
 - El ajuste está activado en todas: **Autodescubrimiento DS** en **Ajustes > Emulación > NDS**, o **Autodescubrimiento
   GBA** en **Ajustes > Emulación > GBA**.
 - Todas están en la misma Wi-Fi.
-- Todas tienen el mismo juego y la misma versión de Pixelado Party.
+- Todas tienen el mismo juego (en GBA, el mismo juego o una familia compatible).
 - Ninguna está en una sala.
 
 Ver [Autodescubrimiento DS](/es/guide/nds/#autodescubrimiento-ds) y
@@ -52,8 +53,8 @@ Ver [Autodescubrimiento DS](/es/guide/nds/#autodescubrimiento-ds) y
   que aísla a los clientes no funciona.
 - Si la sala está en su **red propia**, activa **Redes propias** en Unirse, o pide al anfitrión que vuelva a Wi-Fi.
 - Apaga cualquier VPN del router.
-- Si la sala está cerrada a nuevos jugadores, pide al anfitrión que la abra de nuevo.
-- Revisa la versión: una sala de otra versión no conecta. Actualiza las dos consolas.
+- Actualiza las dos consolas si una tiene un Pixelado Party más antiguo: una sala de más de cuatro asientos o con un
+  protocolo más nuevo rechaza la conexión antigua, y un juego de GBA por cable necesita el mismo núcleo de GBA en todas las consolas.
 
 ## Mi amigo no aparece por internet
 

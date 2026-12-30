@@ -30,7 +30,7 @@ Para jugar por internet, sin sala, mira [Jugar por internet](/es/guide/online/).
 2. Elige la sala en **Salas en tu red**. Si no aparece, comprueba que las dos consolas están en la misma Wi-Fi.
 3. Si la sala pide código, escribe el de 4 dígitos que te dio el anfitrión.
 
-Entras en la sala como **P2**, **P3** o **P4**, con tu personaje y tu color.
+Entras en la sala como **P2** o posterior, según el tamaño de la sala (hasta **P8** con **Salas de hasta 8**), con tu personaje y tu color.
 
 ## Empezar la partida o quitar la elección
 
@@ -173,5 +173,5 @@ Los colores sirven para colocar las consolas. Un ping rojo suele ser una consola
 
 ## Si se cae la conexión
 
-Si una consola se cae de la red, conserva el nombre y la dirección de la sala. Cuando vuelve la conexión, la app encuentra
-la sala de nuevo y te devuelve a la sala. No hace falta empezar de cero.
+Si una consola se cae de la red, conserva el nombre y la dirección de la sala durante 60 segundos. Si la conexión
+vuelve en ese tiempo, la app encuentra la sala de nuevo y te devuelve a ella. Pasado un minuto, vuelve a unirte a la sala.

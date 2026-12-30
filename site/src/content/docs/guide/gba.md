@@ -30,10 +30,11 @@ All consoles should be in the same point of the game before you start, with the 
 ## GBA Autodiscovery
 
 Turn on **GBA Autodiscovery** in **Settings > Emulation > GBA**. Two or more consoles on the same Wi-Fi with the same
-GBA game that has link play are joined as if by a cable, with no room. Opening the menu in one console does not stop
-the other. It does not work inside a room.
+GBA game, or a compatible one in its family, are joined as if by a cable, with no room. Only link modes that gpSP
+lists for the game are used. Opening the menu in one console does not stop the other. It does not work inside a room.
+For Gen 3 Pokémon, Ruby and Sapphire pair with each other, and FireRed, LeafGreen and Emerald pair with each other.
 
-1. Every console opens the same GBA game, in any order.
+1. Every console opens the same GBA game, or a compatible one, in any order.
 2. Everyone enters the game's link menu, as in **How to enter the link menu** above.
 
 ## The HUD

@@ -18,8 +18,8 @@ baja mientras el menú está abierto. Jugando solo y sin conexión, el menú sí
 
 ## La barra superior y la banda de la sala
 
-La barra superior muestra el juego en pausa y cómo está conectada la consola: **Wi-Fi**, **Red de sala** o
-**Direct Link**. A la derecha están el Wi-Fi y la batería. En una sala, una banda compacta debajo muestra la carátula
+La barra superior muestra el juego y cómo está conectada la consola: **Wi-Fi**, **Red de sala** o **Direct Link**.
+Dice **En pausa · juego** cuando el menú pausa el juego, y **Menú · juego** cuando la partida sigue. A la derecha están el Wi-Fi y la batería. En una sala, una banda compacta debajo muestra la carátula
 del juego y los asientos. Con las salas apagadas, no hay banda.
 
 ## Qué tiene el menú

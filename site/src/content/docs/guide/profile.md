@@ -40,7 +40,7 @@ Two players can pick the same character: the **P number** is what tells them apa
 
 ## Your number
 
-**P1 to P4** is your place in each room. The host is P1; the first guest is P2, and so on. It changes from one
+**P1 to P4** is your place in each room (**P1 to P8** with **Rooms of up to 8**). The host is P1; the first guest is P2, and so on. It changes from one
 room to the next, and it is the same number the room shows next to your name.
 
 ## Language

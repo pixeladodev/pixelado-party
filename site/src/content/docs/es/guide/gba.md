@@ -29,10 +29,12 @@ Todas las consolas deben estar en el mismo punto del juego antes de empezar, con
 
 ## Autodescubrimiento GBA
 
-Dos o más consolas en la misma Wi-Fi, con el mismo juego de GBA, se enlazan sin crear una sala. Actívalo en
-**Ajustes > Emulación > GBA**. Dentro de una sala no actúa.
+Dos o más consolas en la misma Wi-Fi, con el mismo juego de GBA o uno compatible de su familia, se enlazan sin crear
+una sala. Solo se usan los modos de enlace que gpSP lista para el juego. Actívalo en **Ajustes > Emulación > GBA**.
+Dentro de una sala no actúa. En Pokémon de tercera generación, Rubí y Zafiro emparejan entre sí, y Rojo Fuego, Verde
+Hoja y Esmeralda emparejan entre sí.
 
-1. Cada consola abre el mismo juego, en el orden que quieras.
+1. Cada consola abre el mismo juego, o uno compatible, en el orden que quieras.
 2. Todos entran en el menú de enlace del juego.
 
 Abrir el menú en una consola no detiene a la otra.

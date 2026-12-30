@@ -37,11 +37,11 @@ Ni un paquete ni el otro incluyen juegos, BIOS ni firmware.
 ## Actualizar
 
 Abre los Ajustes desde la pantalla de Inicio (el icono de deslizadores, y luego **A**) y elige **Actualizaciones**. La app
-busca una versión nueva y la instala ahí mismo.
-
-Actualizar conserva tus datos. Tu perfil, los ajustes, las carátulas y las partidas guardadas viven en la carpeta `userdata`
-dentro de la app, y ningún paquete la reemplaza. Si actualizas desde la 0.1.x, la imagen en Apps sigue siendo la
-anterior hasta el próximo reinicio.
+busca una versión nueva; cuando hay una, confirma con **Actualizar** y se instala ahí mismo. No se puede actualizar
+desde una sala ni con un juego abierto. Tu perfil, los ajustes, las carátulas y los favoritos viven en la carpeta
+`userdata` dentro de la app, y ningún paquete la reemplaza. En BananaOS, las partidas guardadas están en `/data/saves`;
+en muOS, dentro de `userdata`. Si actualizas desde la 0.1.x, la imagen en Apps sigue siendo la anterior hasta el
+próximo reinicio.
 
 ## Desinstalar
 

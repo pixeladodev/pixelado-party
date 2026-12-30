@@ -40,9 +40,10 @@ No games, BIOS or firmware are included in either package.
 ## Update
 
 Open Settings from the Home screen (the sliders icon, then **A**) and choose **Updates**. The app checks for a new
-release and installs it in place: your profile, settings, box art and saved games stay where they are. They live in the
-`userdata` folder inside the app, and no update or package replaces it. If you update from 0.1.x, the picture in
-Apps stays the old one until the next restart.
+release; when there is one, confirm with **Update** and it installs in place. You cannot update while in a room or
+with a game open. Your profile, settings, box art and favorites live in the `userdata` folder inside the app, and no
+update or package replaces it. On BananaOS, saved games live in `/data/saves`; on muOS, inside `userdata`. If you
+update from 0.1.x, the picture in Apps stays the old one until the next restart.
 
 ## Uninstall
 

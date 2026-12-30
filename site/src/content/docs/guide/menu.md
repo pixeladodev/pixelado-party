@@ -18,7 +18,7 @@ behind the menu, and the sound goes down while the menu is open. Playing alone a
 
 ## The top bar and the room band
 
-The top bar shows the paused game and how the console is connected: **Wi-Fi**, **Room network** or **Direct Link**.
+The top bar shows the game and how the console is connected: **Wi-Fi**, **Room network** or **Direct Link**. It reads **Paused · game** when the menu pauses the game, and **Menu · game** when the game keeps running.
 On the right are the Wi-Fi and the battery. In a room, a compact band under it shows the game's box art and the seats.
 With Rooms off, there is no band.
 

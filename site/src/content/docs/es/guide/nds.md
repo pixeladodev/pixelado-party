@@ -62,7 +62,7 @@ Mientras juegas, mantén el botón de **Intercambiar pantallas** y usa la crucet
 ## Resolución 3D
 
 La **Resolución 3D** puede estar en 1x o 2x. El 2x se ve más nítido y exige más a la consola. En muOS viene en **Automático**: 2x
-a solas y 1x en sala.
+a solas sin enlace, y 1x en sala, en Descarga DS y mientras el Autodescubrimiento está enlazado con otra consola.
 
 ## El HUD
 
@@ -78,18 +78,20 @@ a solas y 1x en sala.
 En **Ajustes > Emulación > NDS** puedes poner las acciones de la DS en los botones que elijas:
 
 - **Intercambiar pantallas**: cambia la pantalla de arriba con la de abajo.
-- **Touch** y **Stylus** (solo muOS): los controles táctiles de una consola sin pantalla táctil. En BananaOS no aparecen,
-  porque la consola ya tiene pantalla táctil y el stick queda libre para el juego.
 - **Soplar micrófono**: sopla al micrófono mientras mantienes el botón.
+- **Avance rápido**: activa o quita el avance rápido. No en una sala.
+- **Touch** y **Encender stylus** (solo muOS): los controles táctiles de una consola sin pantalla táctil. En BananaOS
+  no aparecen, porque la consola ya tiene pantalla táctil y el stick queda libre para el juego.
+- **Ciclar pantallas** (solo muOS): recorre las disposiciones de pantalla.
 
 ## Las insignias
 
 En la biblioteca, cada juego muestra lo que admite:
 
-- **Multicartucho**: cada consola necesita su propia copia.
+- **Multi-card**: cada consola necesita su propia copia.
 - **DS Download Play**: basta una copia; las demás la descargan.
 
-Un juego puede tener las dos. Multicartucho sigue siendo lo más seguro para una sesión larga.
+Un juego puede tener las dos. Multi-card sigue siendo lo más seguro para una sesión larga.
 
 ## Versiones distintas del mismo juego
 

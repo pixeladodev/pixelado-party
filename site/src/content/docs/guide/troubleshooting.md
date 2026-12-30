@@ -15,13 +15,14 @@ Ping is measured between consoles, so it includes your Wi-Fi. A few things help,
 
 ## The console suspends in the middle of a game
 
-A handheld may suspend after a while without local activity. If you leave a console on a table while the others play,
-touch a button now and then, or keep it plugged in and awake.
+While a game is open, Party keeps the console from going idle on muOS and tells BananaOS a game is running, so it
+should not suspend from inactivity. If it still does, check the system's sleep settings or keep it plugged in; do not
+press buttons in a game just to keep it awake.
 
 ## A game does not appear in the library
 
 - Check the folder: `roms/nds` or `roms/gba` on BananaOS, `ROMS/NDS` or `ROMS/GBA` on muOS.
-- Check the extension: `.nds` and `.gba`.
+- Check the extension: `.nds` or `.gba`. A `.dsi` file counts as NDS, and a `.zip` with one game inside also appears.
 - Check that its system is turned on in **Settings > Emulation**.
 
 ## DS Download Play does not start
@@ -35,7 +36,7 @@ touch a button now and then, or keep it plugged in and awake.
 - Every console has the setting on: **DS Autodiscovery** in **Settings > Emulation > NDS**, or **GBA Autodiscovery**
   in **Settings > Emulation > GBA**.
 - All consoles are on the same Wi-Fi.
-- All have the same game and version.
+- All have the same game (for GBA, the same game or a compatible family).
 - None is in a room.
 
 Open the game and enter its multiplayer mode. See [DS Autodiscovery](/guide/nds/#ds-autodiscovery) and
@@ -52,8 +53,8 @@ Open the game and enter its multiplayer mode. See [DS Autodiscovery](/guide/nds/
   isolates clients will not work.
 - If the room is on its **own network**, turn on **Own networks** in Join, or ask the host to go back to Wi-Fi.
 - Turn off any VPN on the router.
-- If the room is closed to new players, ask the host to open it again.
-- Check the app version: a room from another version refuses to connect. Update both consoles.
+- Update both consoles if one has an older Pixelado Party: a room with more than four seats or a newer room protocol
+  refuses the old connection, and a GBA link cable game needs the same GBA core on every console.
 
 ## My friend does not appear over the internet
 

@@ -56,7 +56,7 @@ On single-screen consoles, **Settings > Emulation > NDS > Screens** chooses how 
 
 While you play, hold the **Swap screens** button and use the D-pad to move the small screen or resize the split.
 
-**3D** can run at 1x or 2x. 2x is sharper and asks more of the console. On muOS it comes in **Automatic**: 2x alone and 1x in a room.
+**3D** can run at 1x or 2x. 2x is sharper and asks more of the console. On muOS it comes in **Automatic**: 2x alone with no link, and 1x in a room, during DS Download Play and while Autodiscovery is linked to another console.
 
 ## The HUD
 
@@ -73,8 +73,10 @@ In **Settings > Emulation > NDS**, the DS actions can sit on buttons you choose:
 
 - **Swap screens**: swaps the top and bottom screens.
 - **Blow into mic**: blows into the microphone while the button is held.
-- **Touch** and **Stylus** (muOS only): the touch controls of a handheld without a touch screen. On BananaOS they do
-  not appear, because the console already has one, and the stick stays free for the game.
+- **Fast-forward**: turns fast-forward on or off. Not in a room.
+- **Touch** and **Stylus toggle** (muOS only): the touch controls of a handheld without a touch screen. On BananaOS
+  they do not appear, because the console already has one, and the stick stays free for the game.
+- **Cycle screens** (muOS only): cycles through the screen layouts.
 
 ## The badges
 

@@ -22,9 +22,9 @@ See [What's new in 0.2.0](/guide/whats-new/) for the changes from 0.1.2.
   multiplayer mode. Each console opens the same game in any order and enters its multiplayer mode; they find each
   other, and the consoles agree which one is the host. Choose it for a quick DS game at home. See
   [Nintendo DS](/guide/nds/#ds-autodiscovery).
-- **GBA Autodiscovery**: two or more consoles on the same Wi-Fi with the same GBA game that has link play are joined
-  as if by a cable, with no room. Opening the menu in one does not stop the other. Choose it for a quick GBA game at
-  home. See [Game Boy Advance](/guide/gba/#gba-autodiscovery).
+- **GBA Autodiscovery**: two or more consoles on the same Wi-Fi with the same GBA game, or a compatible one in its
+  family, and a link mode that gpSP lists are joined as if by a cable, with no room. Opening the menu in one does
+  not stop the other. Choose it for a quick GBA game at home. See [Game Boy Advance](/guide/gba/#gba-autodiscovery).
 - **Internet**: the Nintendo Wi-Fi Connection mode of a DS game, with no room. It needs Wi-Fi with internet. Choose it
   to play with someone far away. See [Play online](/guide/online/).
 

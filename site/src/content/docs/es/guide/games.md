@@ -20,7 +20,7 @@ La biblioteca es la casa de la app. Tiene una pestaña por sistema: **Todo**, **
 Pulsa el botón de vista en la biblioteca para cambiar entre:
 
 - **Cuadrícula**, que muestra las carátulas.
-- **Lista**, que alinea los títulos, con el sistema, el archivo y las etiquetas de **Multicartucho** y **DS Download Play**.
+- **Lista**, que alinea los títulos, con el sistema, el corazón de favorito y qué jugadores eligieron cada juego. Las etiquetas del juego enfocado salen en su tira de detalle.
 
 ## Buscar
 
@@ -58,11 +58,13 @@ Pulsa **Orden** y elige **Recientes**, **A-Z** o **Favoritos**.
 ## Sistemas apagados
 
 Un sistema que apagas en **Ajustes > Emulación** sale de la biblioteca y de Inicio. Sus juegos siguen en la tarjeta;
-vuelve a encender el sistema para verlos.
+vuelve a encender el sistema para verlos. En la sala de un invitado, la sala fija el sistema: el del anfitrión sigue
+disponible y los demás quedan en gris. Si ese sistema está apagado en tu consola, el juego del anfitrión aparece
+deshabilitado con el motivo hasta que lo enciendas.
 
 ## Todos eligen su juego
 
-En una sala, cada consola elige su propio juego. La primera elección fija el sistema para toda la sala:
+En una sala, cada consola elige su propia copia del juego. La elección del anfitrión fija el sistema para toda la sala:
 
 1. Elige tu juego en la biblioteca. La sala muestra quién está listo y quién sigue eligiendo.
 2. Cuando todos estén listos, el anfitrión elige **Iniciar** en la pantalla y pulsa **A**.
@@ -76,11 +78,13 @@ Es solo una sugerencia: cada consola sigue eligiendo el suyo.
 
 ## Cuando las elecciones no encajan
 
-La sala avisa si los juegos no van a conectar:
+El anfitrión elige el juego. Un invitado solo puede quedar listo con una copia que lo juegue: el mismo juego, una
+versión compatible (ver [Versiones distintas del mismo juego](/es/guide/nds/#versiones-distintas-del-mismo-juego)), o
+**DS Download Play**. **Solicitar** pide al anfitrión que envíe su copia si puede compartirla; el invitado podrá
+elegirla cuando llegue. Sin una copia, el asiento del invitado muestra **Sin juego**.
 
-- **Otra versión**: el mismo juego pero otra revisión. Puede que no funcione.
-- **Otro juego**: solo conectan si son una pareja, como FireRed y LeafGreen.
-- **Versión distinta: actualiza Pixelado Party**: una consola tiene una app más antigua. Actualízala.
+Si un juego de GBA por cable encuentra otra versión del núcleo de GBA en una consola, la sala muestra **Versión
+distinta: actualiza Pixelado Party**.
 
 ## Qué modo es
 
@@ -88,7 +92,8 @@ La insignia del juego dice lo que admite:
 
 - **Multi-card** (verde): cada consola tiene su propia copia. Es lo habitual y lo más fluido.
 - **DS Download Play** (rosa): una sola copia; las demás la descargan del anfitrión. Beta; mira [Nintendo DS](/es/guide/nds/).
-- **Enlace** (verde): un juego de GBA con juego en enlace. Mira [Game Boy Advance](/es/guide/gba/).
+- **Inalámbrico** (verde): un juego de GBA que usa el adaptador inalámbrico. Mira [Game Boy Advance](/es/guide/gba/).
+- **Cable** (verde, o ámbar mientras no está probado): un juego de GBA por el cable de enlace. Mira [Game Boy Advance](/es/guide/gba/).
 
 ## Etiquetas de online
 
@@ -102,4 +107,5 @@ La etiqueta dice que el juego está listado, no que funcione con Party: solo Mar
 ## Juegos que no aparecen
 
 La biblioteca lee las carpetas de juegos de la tarjeta. Si falta un juego, comprueba que la carpeta es la correcta y que el
-archivo termina en `.nds` o `.gba`. Un juego sin carátula aparece igualmente, con sus iniciales. Para añadir una, mira [Carátulas](/es/guide/covers/).
+archivo termina en `.nds` o `.gba`; la biblioteca también acepta archivos `.dsi` como NDS y `.zip` con un juego dentro. Un
+juego sin carátula aparece igualmente, con sus iniciales. Para añadir una, mira [Carátulas](/es/guide/covers/).

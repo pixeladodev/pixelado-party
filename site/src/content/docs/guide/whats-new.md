@@ -33,9 +33,10 @@ See [Create or join a room](/guide/party/).
 ## Playing with no room
 
 - **Play online**: works, through Wiimmfi; a few games are still being tested. See [Play online](/guide/online/).
-- **Autodiscovery**: consoles open the same DS or GBA game in any order and find each other on the same Wi-Fi, with no
-  room; they agree which one is the host. The new **GBA Autodiscovery** joins GBA games with link play as if by a
-  cable. See [Nintendo DS](/guide/nds/#ds-autodiscovery) and [Game Boy Advance](/guide/gba/#gba-autodiscovery).
+- **Autodiscovery**: consoles open the same DS or GBA game (or a compatible GBA one) in any order and find each other
+  on the same Wi-Fi, with no room; they agree which one is the host. The new **GBA Autodiscovery** joins GBA games
+  with a link mode gpSP lists as if by a cable. See [Nintendo DS](/guide/nds/#ds-autodiscovery) and
+  [Game Boy Advance](/guide/gba/#gba-autodiscovery).
 
 ## The library
 
@@ -49,7 +50,7 @@ See [Create or join a room](/guide/party/).
 
 - Each system has its own settings and its own buttons.
 - **HUD**: it replaces the FPS counter, for NDS and GBA.
-- **3D resolution** at 1x or 2x for NDS. On muOS, **Automatic** uses 2x alone and 1x in a room.
+- **3D resolution** at 1x or 2x for NDS. On muOS, **Automatic** uses 2x alone with no link, and 1x in a room, during DS Download Play and while Autodiscovery is linked.
 - **GBA link as if by cable**: more games connect in a room, such as **Four Swords**. Some can still be slow or fail to link. See
   [Game Boy Advance](/guide/gba/).
 - **Link notice**: with no room, a DS game tells you who you linked with. If someone closes the game and opens it again, you link once
@@ -58,7 +59,7 @@ See [Create or join a room](/guide/party/).
 - **Fast-forward** for NDS and GBA, on the button you choose. It is off in a room.
 - **Scale** for GBA has a new **Stretch**, and it moved to **Settings > Emulation > GBA**.
 - **Blow into mic**: put it on a button, for the DS games that ask for it.
-- **Touch** and **Stylus** on muOS. BananaOS has a touch screen and does not show them.
+- **Touch** and **Stylus toggle** on muOS. BananaOS has a touch screen and does not show them.
 - **On single-screen consoles**, choose how the two DS screens fit: one, stacked, side by side or picture in picture.
   Hold the **Swap screens** button and use the D-pad to move the small screen or resize the split. Your layout is remembered.
 - **Save states**: NDS and GBA have **Load state** and **Save state** in the in-game menu, with 8 slots and a picture

@@ -46,8 +46,8 @@ Ver [Crear o unirse a una sala](/es/guide/party/).
 
 - Cada sistema tiene sus propios ajustes y botones.
 - **HUD**: reemplaza al contador de FPS, en NDS y GBA.
-- **Resolución 3D** a 1x o 2x en NDS. En muOS, **Automático** usa 2x a solas y 1x en sala.
-- **Autodescubrimiento GBA**: dos consolas con el mismo juego de GBA se enlazan solas en la misma Wi-Fi, sin sala. El
+- **Resolución 3D** a 1x o 2x en NDS. En muOS, **Automático** usa 2x a solas sin enlace, y 1x en sala, en Descarga DS y mientras el Autodescubrimiento está enlazado.
+- **Autodescubrimiento GBA**: dos consolas con el mismo juego de GBA o uno compatible de su familia y un modo que gpSP lista se enlazan solas en la misma Wi-Fi, sin sala. El
   **Autodescubrimiento DS** ya no pide que un jugador abra el juego antes. Ver [Game Boy Advance](/es/guide/gba/#autodescubrimiento-gba).
 - **Estados guardados** en NDS y GBA: **Cargar estado** y **Guardar estado** en el menú del juego, con 8 espacios y la imagen
   de cada momento. No salen en una sala. Ver [El menú del juego](/es/guide/menu/).
@@ -59,7 +59,7 @@ Ver [Crear o unirse a una sala](/es/guide/party/).
 - **Avance rápido** en NDS y GBA, con el botón que elijas. En una sala no está disponible.
 - **Escala** en GBA tiene una opción nueva, **Estirar**, y ahora está en **Ajustes > Emulación > GBA**.
 - **Soplar micrófono**: ponlo en un botón, para los juegos de DS que lo piden.
-- **Touch** y **Stylus** en muOS. BananaOS tiene pantalla táctil y no los muestra.
+- **Touch** y **Encender stylus** en muOS. BananaOS tiene pantalla táctil y no los muestra.
 - **En consolas de una pantalla**, elige cómo caben las dos pantallas de la DS: una sola, apiladas, lado a lado o PiP.
   Mantén el botón de **Intercambiar pantallas** y usa la cruceta para mover la pantalla pequeña o cambiar el reparto. Tu disposición se recuerda.
 
